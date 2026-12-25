@@ -28,20 +28,49 @@ if os.path.exists(HISTORY_FILE):
 else:
     posted = []
 
-
+import time
 def ask_gemini(prompt):
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-3.6-flash:generateContent?key={GEMINI_KEY}"
-    )
-    r = requests.post(
-        url,
-        json={"contents": [{"parts": [{"text": prompt}]}]},
-        timeout=30,
-    )
-    r.raise_for_status()
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+    models = ["gemini-3.6-flash", "gemini-3.8-flash"]
+    last_error = None
 
+    for model in models:
+        for attempt in range(4):
+            try:
+                url = (
+                    "https://generativelanguage.googleapis.com/v1beta/models/"
+                    f"{model}:generateContent?key={GEMINI_KEY}"
+                )
+                r = requests.post(
+                    url,
+                    json={"contents": [{"parts": [{"text": prompt}]}]},
+                    timeout=30,
+                )
+                print(f"[{model}] attempt {attempt + 1} status: {r.status_code}")
+
+                if r.status_code == 200:
+                    data = r.json()
+                    if "candidates" in data:
+                        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    last_error = f"{model}: no candidates in response"
+                    break
+
+                if r.status_code in (429, 500, 503):
+                    wait = 2 ** attempt
+                    print(f"[{model}] {r.status_code} — retrying in {wait}s...")
+                    time.sleep(wait)
+                    last_error = f"{model}: {r.status_code} {r.text[:200]}"
+                    continue
+
+                print(f"[{model}] error: {r.text[:200]}")
+                last_error = f"{model}: {r.status_code} {r.text[:200]}"
+                break
+
+            except Exception as e:
+                print(f"[{model}] exception: {e}")
+                last_error = str(e)
+                time.sleep(2 ** attempt)
+
+    raise RuntimeError(f"Gemini failed on all models. Last error: {last_error}")
 
 def upload_photo_bytes(img_bytes, filename="match_post.png"):
     with io.BytesIO(img_bytes) as f:
