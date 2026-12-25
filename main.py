@@ -32,7 +32,7 @@ else:
 def ask_gemini(prompt):
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-2.0-flash:generateContent?key={GEMINI_KEY}"
+        f"gemini-3.6-flash:generateContent?key={GEMINI_KEY}"
     )
     r = requests.post(
         url,
