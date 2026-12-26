@@ -44,14 +44,12 @@ jobs:
           git rebase --abort 2>/dev/null || true
           git merge --abort 2>/dev/null || true
 
-          # Save whatever this run produced
           cp history.json /tmp/local_history.json 2>/dev/null || true
 
           for i in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
 
-            # Merge local run's history with latest remote history
             if [ -f /tmp/local_history.json ]; then
               python merge_history.py
             fi
