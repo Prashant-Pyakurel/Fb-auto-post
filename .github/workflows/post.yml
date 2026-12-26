@@ -40,7 +40,16 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git pull --rebase origin main || true
           git add history.json || true
-          git diff --cached --quiet || git commit -m "Update content history"
-          git push origin HEAD:main || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Update content history"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "History pushed successfully."
+              exit 0
+            fi
+            echo "Push attempt $i failed, retrying..."
+            sleep 5
+          done
+          echo "Warning: history push failed after 3 attempts."
+          exit 1
