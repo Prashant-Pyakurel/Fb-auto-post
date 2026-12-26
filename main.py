@@ -134,6 +134,7 @@ last_post_ts = state.get("last_post_ts", 0)
 
 _fb_recent_cache = None
 _rss_cache = None
+_standings_cache = {}
 
 
 def save_history():
@@ -680,11 +681,9 @@ def fetch_all_matches(live_only=False):
     matches = []
 
     if live_only:
-        # 1-call date window: yesterday -> +2 days
-        # Covers post-match (8h), today live/pre, and tomorrow pre-match (24h)
         now = datetime.now(timezone.utc)
         date_from = (now - timedelta(days=1)).strftime("%Y-%m-%d")
-        date_to = (now + timedelta(days=2)).strftime("%Y-%m-%d")
+        date_to = (now + timedelta(days=7)).strftime("%Y-%m-%d")
         try:
             r = requests.get(
                 "https://api.football-data.org/v4/matches",
@@ -709,7 +708,6 @@ def fetch_all_matches(live_only=False):
         except Exception as e:
             print("Live-window fetch failed:", e)
 
-        # Fallback: today only
         try:
             r = requests.get(
                 "https://api.football-data.org/v4/matches",
@@ -776,20 +774,89 @@ def get_local_team_form(matches, team_name, code, limit=5):
         finished.append((d, m, h, a))
     finished.sort(key=lambda x: x[0], reverse=True)
     results = []
+    details = []
     gf, ga = 0, 0
     for _, m, h, a in finished[:limit]:
         hs, as_ = get_match_score(m)
         if hs is None or as_ is None:
             continue
+        dt = m.get("utcDate", "")[:10]
         if team_lower == h:
             gf += hs
             ga += as_
-            results.append("W" if hs > as_ else "D" if hs == as_ else "L")
+            res = "W" if hs > as_ else "D" if hs == as_ else "L"
+            details.append(f"{res} {hs}-{as_} vs {m['awayTeam']['name']} ({dt})")
         else:
             gf += as_
             ga += hs
-            results.append("W" if as_ > hs else "D" if as_ == hs else "L")
-    return {"form": "".join(results) if results else "N/A", "gf": gf, "ga": ga}
+            res = "W" if as_ > hs else "D" if as_ == hs else "L"
+            details.append(f"{res} {as_}-{hs} vs {m['homeTeam']['name']} ({dt})")
+        results.append(res)
+    return {
+        "form": "".join(results) if results else "N/A",
+        "gf": gf,
+        "ga": ga,
+        "details": details,
+    }
+
+
+def get_team_standing_info(code, team_name):
+    if not code or not team_name:
+        return ""
+    headers = {"X-Auth-Token": FOOTBALL_API_KEY}
+    if code not in _standings_cache:
+        try:
+            r = requests.get(
+                f"https://api.football-data.org/v4/competitions/{code}/standings",
+                headers=headers,
+                timeout=20,
+            )
+            if r.status_code == 200:
+                data = r.json()
+                table = []
+                for st in data.get("standings", []):
+                    if st.get("type") == "TOTAL":
+                        table = st.get("table", [])
+                        break
+                _standings_cache[code] = table
+            else:
+                _standings_cache[code] = []
+        except Exception as e:
+            print("Standings fetch failed:", e)
+            _standings_cache[code] = []
+    table = _standings_cache.get(code, [])
+    norm = normalize_text(team_name)
+    for idx, row in enumerate(table):
+        tname = normalize_text(row["team"]["name"])
+        if norm in tname or tname in norm:
+            return (
+                f"Position {idx + 1} ({row['points']} pts, "
+                f"P{row['playedGames']} W{row['won']} D{row['draw']} L{row['lost']})"
+            )
+    return ""
+
+
+def get_team_upcoming_fixtures(matches, team_name, code, limit=3):
+    norm = normalize_text(team_name)
+    now = datetime.now(timezone.utc)
+    upcoming = []
+    for m in matches:
+        if m.get("_league_code") != code:
+            continue
+        if m.get("status") not in ("SCHEDULED", "TIMED"):
+            continue
+        h = normalize_text(m["homeTeam"]["name"])
+        a = normalize_text(m["awayTeam"]["name"])
+        if norm not in (h, a):
+            continue
+        d = m.get("utcDate")
+        if not d:
+            continue
+        dt = datetime.fromisoformat(d.replace("Z", "+00:00"))
+        if dt >= now:
+            upcoming.append((dt, f"{m['homeTeam']['name']} vs {m['awayTeam']['name']} ({dt.strftime('%b %d')})"))
+    upcoming.sort(key=lambda x: x[0])
+    return "; ".join([x[1] for x in upcoming[:limit]])
 
 
 def get_understat_xg(league_code):
@@ -1160,12 +1227,22 @@ def try_post_match(matches):
     xg_map = get_understat_xg(code) if code in UNDERSTAT_CODES else {}
     hx = find_team_xg(xg_map, home)
     ax = find_team_xg(xg_map, away)
+
+    home_standing = get_team_standing_info(code, home)
+    away_standing = get_team_standing_info(code, away)
+    home_upcoming = get_team_upcoming_fixtures(matches, home, code, limit=3)
+    away_upcoming = get_team_upcoming_fixtures(matches, away, code, limit=3)
+
     extra = (
         f"{home} recent form: {home_form['form']} (GF {home_form['gf']}, GA {home_form['ga']}). "
         f"{away} recent form: {away_form['form']} (GF {away_form['gf']}, GA {away_form['ga']})."
     )
     if hx or ax:
         extra += f" Last 5 xG: {home} {hx['xg_last5'] if hx else 'N/A'}, {away} {ax['xg_last5'] if ax else 'N/A'}."
+    if home_standing or away_standing:
+        extra += f" Standings: {home} {home_standing or 'N/A'}; {away} {away_standing or 'N/A'}."
+    if home_upcoming or away_upcoming:
+        extra += f" Upcoming fixtures: {home}: {home_upcoming or 'N/A'}; {away}: {away_upcoming or 'N/A'}."
 
     reaction = find_match_news_snippet(
         [home, away],
@@ -1174,14 +1251,14 @@ def try_post_match(matches):
     extra += f" Reaction/news snippet: {reaction or 'No fresh reaction quote found; focus on tactical review and game attitude.'}"
 
     prompt = news_style_prompt(
-        kind="POST-MATCH SUMMARY, TACTICAL REVIEW & REACTION",
+        kind="POST-MATCH SUMMARY, TACTICAL ANALYSIS, STANDINGS & UPCOMING FIXTURES",
         source="Football Data / RSS",
         title=f"FULL TIME: {home} {score_line} {away} | {comp}",
         desc=f"Match finished {home} {score_line} {away} in {comp}.",
         extra_context=extra,
         league_code=code,
     )
-    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1100)
+    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1200)
     msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#PostMatch"])
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
@@ -1190,7 +1267,7 @@ def try_post_match(matches):
     img = make_match_graphic(
         comp, home, away, score_line, "FULL TIME",
         m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
-        subtitle="Post-Match Summary & Reaction",
+        subtitle="Post-Match Summary, Standings & Next Fixtures",
     )
     pid = upload_photo_bytes(img)
     if publish_post(msg, pid):
@@ -1212,11 +1289,13 @@ def try_pre_match(matches):
             continue
         dt = datetime.fromisoformat(d.replace("Z", "+00:00"))
         key = f"pre_{m['id']}"
-        if now <= dt <= now + timedelta(hours=24) and key not in posted:
+        # Pre-match analysis only within 2 hours before kickoff
+        if now <= dt <= now + timedelta(hours=2) and key not in posted:
             upcoming.append((dt, m, key))
     if not upcoming:
         return False
-    upcoming.sort(key=lambda x: (x[1].get("_league_code") in EUROPEAN_CODES, x[0].timestamp()), reverse=True)
+    # Prioritize European matches first, then soonest kickoff in the 2-hour window
+    upcoming.sort(key=lambda x: (x[1].get("_league_code") in EUROPEAN_CODES, -x[0].timestamp()), reverse=True)
     _, m, key = upcoming[0]
 
     home = m["homeTeam"]["name"]
@@ -1230,10 +1309,13 @@ def try_pre_match(matches):
     xg_map = get_understat_xg(code) if code in UNDERSTAT_CODES else {}
     hx = find_team_xg(xg_map, home)
     ax = find_team_xg(xg_map, away)
+
     extra = (
         f"Kickoff UTC: {kickoff}. "
-        f"{home} recent form: {home_form['form']} (GF {home_form['gf']}, GA {home_form['ga']}). "
-        f"{away} recent form: {away_form['form']} (GF {away_form['gf']}, GA {away_form['ga']})."
+        f"{home} last 5 matches: {'; '.join(home_form['details']) or 'N/A'} "
+        f"(Form {home_form['form']}, GF {home_form['gf']}, GA {home_form['ga']}). "
+        f"{away} last 5 matches: {'; '.join(away_form['details']) or 'N/A'} "
+        f"(Form {away_form['form']}, GF {away_form['gf']}, GA {away_form['ga']})."
     )
     if hx or ax:
         extra += f" Last 5 xG: {home} {hx['xg_last5'] if hx else 'N/A'}, {away} {ax['xg_last5'] if ax else 'N/A'}."
@@ -1245,14 +1327,14 @@ def try_pre_match(matches):
     extra += f" Team news/press conference snippet: {team_news or 'No fresh press conference quote found; infer tactical preview from form and xG.'}"
 
     prompt = news_style_prompt(
-        kind="PRE-MATCH ANALYSIS, PREDICTION, TEAM NEWS & INTERVIEW PREVIEW",
+        kind="PRE-MATCH ANALYSIS, PREDICTION, TEAM NEWS & LAST 5 MATCH STATUS",
         source="Football Data / RSS",
         title=f"PREVIEW: {home} vs {away} | {comp}",
         desc=f"Upcoming match {home} vs {away}.",
         extra_context=extra + " Include a bold score prediction, favourite, tactical game attitude/pressing style.",
         league_code=code,
     )
-    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1100)
+    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1200)
     msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#MatchPreview"])
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
@@ -1261,7 +1343,7 @@ def try_pre_match(matches):
     img = make_match_graphic(
         comp, home, away, "VS", "PRE-MATCH ANALYSIS",
         m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
-        subtitle="Preview, Prediction & Team News",
+        subtitle="Preview, Prediction & Last 5 Form",
     )
     pid = upload_photo_bytes(img)
     if publish_post(msg, pid):
@@ -1587,7 +1669,7 @@ def try_generic_football_update():
 def main():
     global last_index
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    print("The Goal Post bot v5 - continuous match + news automation")
+    print("The Goal Post bot v6.1 - Pre-match within 2h before kickoff")
     print("Event:", event_name)
 
     is_dispatch = event_name == "repository_dispatch"
@@ -1599,22 +1681,20 @@ def main():
         print("Posted: LIVE match update")
         return
 
-    # 2. POST-MATCH summary (works on BOTH 5-min cron and scheduled runs)
+    # 2. POST-MATCH summary + analysis + standing + upcoming fixtures
     if try_post_match(matches):
         save_history()
-        print("Posted: Post-match summary")
+        print("Posted: Post-match summary with standings & fixtures")
         return
 
-    # 3. PRE-MATCH analysis (works on BOTH 5-min cron and scheduled runs)
+    # 3. PRE-MATCH analysis (only when kickoff is within 2 hours)
     if try_pre_match(matches):
         save_history()
-        print("Posted: Pre-match analysis")
+        print("Posted: Pre-match analysis (within 2h before kickoff)")
         return
 
-    # 4. General football content rotation (news, transfers, interviews, tactics, etc.)
-    # Runs continuously even on non-match days, throttled to every 2.5 hours (9000s).
-    # Change 9000 to 7200 (2h) or 10800 (3h) if you want more/less frequent.
-    GENERAL_GAP = 9000
+    # 4. General football content rotation (non-match hours/days)
+    GENERAL_GAP = 9000  # ~2.5 hours between general posts
     if not can_post(GENERAL_GAP):
         print(f"General content throttled (gap {GENERAL_GAP}s). Next cron will retry.")
         return
