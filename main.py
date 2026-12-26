@@ -4,6 +4,7 @@ import json
 import re
 import random
 import time
+import hashlib
 import traceback
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -68,10 +69,39 @@ last_index = state.get("last_index", 0)
 
 def save_history():
     global posted, last_index
-    posted = posted[-350:]
+    # keep unique and bounded
+    seen = set()
+    clean = []
+    for item in posted:
+        if item not in seen:
+            seen.add(item)
+            clean.append(item)
+    posted = clean[-400:]
     with open(HISTORY_FILE, "w") as f:
         json.dump({"posted": posted, "last_index": last_index}, f, indent=2)
-    print("Saved history.json")
+    print(f"Saved history.json ({len(posted)} entries)")
+
+
+def normalize_link(url):
+    if not url:
+        return ""
+    try:
+        p = urllib.parse.urlsplit(url.strip())
+        path = p.path.rstrip("/")
+        return f"{p.scheme.lower()}://{p.netloc.lower()}{path}"
+    except Exception:
+        return url.strip().lower()
+
+
+def normalize_text(text):
+    if not text:
+        return ""
+    t = re.sub(r"[^a-z0-9 ]+", " ", text.lower())
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def title_hash(title):
+    return hashlib.md5(normalize_text(title).encode("utf-8")).hexdigest()[:12]
 
 
 # ---------- Fonts ----------
@@ -166,6 +196,25 @@ def ask_gemini(prompt):
 
 
 # ---------- Facebook helpers ----------
+def get_recent_fb_messages(limit=10):
+    try:
+        r = requests.get(
+            f"https://graph.facebook.com/v21.0/{PAGE_ID}/feed",
+            params={
+                "fields": "id,message,created_time",
+                "limit": limit,
+                "access_token": TOKEN,
+            },
+            timeout=20,
+        )
+        if r.status_code == 200:
+            return [p.get("message", "") for p in r.json().get("data", []) if p.get("message")]
+        print("Recent FB fetch status:", r.status_code, r.text[:200])
+    except Exception as e:
+        print("Recent FB fetch failed:", e)
+    return []
+
+
 def upload_photo_bytes(img_bytes, filename="post.png"):
     with io.BytesIO(img_bytes) as f:
         res = requests.post(
@@ -196,6 +245,14 @@ def download_image_bytes(url):
 
 
 def publish_post(message, photo_id=None):
+    # Extra last-line duplicate guard directly against recent FB posts
+    recent = get_recent_fb_messages(10)
+    norm_new = normalize_text(message)
+    for old in recent:
+        if norm_new and norm_new == normalize_text(old):
+            print("Duplicate message already on Facebook — skipping publish.")
+            return False
+
     payload = {"message": message, "access_token": TOKEN}
     if photo_id:
         payload["attached_media[0]"] = json.dumps({"media_fbid": photo_id})
@@ -524,8 +581,9 @@ def try_post_match(matches):
         if not d:
             continue
         dt = datetime.fromisoformat(d.replace("Z", "+00:00"))
-        if now - timedelta(days=2) <= dt <= now and f"post_{m['id']}" not in posted:
-            finished.append((dt, m))
+        key = f"post_{m['id']}"
+        if now - timedelta(days=2) <= dt <= now and key not in posted:
+            finished.append((dt, m, key))
 
     if not finished:
         return False
@@ -534,7 +592,7 @@ def try_post_match(matches):
         key=lambda x: (x[1].get("_league_code") in EUROPEAN_CODES, x[0].timestamp()),
         reverse=True,
     )
-    _, m = finished[0]
+    _, m, key = finished[0]
 
     home = m["homeTeam"]["name"]
     away = m["awayTeam"]["name"]
@@ -556,7 +614,7 @@ def try_post_match(matches):
     )
     pid = upload_photo_bytes(img)
     if publish_post(msg, pid):
-        posted.append(f"post_{m['id']}")
+        posted.append(key)
         return True
     return False
 
@@ -571,8 +629,9 @@ def try_pre_match_prediction(matches):
         if not d:
             continue
         dt = datetime.fromisoformat(d.replace("Z", "+00:00"))
-        if now <= dt <= now + timedelta(days=5) and match_key(m) not in posted:
-            upcoming.append((dt, m))
+        key = f"pre_{m['id']}"
+        if now <= dt <= now + timedelta(days=5) and key not in posted:
+            upcoming.append((dt, m, key))
 
     if not upcoming:
         return False
@@ -581,7 +640,7 @@ def try_pre_match_prediction(matches):
         key=lambda x: (x[1].get("_league_code") in EUROPEAN_CODES, -x[0].timestamp()),
         reverse=True,
     )
-    _, m = upcoming[0]
+    _, m, key = upcoming[0]
 
     home = m["homeTeam"]["name"]
     away = m["awayTeam"]["name"]
@@ -601,7 +660,7 @@ def try_pre_match_prediction(matches):
     )
     pid = upload_photo_bytes(img)
     if publish_post(msg, pid):
-        posted.append(f"pre_{m['id']}")
+        posted.append(key)
         return True
     return False
 
@@ -625,7 +684,7 @@ def try_player_spotlight():
         chosen = None
         for s in scorers:
             p_name = s["player"]["name"]
-            key = f"player_{code}_{p_name}_{s.get('goals')}"
+            key = f"player_{code}_{normalize_text(p_name)}_{s.get('goals')}_{s.get('assists')}"
             if key not in posted:
                 chosen = (key, s)
                 break
@@ -667,7 +726,7 @@ def try_player_spotlight():
 
 
 def try_crazy_football():
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d-%H")
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     key = f"crazy_{today}"
     if key in posted:
         return False
@@ -760,11 +819,15 @@ def fetch_latest_news():
                 if not title or not link:
                     continue
                 image = extract_image_from_item(item, desc_raw)
+                norm_link = normalize_link(link)
+                th = title_hash(title)
                 candidates.append({
                     "source": source_name,
                     "title": title,
                     "desc": desc,
                     "link": link,
+                    "norm_link": norm_link,
+                    "title_hash": th,
                     "image": image,
                 })
         except Exception as e:
@@ -773,7 +836,11 @@ def fetch_latest_news():
     if not candidates:
         return []
 
-    fresh = [c for c in candidates if f"news_{c['link']}" not in posted]
+    fresh = [
+        c for c in candidates
+        if f"news_{c['norm_link']}" not in posted
+        and f"title_{c['title_hash']}" not in posted
+    ]
     return fresh
 
 
@@ -836,7 +903,8 @@ Rules:
         pid = upload_photo_bytes(card, "news_card.png")
 
     if publish_post(msg, pid):
-        posted.append(f"news_{chosen['link']}")
+        posted.append(f"news_{chosen['norm_link']}")
+        posted.append(f"title_{chosen['title_hash']}")
         return True
     return False
 
@@ -897,8 +965,9 @@ def try_standings():
 
 
 def try_generic_football_update():
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d-%H")
-    key = f"update_{today}"
+    now = datetime.now(timezone.utc)
+    slot = now.hour // 6
+    key = f"update_{now.strftime('%Y-%m-%d')}_{slot}"
     if key in posted:
         return False
 
@@ -986,7 +1055,7 @@ def main():
             print(f"Pillar {name} failed:", e)
             traceback.print_exc()
 
-    # 5. Final fallback so Page never goes silent
+    # 5. Final fallback
     print("=== Fallback update ===")
     try:
         if try_generic_football_update():
