@@ -675,9 +675,31 @@ def get_match_score(m):
     return hs, as_
 
 
-def fetch_all_matches():
+def fetch_all_matches(live_only=False):
     headers = {"X-Auth-Token": FOOTBALL_API_KEY}
     matches = []
+
+    if live_only:
+        try:
+            r = requests.get(
+                "https://api.football-data.org/v4/matches",
+                headers=headers,
+                params={"competitions": ",".join(LEAGUE_CODES)},
+                timeout=20,
+            )
+            print("Live-only matches API:", r.status_code)
+            if r.status_code == 200:
+                for m in r.json().get("matches", []):
+                    code = m.get("competition", {}).get("code", "")
+                    m["_league_code"] = code
+                    m["_league_name"] = m.get("competition", {}).get("name", LEAGUE_NAMES.get(code, code))
+                    matches.append(m)
+            else:
+                print("Live-only API body:", r.text[:200])
+        except Exception as e:
+            print("Live-only fetch failed:", e)
+        return matches
+
     for code in LEAGUE_CODES:
         try:
             r = requests.get(
@@ -1020,7 +1042,6 @@ STRICT RULES:
 - Output ONLY the post caption."""
 
 
-# ---------- Match Pillars ----------
 def try_live_match(matches):
     live = [m for m in matches if m.get("status") in ("IN_PLAY", "PAUSED")]
     if not live:
@@ -1220,7 +1241,6 @@ def try_pre_match(matches):
     return False
 
 
-# ---------- Other Pillars ----------
 def try_breaking_news():
     if not can_post(1800):
         return False
@@ -1534,39 +1554,39 @@ def try_generic_football_update():
     return False
 
 
-# ---------- Main ----------
 def main():
     global last_index
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    print("The Goal Post bot v4 - match-aware football automation")
+    print("The Goal Post bot v4 - fast live check + match-aware automation")
     print("Event:", event_name)
 
-    matches = fetch_all_matches()
     is_dispatch = event_name == "repository_dispatch"
+    matches = fetch_all_matches(live_only=is_dispatch)
 
-    # 1. LIVE
+    # 1. LIVE match update (always first)
     if try_live_match(matches):
         save_history()
         print("Posted: LIVE match update")
         return
 
-    # 2. POST-MATCH
+    # For 2-minute live-check triggers, stop here if no live change
+    if is_dispatch:
+        print("Live-check dispatch: no live score/status change; exiting silently.")
+        return
+
+    # 2. POST-MATCH summary
     if try_post_match(matches):
         save_history()
         print("Posted: Post-match summary")
         return
 
-    # 3. PRE-MATCH
+    # 3. PRE-MATCH analysis
     if try_pre_match(matches):
         save_history()
         print("Posted: Pre-match analysis")
         return
 
-    if is_dispatch:
-        print("Live-check dispatch: no match action needed; exiting silently without news.")
-        return
-
-    # 4. Scheduled/manual: rotate other pillars
+    # 4. Rotate other pillars on scheduled/manual full runs
     generators = [
         ("breaking_news", try_breaking_news),
         ("transfer_rumour", try_transfer_rumour),
