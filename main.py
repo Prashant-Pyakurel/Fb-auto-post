@@ -31,9 +31,18 @@ LEAGUE_NAMES = {
     "PPL": "Primeira Liga",
 }
 
+UNDERSTAT_CODES = {
+    "PL": "EPL",
+    "PD": "La_liga",
+    "BL1": "Bundesliga",
+    "SA": "Serie_A",
+    "FL1": "Ligue_1",
+}
+
 EUROPEAN_CODES = {"CL", "EL"}
 
-RSS_FEEDS = [
+# General news / transfers / interviews
+NEWS_FEEDS = [
     ("BBC Football", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports Football", "https://www.skysports.com/rss/12040"),
     ("The Guardian Football", "https://www.theguardian.com/football/rss"),
@@ -43,9 +52,16 @@ RSS_FEEDS = [
     ("Get French Football News", "https://www.getfootballnewsfrance.com/feed"),
 ]
 
+# Tactical analysis / coach attitude / long-form football insight
+ANALYSIS_FEEDS = [
+    ("Total Football Analysis", "https://totalfootballanalysis.com/feed"),
+    ("Coaches' Voice", "https://www.coachesvoice.com/feed/"),
+    ("These Football Times", "https://thesefootballtimes.co/feed/"),
+]
+
 HISTORY_FILE = "history.json"
 
-# ---------- State (safe migration from old list format) ----------
+# ---------- State (handles old list format) ----------
 if os.path.exists(HISTORY_FILE):
     try:
         with open(HISTORY_FILE, "r") as f:
@@ -69,14 +85,13 @@ last_index = state.get("last_index", 0)
 
 def save_history():
     global posted, last_index
-    # keep unique and bounded
     seen = set()
     clean = []
     for item in posted:
         if item not in seen:
             seen.add(item)
             clean.append(item)
-    posted = clean[-400:]
+    posted = clean[-450:]
     with open(HISTORY_FILE, "w") as f:
         json.dump({"posted": posted, "last_index": last_index}, f, indent=2)
     print(f"Saved history.json ({len(posted)} entries)")
@@ -117,7 +132,7 @@ def load_fonts():
         return f, f, f, f
 
 
-# ---------- Gemini with auto model discovery + retries ----------
+# ---------- Gemini with auto model + retries ----------
 _models_cache = None
 
 
@@ -245,7 +260,6 @@ def download_image_bytes(url):
 
 
 def publish_post(message, photo_id=None):
-    # Extra last-line duplicate guard directly against recent FB posts
     recent = get_recent_fb_messages(10)
     norm_new = normalize_text(message)
     for old in recent:
@@ -396,7 +410,7 @@ def make_text_card(top_label, title, body_lines, bg_img=None):
     return to_png_bytes(img)
 
 
-def make_news_card(source_name, title, body_lines, bg_bytes=None):
+def make_news_card(source_name, title, body_lines, bg_bytes=None, label="BREAKING FOOTBALL NEWS"):
     W, H = 1200, 630
     if bg_bytes:
         try:
@@ -413,7 +427,7 @@ def make_news_card(source_name, title, body_lines, bg_bytes=None):
     big, med, small, tiny = load_fonts()
 
     draw.rectangle([0, 0, 24, H], fill=(0, 210, 120))
-    draw.text((70, 65), f"{source_name.upper()} • BREAKING FOOTBALL NEWS"[:52], fill=(120, 230, 180), font=small, anchor="lm")
+    draw.text((70, 65), f"{source_name.upper()} • {label}"[:56], fill=(120, 230, 180), font=small, anchor="lm")
 
     y = 165
     for ln in wrap_text(title, 30, 3):
@@ -425,7 +439,7 @@ def make_news_card(source_name, title, body_lines, bg_bytes=None):
         draw.text((W / 2, y), ln, fill=(225, 232, 240), font=small, anchor="mm")
         y += 46
 
-    draw.text((70, H - 45), "The Goal Post • Automated Football News", fill=(140, 160, 180), font=tiny, anchor="lm")
+    draw.text((70, H - 45), "The Goal Post • Automated Football Update", fill=(140, 160, 180), font=tiny, anchor="lm")
     return to_png_bytes(img)
 
 
@@ -464,7 +478,7 @@ def make_player_graphic(player_name, team_name, league_name, goals, assists, pho
     draw.text((60, 70), f"{league_name.upper()} • PLAYER SPOTLIGHT"[:46], fill=(120, 220, 180), font=small, anchor="lm")
     draw.text((60, 190), player_name[:24], fill=(255, 255, 255), font=big, anchor="lm")
     draw.text((60, 280), f"Club: {team_name}"[:36], fill=(200, 220, 230), font=med, anchor="lm")
-    draw.text((60, 390), f"⚽ Goals: {goals}   🎯 Assists: {assists}", fill=(255, 220, 100), font=med, anchor="lm")
+    draw.text((60, 390), f"Goals: {goals}   Assists: {assists}", fill=(255, 220, 100), font=med, anchor="lm")
     draw.text((60, 510), "The Goal Post • Automated Football Update", fill=(140, 160, 180), font=tiny, anchor="lm")
 
     if photo_img:
@@ -519,12 +533,158 @@ def match_key(m):
     return f"match_{m['id']}_{m['status']}_{ft.get('home')}_{ft.get('away')}"
 
 
+def get_local_team_form(matches, team_name, code, limit=5):
+    """Derive recent form from already-fetched matches (no extra API calls)."""
+    team_lower = normalize_text(team_name)
+    finished = []
+    for m in matches:
+        if m.get("_league_code") != code or m.get("status") != "FINISHED":
+            continue
+        h = normalize_text(m["homeTeam"]["name"])
+        a = normalize_text(m["awayTeam"]["name"])
+        if team_lower not in (h, a):
+            continue
+        d = m.get("utcDate")
+        if not d:
+            continue
+        finished.append((d, m, h, a))
+    finished.sort(key=lambda x: x[0], reverse=True)
+    results = []
+    gf, ga = 0, 0
+    for _, m, h, a in finished[:limit]:
+        ft = m.get("score", {}).get("fullTime", {})
+        hs, as_ = ft.get("home"), ft.get("away")
+        if hs is None or as_ is None:
+            continue
+        if team_lower == h:
+            gf += hs
+            ga += as_
+            results.append("W" if hs > as_ else "D" if hs == as_ else "L")
+        else:
+            gf += as_
+            ga += hs
+            results.append("W" if as_ > hs else "D" if as_ == hs else "L")
+    return {"form": "".join(results) if results else "N/A", "gf": gf, "ga": ga}
+
+
+# ---------- Understat xG (optional free performance context) ----------
+def get_understat_xg(league_code):
+    ust_code = UNDERSTAT_CODES.get(league_code)
+    if not ust_code:
+        return {}
+    try:
+        url = f"https://understat.com/league/{ust_code}"
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+        if r.status_code != 200:
+            print("Understat status:", r.status_code)
+            return {}
+        m = re.search(r"var teamsData = JSON\.parse\('(.*?)'\);", r.text)
+        if not m:
+            print("Understat teamsData not found")
+            return {}
+        raw = m.group(1)
+        fixed = re.sub(r"\\x([0-9a-fA-F]{2})", lambda x: chr(int(x.group(1), 16)), raw)
+        data = json.loads(fixed)
+        result = {}
+        for tid, tinfo in data.items():
+            title = tinfo.get("title", "")
+            hist = tinfo.get("history", [])
+            if not hist:
+                continue
+            recent = hist[-5:]
+            xg = sum(float(x.get("xG", 0)) for x in recent)
+            xga = sum(float(x.get("xGA", 0)) for x in recent)
+            pts = sum(3 if x.get("result") == "w" else 1 if x.get("result") == "d" else 0 for x in recent)
+            result[normalize_text(title)] = {
+                "name": title,
+                "xg_last5": round(xg, 2),
+                "xga_last5": round(xga, 2),
+                "form_pts_last5": pts,
+            }
+        return result
+    except Exception as e:
+        print("Understat xG failed:", e)
+        return {}
+
+
+def find_team_xg(xg_map, team_name):
+    key = normalize_text(team_name)
+    if not key or not xg_map:
+        return None
+    if key in xg_map:
+        return xg_map[key]
+    for k, v in xg_map.items():
+        if key in k or k in key:
+            return v
+    return None
+
+
+# ---------- RSS Fetching ----------
+def extract_image_from_item(item, desc_raw):
+    image = None
+    for child in item:
+        tag = child.tag.lower()
+        if "thumbnail" in tag and child.attrib.get("url"):
+            image = child.attrib["url"]
+            break
+        if "content" in tag and child.attrib.get("url"):
+            url = child.attrib["url"]
+            if any(url.lower().endswith(ext) for ext in (".jpg", ".jpeg", ".png", ".webp")) or "image" in child.attrib.get("type", ""):
+                image = url
+                break
+        if tag.endswith("enclosure") and "image" in child.attrib.get("type", ""):
+            image = child.attrib.get("url")
+            break
+    if not image and desc_raw:
+        mm = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc_raw)
+        if mm:
+            image = mm.group(1)
+    return image
+
+
+def fetch_rss_items(feeds):
+    candidates = []
+    for source_name, feed_url in feeds:
+        try:
+            r = requests.get(feed_url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+            r.raise_for_status()
+            root = ET.fromstring(r.content)
+            for item in root.findall("./channel/item"):
+                title = (item.findtext("title") or "").strip()
+                desc_raw = (item.findtext("description") or "").strip()
+                desc = re.sub(r"<[^>]+>", "", desc_raw)
+                desc = re.sub(r"\s+", " ", desc).strip()[:600]
+                link = (item.findtext("link") or "").strip()
+                if not title or not link:
+                    continue
+                image = extract_image_from_item(item, desc_raw)
+                norm_link = normalize_link(link)
+                th = title_hash(title)
+                candidates.append({
+                    "source": source_name,
+                    "title": title,
+                    "desc": desc,
+                    "link": link,
+                    "norm_link": norm_link,
+                    "title_hash": th,
+                    "image": image,
+                })
+        except Exception as e:
+            print(f"RSS failed ({source_name}):", e)
+    return candidates
+
+
+def filter_fresh(candidates):
+    return [
+        c for c in candidates
+        if f"news_{c['norm_link']}" not in posted
+        and f"title_{c['title_hash']}" not in posted
+    ]
+
+
 # ---------- Content Pillars ----------
 def try_live_match(matches):
-    live = [
-        m for m in matches
-        if m.get("status") in ("LIVE", "IN_PLAY", "PAUSED")
-    ]
+    live = [m for m in matches if m.get("status") in ("LIVE", "IN_PLAY", "PAUSED")]
     if not live:
         return False
 
@@ -537,7 +697,6 @@ def try_live_match(matches):
         ft = m.get("score", {}).get("fullTime", {})
         hs, as_ = ft.get("home"), ft.get("away")
         state_key = f"live_{m['id']}_{m['status']}_{hs}_{as_}"
-
         if state_key in posted:
             continue
 
@@ -547,14 +706,11 @@ def try_live_match(matches):
         status_label = match_status_label(m["status"])
         comp = m.get("_league_name", "Football")
 
-        print(f"Live change detected: {home} {score_line} {away} [{status_label}]")
-
+        print(f"Live change: {home} {score_line} {away} [{status_label}]")
         msg = ask_gemini(
             f"Write a short live match update for Facebook.\n"
-            f"League: {comp}\nMatch: {home} vs {away}\n"
-            f"Status: {status_label}\nScore: {score_line}\n"
-            f"Include 2-3 emojis and 2 hashtags. Under 220 characters. "
-            f"Return ONLY post text."
+            f"League: {comp}\nMatch: {home} vs {away}\nStatus: {status_label}\nScore: {score_line}\n"
+            f"Include 2-3 emojis and 2 hashtags. Under 220 characters. Return ONLY post text."
         )
         img = make_match_graphic(
             comp, home, away, score_line, status_label,
@@ -598,19 +754,36 @@ def try_post_match(matches):
     away = m["awayTeam"]["name"]
     ft = m.get("score", {}).get("fullTime", {})
     hs, as_ = ft.get("home"), ft.get("away")
+    code = m.get("_league_code", "")
     comp = m.get("_league_name", "League")
     score_line = f"{hs} - {as_}" if hs is not None and as_ is not None else "FT"
 
+    home_form = get_local_team_form(matches, home, code)
+    away_form = get_local_team_form(matches, away, code)
+    xg_map = get_understat_xg(code) if code in UNDERSTAT_CODES else {}
+    hx = find_team_xg(xg_map, home)
+    ax = find_team_xg(xg_map, away)
+
+    xg_text = ""
+    if hx or ax:
+        xg_text = (
+            f"\nPerformance (last 5 xG): {home} {hx['xg_last5'] if hx else 'N/A'}, "
+            f"{away} {ax['xg_last5'] if ax else 'N/A'}"
+        )
+
     msg = ask_gemini(
-        f"Write a Facebook POST-MATCH SUMMARY post.\n"
+        f"Write a Facebook POST-MATCH REVIEW post.\n"
         f"League: {comp}\nResult: {home} {score_line} {away}\n"
-        f"Give a short tactical takeaway (game attitude: tempo, pressing, key turning point).\n"
+        f"{home} recent form: {home_form['form']} (GF {home_form['gf']}, GA {home_form['ga']})\n"
+        f"{away} recent form: {away_form['form']} (GF {away_form['gf']}, GA {away_form['ga']})"
+        f"{xg_text}\n"
+        f"Give a short tactical takeaway and coach/player game attitude.\n"
         f"Use 2-3 emojis and 2 hashtags. Under 240 characters. Return ONLY post text."
     )
     img = make_match_graphic(
         comp, home, away, score_line, "FULL TIME",
         m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
-        subtitle="Post-Match Summary & Analysis",
+        subtitle="Post-Match Review & Game Attitude",
     )
     pid = upload_photo_bytes(img)
     if publish_post(msg, pid):
@@ -644,23 +817,142 @@ def try_pre_match_prediction(matches):
 
     home = m["homeTeam"]["name"]
     away = m["awayTeam"]["name"]
+    code = m.get("_league_code", "")
     comp = m.get("_league_name", "League")
     kickoff = m.get("utcDate", "")
 
+    home_form = get_local_team_form(matches, home, code)
+    away_form = get_local_team_form(matches, away, code)
+    xg_map = get_understat_xg(code) if code in UNDERSTAT_CODES else {}
+    hx = find_team_xg(xg_map, home)
+    ax = find_team_xg(xg_map, away)
+
+    xg_text = ""
+    if hx or ax:
+        xg_text = (
+            f"\nLast 5 xG: {home} {hx['xg_last5'] if hx else 'N/A'}, "
+            f"{away} {ax['xg_last5'] if ax else 'N/A'}"
+        )
+
     msg = ask_gemini(
-        f"Create a Facebook PRE-MATCH PREVIEW & PREDICTION post.\n"
+        f"Create a Facebook PRE-MATCH ANALYSIS & PREDICTION post.\n"
         f"League: {comp}\nMatch: {home} vs {away}\nKickoff UTC: {kickoff}\n"
-        f"Include a bold score prediction (e.g. 2-1), favourite, and tactical game attitude/pressing style.\n"
+        f"{home} recent form: {home_form['form']} (GF {home_form['gf']}, GA {home_form['ga']})\n"
+        f"{away} recent form: {away_form['form']} (GF {away_form['gf']}, GA {away_form['ga']})"
+        f"{xg_text}\n"
+        f"Include a bold score prediction, favourite, tactical game attitude/pressing style.\n"
         f"Use 2-3 emojis and 2 hashtags. Under 240 characters. Return ONLY post text."
     )
     img = make_match_graphic(
-        comp, home, away, "VS", "PRE-MATCH PREVIEW",
+        comp, home, away, "VS", "PRE-MATCH ANALYSIS",
         m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
-        subtitle="Prediction + Tactical Preview",
+        subtitle="Prediction + Tactical Attitude",
     )
     pid = upload_photo_bytes(img)
     if publish_post(msg, pid):
         posted.append(key)
+        return True
+    return False
+
+
+def try_transfer_rumour():
+    candidates = fetch_rss_items(NEWS_FEEDS)
+    fresh = filter_fresh(candidates)
+    if not fresh:
+        return False
+
+    kw = re.compile(
+        r"(transfer|sign|loan|deal|here we go|official|bid|contract|unveil|target|move|joins|agree|fee|sack|appoint)",
+        re.I,
+    )
+    matched = [c for c in fresh if kw.search(c["title"] + " " + c["desc"])]
+    if not matched:
+        return False
+
+    matched.sort(key=lambda c: (bool(c.get("image")), len(c["desc"])), reverse=True)
+    chosen = matched[0]
+    print("Transfer/Rumour:", chosen["title"])
+
+    msg = ask_gemini(
+        f"Write a Facebook TRANSFER NEWS / RUMOUR post based on this article.\n"
+        f"Source: {chosen['source']}\nHeadline: {chosen['title']}\nSummary: {chosen['desc']}\n"
+        f"Rewrite in your own words. Clearly frame it as news or rumour. "
+        f"Include 2-3 emojis and 2 hashtags. Under 230 characters. Return ONLY post text."
+    )
+    img_bytes = download_image_bytes(chosen.get("image"))
+    card = make_news_card(
+        chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3),
+        bg_bytes=img_bytes, label="TRANSFER NEWS & RUMOURS"
+    )
+    pid = upload_photo_bytes(card, "transfer_news.png")
+    if publish_post(msg, pid):
+        posted.append(f"news_{chosen['norm_link']}")
+        posted.append(f"title_{chosen['title_hash']}")
+        return True
+    return False
+
+
+def try_interview_attitude():
+    candidates = fetch_rss_items(NEWS_FEEDS)
+    fresh = filter_fresh(candidates)
+    if not fresh:
+        return False
+
+    kw = re.compile(
+        r"(interview|says|admits|reveals|boss|coach|manager|mentality|attitude|quotes|confident|warning|blast|hits out|insists|demands|praises)",
+        re.I,
+    )
+    matched = [c for c in fresh if kw.search(c["title"] + " " + c["desc"])]
+    if not matched:
+        return False
+
+    matched.sort(key=lambda c: (bool(c.get("image")), len(c["desc"])), reverse=True)
+    chosen = matched[0]
+    print("Interview/Attitude:", chosen["title"])
+
+    msg = ask_gemini(
+        f"Write a Facebook post highlighting a football interview / coach-player attitude quote.\n"
+        f"Source: {chosen['source']}\nHeadline: {chosen['title']}\nSummary: {chosen['desc']}\n"
+        f"Rewrite in your own words, capture the mentality and attitude.\n"
+        f"Include 2-3 emojis and 2 hashtags. Under 230 characters. Return ONLY post text."
+    )
+    img_bytes = download_image_bytes(chosen.get("image"))
+    card = make_news_card(
+        chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3),
+        bg_bytes=img_bytes, label="INTERVIEW & GAME ATTITUDE"
+    )
+    pid = upload_photo_bytes(card, "interview_attitude.png")
+    if publish_post(msg, pid):
+        posted.append(f"news_{chosen['norm_link']}")
+        posted.append(f"title_{chosen['title_hash']}")
+        return True
+    return False
+
+
+def try_tactical_analysis():
+    candidates = fetch_rss_items(ANALYSIS_FEEDS)
+    fresh = filter_fresh(candidates)
+    if not fresh:
+        return False
+
+    chosen = fresh[0]
+    print("Tactical Analysis:", chosen["source"], "|", chosen["title"])
+
+    msg = ask_gemini(
+        f"Write a short Facebook TACTICAL ANALYSIS / FOOTBALL INSIGHT post based on this article.\n"
+        f"Source: {chosen['source']}\nHeadline: {chosen['title']}\nSummary: {chosen['desc']}\n"
+        f"Turn it into an easy-to-understand fan insight (formation, pressing, game attitude).\n"
+        f"Include 2-3 emojis and 2 hashtags. Under 230 characters. Return ONLY post text."
+    )
+    img_bytes = download_image_bytes(chosen.get("image"))
+    card = make_news_card(
+        chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3),
+        bg_bytes=img_bytes, label="TACTICAL ANALYSIS"
+    )
+    pid = upload_photo_bytes(card, "tactical_analysis.png")
+    if publish_post(msg, pid):
+        posted.append(f"news_{chosen['norm_link']}")
+        posted.append(f"title_{chosen['title_hash']}")
         return True
     return False
 
@@ -701,16 +993,15 @@ def try_player_spotlight():
 
         print(f"Player Spotlight: {p_name} ({team_name})")
         photo_img, _ = get_real_player_photo(p_name)
-
         if not photo_img:
             photo_img = generate_crazy_ai_image(
-                f"dramatic action photo of a football striker resembling {p_name}, stadium lights, cinematic"
+                f"dramatic action photo of football striker resembling {p_name}, stadium lights, cinematic"
             )
             if photo_img:
                 photo_img = photo_img.convert("RGBA")
 
         msg = ask_gemini(
-            f"Write a hype Facebook post for this top scorer.\n"
+            f"Write a hype Facebook post about this top scorer.\n"
             f"Player: {p_name}\nClub: {team_name}\nLeague: {league_name}\n"
             f"Goals: {goals}, Assists: {assists}\n"
             f"Include 2-3 emojis and 2 hashtags. Under 230 characters. Return ONLY post text."
@@ -722,6 +1013,42 @@ def try_player_spotlight():
             return True
     except Exception as e:
         print("Player spotlight failed:", e)
+    return False
+
+
+def try_team_performance_xg():
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    key = f"teamperf_{today}"
+    if key in posted:
+        return False
+
+    code = random.choice(["PL", "PD", "BL1", "SA", "FL1"])
+    xg_map = get_understat_xg(code)
+    if not xg_map:
+        return False
+
+    teams = list(xg_map.values())
+    teams.sort(key=lambda t: t["xg_last5"], reverse=True)
+    top = teams[0]
+    low = teams[-1]
+    league_name = LEAGUE_NAMES.get(code, code)
+
+    msg = ask_gemini(
+        f"Write a short Facebook post about {league_name} team performance using xG stats.\n"
+        f"Best recent xG: {top['name']} (xG {top['xg_last5']}, xGA {top['xga_last5']}, form pts {top['form_pts_last5']}/15)\n"
+        f"Struggling xG: {low['name']} (xG {low['xg_last5']}, xGA {low['xga_last5']}, form pts {low['form_pts_last5']}/15)\n"
+        f"Explain what it says about their attacking/defensive attitude.\n"
+        f"Include 2-3 emojis and 2 hashtags. Under 240 characters. Return ONLY post text."
+    )
+    card = make_text_card(
+        f"{league_name} • xG PERFORMANCE",
+        f"xG Leaders & Strugglers",
+        wrap_text(msg, 55, 4),
+    )
+    pid = upload_photo_bytes(card, "xg_performance.png")
+    if publish_post(msg, pid):
+        posted.append(key)
+        return True
     return False
 
 
@@ -737,15 +1064,14 @@ Pick one vibe: bizarre football history, hilarious meme-like scenario, crazy hot
 Include a punchy hook + 2 funny sentences + 3 emojis + 2 hashtags. Under 240 characters.
 Return ONLY the post text."""
     )
-
     img_prompt = ask_gemini(
-        f"Based on this crazy football post, write a short surreal funny image generation prompt (max 18 words):\n{msg}\nReturn ONLY the image prompt."
+        f"Based on this crazy football post, write a short surreal funny image prompt (max 18 words):\n{msg}\nReturn ONLY the image prompt."
     )
     ai_img = generate_crazy_ai_image(img_prompt or "surreal funny football meme, dramatic stadium, crazy celebration, vibrant")
     if ai_img:
-        img_bytes = make_text_card("CRAZY FOOTBALL 🤯", "Viral Football Moment", wrap_text(msg, 55, 4), bg_img=ai_img)
+        img_bytes = make_text_card("CRAZY FOOTBALL", "Viral Football Moment", wrap_text(msg, 55, 4), bg_img=ai_img)
     else:
-        img_bytes = make_text_card("CRAZY FOOTBALL 🤯", "Viral Football Moment", wrap_text(msg, 55, 4))
+        img_bytes = make_text_card("CRAZY FOOTBALL", "Viral Football Moment", wrap_text(msg, 55, 4))
 
     pid = upload_photo_bytes(img_bytes, "crazy_post.png")
     if publish_post(msg, pid):
@@ -776,135 +1102,6 @@ def try_team_stadium_vibe():
     pid = upload_photo_bytes(img_bytes, "team_vibe.png")
     if publish_post(msg, pid):
         posted.append(key)
-        return True
-    return False
-
-
-# ---------- RSS News Fetcher ----------
-def extract_image_from_item(item, desc_raw):
-    image = None
-    for child in item:
-        tag = child.tag.lower()
-        if "thumbnail" in tag and child.attrib.get("url"):
-            image = child.attrib["url"]
-            break
-        if "content" in tag and child.attrib.get("url"):
-            url = child.attrib["url"]
-            if any(url.lower().endswith(ext) for ext in (".jpg", ".jpeg", ".png", ".webp")) or "image" in child.attrib.get("type", ""):
-                image = url
-                break
-        if tag.endswith("enclosure") and "image" in child.attrib.get("type", ""):
-            image = child.attrib.get("url")
-            break
-    if not image and desc_raw:
-        mm = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc_raw)
-        if mm:
-            image = mm.group(1)
-    return image
-
-
-def fetch_latest_news():
-    candidates = []
-    for source_name, feed_url in RSS_FEEDS:
-        try:
-            r = requests.get(feed_url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
-            r.raise_for_status()
-            root = ET.fromstring(r.content)
-            for item in root.findall("./channel/item"):
-                title = (item.findtext("title") or "").strip()
-                desc_raw = (item.findtext("description") or "").strip()
-                desc = re.sub(r"<[^>]+>", "", desc_raw)
-                desc = re.sub(r"\s+", " ", desc).strip()[:600]
-                link = (item.findtext("link") or "").strip()
-                if not title or not link:
-                    continue
-                image = extract_image_from_item(item, desc_raw)
-                norm_link = normalize_link(link)
-                th = title_hash(title)
-                candidates.append({
-                    "source": source_name,
-                    "title": title,
-                    "desc": desc,
-                    "link": link,
-                    "norm_link": norm_link,
-                    "title_hash": th,
-                    "image": image,
-                })
-        except Exception as e:
-            print(f"RSS failed ({source_name}):", e)
-
-    if not candidates:
-        return []
-
-    fresh = [
-        c for c in candidates
-        if f"news_{c['norm_link']}" not in posted
-        and f"title_{c['title_hash']}" not in posted
-    ]
-    return fresh
-
-
-def try_publish_news():
-    fresh = fetch_latest_news()
-    if not fresh:
-        print("No fresh news articles found.")
-        return False
-
-    keyword_re = re.compile(
-        r"(transfer|sign|loan|deal|here we go|official|injur|return|boss|coach|manager|interview|says|admits|confirm|target|bid|contract|unveil|sack|appoint|derby|champions league|premier league|la liga|serie a|bundesliga|ligue 1)",
-        re.I,
-    )
-
-    def score_item(c):
-        s = 0
-        if c.get("image"):
-            s += 3
-        if keyword_re.search(c["title"] + " " + c["desc"]):
-            s += 4
-        if len(c["desc"]) > 80:
-            s += 1
-        return s
-
-    fresh.sort(key=score_item, reverse=True)
-    chosen = fresh[0]
-    print("Selected News:", chosen["source"], "|", chosen["title"])
-
-    msg = ask_gemini(
-        f"""Write an engaging Facebook football news post based on this article.
-Source: {chosen['source']}
-Headline: {chosen['title']}
-Summary: {chosen['desc']}
-
-Rules:
-- Rewrite in your own words (do not copy sentences directly).
-- Make it exciting, clear, and fan-friendly.
-- Include 2-3 emojis and 2 relevant hashtags.
-- Keep under 240 characters.
-- Return ONLY the post text."""
-    )
-    print("AI message:", msg)
-
-    img_bytes = download_image_bytes(chosen.get("image"))
-    if img_bytes:
-        card = make_news_card(
-            chosen["source"],
-            chosen["title"],
-            wrap_text(chosen["desc"], 56, 3),
-            bg_bytes=img_bytes,
-        )
-        pid = upload_photo_bytes(card, "news_photo.png")
-    else:
-        card = make_news_card(
-            chosen["source"],
-            chosen["title"],
-            wrap_text(chosen["desc"], 56, 3),
-            bg_bytes=None,
-        )
-        pid = upload_photo_bytes(card, "news_card.png")
-
-    if publish_post(msg, pid):
-        posted.append(f"news_{chosen['norm_link']}")
-        posted.append(f"title_{chosen['title_hash']}")
         return True
     return False
 
@@ -976,9 +1173,7 @@ def try_generic_football_update():
 Include 2-3 emojis and 2 hashtags. Under 220 characters. Return ONLY post text."""
     )
     card = make_news_card(
-        "The Goal Post",
-        "Daily Football Update",
-        wrap_text(msg, 56, 3),
+        "The Goal Post", "Daily Football Update", wrap_text(msg, 56, 3)
     )
     pid = upload_photo_bytes(card, "daily_update.png")
     if publish_post(msg, pid):
@@ -1019,25 +1214,18 @@ def main():
     except Exception as e:
         print("Live pillar failed:", e)
 
-    # 3. Prioritize automatic football news
-    print("=== Trying automatic football news ===")
-    try:
-        if try_publish_news():
-            save_history()
-            print("Posted: News")
-            return
-    except Exception as e:
-        print("News publish failed:", e)
-        traceback.print_exc()
-
-    # 4. Rotate through other rich content pillars
+    # 3. Rotate through all trusted content pillars
     generators = [
-        ("post_match", lambda: try_post_match(matches)),
         ("pre_match", lambda: try_pre_match_prediction(matches)),
+        ("post_match", lambda: try_post_match(matches)),
+        ("transfer_rumour", try_transfer_rumour),
+        ("interview_attitude", try_interview_attitude),
+        ("tactical_analysis", try_tactical_analysis),
         ("player_spotlight", try_player_spotlight),
-        ("crazy_football", try_crazy_football),
-        ("team_vibe", try_team_stadium_vibe),
+        ("team_performance_xg", try_team_performance_xg),
         ("standings", try_standings),
+        ("team_vibe", try_team_stadium_vibe),
+        ("crazy_football", try_crazy_football),
     ]
 
     n = len(generators)
@@ -1055,7 +1243,7 @@ def main():
             print(f"Pillar {name} failed:", e)
             traceback.print_exc()
 
-    # 5. Final fallback
+    # 4. Final fallback
     print("=== Fallback update ===")
     try:
         if try_generic_football_update():
