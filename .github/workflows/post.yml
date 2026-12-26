@@ -1,55 +1,36 @@
-name: Auto Post to Facebook
-
-on:
-  schedule:
-    - cron: '0 6,10,14,18 * * *'
-  workflow_dispatch:
-  repository_dispatch:
-    types: [live-check]
-
-permissions:
-  contents: write
-
-concurrency:
-  group: fb-auto-post
-  cancel-in-progress: false
-
-jobs:
-  post:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - run: pip install requests pillow
-
-      - run: python main.py
-        env:
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
-
       - name: Save posted history
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
+
+          # Clean any stuck rebase/merge state from previous attempts
+          git rebase --abort 2>/dev/null || true
+          git merge --abort 2>/dev/null || true
+
+          # Commit local history.json if it changed
           git add history.json || true
-          git diff --cached --quiet && exit 0
-          git commit -m "Update content history"
+          git diff --cached --quiet || git commit -m "Update content history"
+
+          # Retry sync + push
           for i in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+            if git push origin HEAD:main; then
               echo "History pushed successfully."
               exit 0
             fi
-            echo "Push attempt $i failed, retrying..."
-            sleep 5
+
+            echo "Push attempt $i failed, syncing with remote..."
+            git fetch origin main
+
+            # Merge remote; on conflict, keep our local history.json
+            git merge -X ours origin/main -m "Merge remote history" || {
+              git checkout --ours history.json || true
+              git add history.json
+              git commit -m "Resolve history conflict" || true
+            }
+
+            sleep 4
           done
+
           echo "Warning: history push failed after 3 attempts."
           exit 1
