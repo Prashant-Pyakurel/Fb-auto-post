@@ -680,6 +680,36 @@ def fetch_all_matches(live_only=False):
     matches = []
 
     if live_only:
+        # 1-call date window: yesterday -> +2 days
+        # Covers post-match (8h), today live/pre, and tomorrow pre-match (24h)
+        now = datetime.now(timezone.utc)
+        date_from = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+        date_to = (now + timedelta(days=2)).strftime("%Y-%m-%d")
+        try:
+            r = requests.get(
+                "https://api.football-data.org/v4/matches",
+                headers=headers,
+                params={
+                    "competitions": ",".join(LEAGUE_CODES),
+                    "dateFrom": date_from,
+                    "dateTo": date_to,
+                },
+                timeout=20,
+            )
+            print("Live-window matches API:", r.status_code)
+            if r.status_code == 200:
+                for m in r.json().get("matches", []):
+                    code = m.get("competition", {}).get("code", "")
+                    m["_league_code"] = code
+                    m["_league_name"] = m.get("competition", {}).get("name", LEAGUE_NAMES.get(code, code))
+                    matches.append(m)
+                return matches
+            else:
+                print("Live-window API body:", r.text[:200])
+        except Exception as e:
+            print("Live-window fetch failed:", e)
+
+        # Fallback: today only
         try:
             r = requests.get(
                 "https://api.football-data.org/v4/matches",
@@ -687,17 +717,16 @@ def fetch_all_matches(live_only=False):
                 params={"competitions": ",".join(LEAGUE_CODES)},
                 timeout=20,
             )
-            print("Live-only matches API:", r.status_code)
+            print("Live-only fallback API:", r.status_code)
             if r.status_code == 200:
                 for m in r.json().get("matches", []):
                     code = m.get("competition", {}).get("code", "")
                     m["_league_code"] = code
                     m["_league_name"] = m.get("competition", {}).get("name", LEAGUE_NAMES.get(code, code))
                     matches.append(m)
-            else:
-                print("Live-only API body:", r.text[:200])
+                return matches
         except Exception as e:
-            print("Live-only fetch failed:", e)
+            print("Live-only fallback failed:", e)
         return matches
 
     for code in LEAGUE_CODES:
@@ -1098,7 +1127,7 @@ Output ONLY the caption."""
 
 
 def try_post_match(matches):
-    if not can_post(1200):
+    if not can_post(600):
         return False
     now = datetime.now(timezone.utc)
     finished = []
@@ -1171,7 +1200,7 @@ def try_post_match(matches):
 
 
 def try_pre_match(matches):
-    if not can_post(900):
+    if not can_post(600):
         return False
     now = datetime.now(timezone.utc)
     upcoming = []
@@ -1554,10 +1583,11 @@ def try_generic_football_update():
     return False
 
 
+# ---------- Main ----------
 def main():
     global last_index
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    print("The Goal Post bot v4 - fast live check + match-aware automation")
+    print("The Goal Post bot v5 - continuous match + news automation")
     print("Event:", event_name)
 
     is_dispatch = event_name == "repository_dispatch"
@@ -1569,24 +1599,26 @@ def main():
         print("Posted: LIVE match update")
         return
 
-    # For 2-minute live-check triggers, stop here if no live change
-    if is_dispatch:
-        print("Live-check dispatch: no live score/status change; exiting silently.")
-        return
-
-    # 2. POST-MATCH summary
+    # 2. POST-MATCH summary (works on BOTH 5-min cron and scheduled runs)
     if try_post_match(matches):
         save_history()
         print("Posted: Post-match summary")
         return
 
-    # 3. PRE-MATCH analysis
+    # 3. PRE-MATCH analysis (works on BOTH 5-min cron and scheduled runs)
     if try_pre_match(matches):
         save_history()
         print("Posted: Pre-match analysis")
         return
 
-    # 4. Rotate other pillars on scheduled/manual full runs
+    # 4. General football content rotation (news, transfers, interviews, tactics, etc.)
+    # Runs continuously even on non-match days, throttled to every 2.5 hours (9000s).
+    # Change 9000 to 7200 (2h) or 10800 (3h) if you want more/less frequent.
+    GENERAL_GAP = 9000
+    if not can_post(GENERAL_GAP):
+        print(f"General content throttled (gap {GENERAL_GAP}s). Next cron will retry.")
+        return
+
     generators = [
         ("breaking_news", try_breaking_news),
         ("transfer_rumour", try_transfer_rumour),
