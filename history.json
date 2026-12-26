@@ -1,7 +1,45 @@
-]{
-  "posted": [],
+{
+  "posted": [
+    "news_https://www.getfootballnewsfrance.com/2026/fc-barcelona-full-back-alejandro-balde-open-to-liverpool-move",
+    "title_5205c1843f9f",
+    "sig_c703079c858d23"
+  ],
   "last_index": 0,
-  "recent_captions": [],
-  "recent_meta": [],
-  "last_news_ts": 0
+  "recent_captions": [
+    "🚨 **SHOCK LIVERPOOL LINK: Alejandro Balde open to Anfield switch!** 🔴👀\n\nAccording to reports from *Foot Mercato* via *Get French Football News*, FC Barcelona full-back Alejandro Balde is reportedly open to the idea of joining Liverpool FC. The\n\n#Football #Soccer #TheGoalPost #TransferNews #ChampionsLeague #PremierLeague #LaLiga #SerieA #Bundesliga #Ligue1"
+  ],
+  "recent_meta": [
+    {
+      "title": "FC Barcelona full-back Alejandro Balde open to Liverpool move",
+      "entities": [
+        "liverpool fc",
+        "having",
+        "foot mercato",
+        "alejandro balde",
+        "fc barcelona"
+      ],
+      "tokens": [
+        "open",
+        "liverpool",
+        "mercato",
+        "balde",
+        "alejandro",
+        "barcelona",
+        "according",
+        "information",
+        "having",
+        "back",
+        "idea",
+        "linked",
+        "full",
+        "away",
+        "reportedly",
+        "foot",
+        "move",
+        "joining"
+      ],
+      "ts": 1798296814.0
+    }
+  ],
+  "last_news_ts": 1798296814.0
 }
