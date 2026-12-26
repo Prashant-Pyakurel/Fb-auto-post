@@ -2,11 +2,17 @@ name: Auto Post to Facebook
 
 on:
   schedule:
-    - cron: '0 6,10,14,18 * * *'   # automatic 4 times daily (UTC)
-  workflow_dispatch:
+    - cron: '0 6,10,14,18 * * *'   # News + rotation: 4 times daily (UTC)
+  workflow_dispatch:               # Manual test button
+  repository_dispatch:
+    types: [live-check]            # Triggered every 2 min by cron-job.org for live scores
 
 permissions:
   contents: write
+
+concurrency:
+  group: fb-auto-post
+  cancel-in-progress: false
 
 jobs:
   post:
@@ -33,5 +39,5 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git pull --rebase || true
           git add history.json || true
-          git diff --cached --quiet || git commit -m "Update news history"
+          git diff --cached --quiet || git commit -m "Update content history"
           git push || true
