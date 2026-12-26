@@ -445,11 +445,27 @@ def download_image_bytes(url):
     return None
 
 
-def publish_post(message, photo_id=None):
+def raw_to_png_bytes(raw):
+    if not raw:
+        return None
+    try:
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        buf = io.BytesIO()
+        im.save(buf, format="PNG")
+        return buf.getvalue()
+    except Exception as e:
+        print("Image convert failed:", e)
+        return None
+
+
+def publish_post(message, photo_ids=None):
     global _fb_recent_cache, last_post_ts
     payload = {"message": message, "access_token": TOKEN}
-    if photo_id:
-        payload["attached_media[0]"] = json.dumps({"media_fbid": photo_id})
+    if photo_ids:
+        if isinstance(photo_ids, str):
+            photo_ids = [photo_ids]
+        for i, pid in enumerate(photo_ids[:10]):
+            payload[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
     res = requests.post(
         f"https://graph.facebook.com/v21.0/{PAGE_ID}/feed",
         data=payload,
@@ -463,6 +479,72 @@ def publish_post(message, photo_id=None):
         _fb_recent_cache = None
         return True
     return False
+
+
+def publish_with_images(message, images):
+    photo_ids = []
+    for img_bytes, fname in images:
+        if not img_bytes:
+            continue
+        pid = upload_photo_bytes(img_bytes, fname)
+        if pid:
+            photo_ids.append(pid)
+    return publish_post(message, photo_ids if photo_ids else None)
+
+
+def generate_ai_image_bytes(prompt, width=1200, height=800):
+    try:
+        encoded = urllib.parse.quote(prompt)
+        seed = random.randint(1, 9999999)
+        url = f"https://image.pollinations.ai/prompt/{encoded}?width={width}&height={height}&nologo=true&seed={seed}"
+        r = requests.get(url, timeout=70)
+        if r.status_code == 200 and len(r.content) > 5000:
+            return raw_to_png_bytes(r.content)
+    except Exception as e:
+        print("Pollinations image failed:", e)
+    return None
+
+
+def get_ai_action_bytes(home, away, comp):
+    prompt = (
+        f"Cinematic realistic sports photo of football match action between {home} and {away} in {comp}, "
+        f"players battling for the ball on pitch, packed stadium crowd blurred background, floodlights, "
+        f"dynamic motion, realistic sports photography, high detail"
+    )
+    return generate_ai_image_bytes(prompt, 1200, 800)
+
+
+def get_ai_stadium_bytes(team_name, context=""):
+    team = team_name or "top European football"
+    prompt = (
+        f"Realistic wide shot of {team} football stadium at night, packed crowd with flags and flares, "
+        f"electric atmosphere, floodlights, {context}, cinematic sports photography"
+    )
+    return generate_ai_image_bytes(prompt, 1200, 800)
+
+
+def get_ai_tactical_bytes(context):
+    prompt = (
+        f"Realistic photo of football tactical coaching board with magnets and arrows in dressing room, "
+        f"coach pointing, players listening, {context}, sports photography"
+    )
+    return generate_ai_image_bytes(prompt, 1200, 800)
+
+
+def get_ai_press_bytes(context):
+    prompt = (
+        f"Realistic photo of football manager press conference, microphones on table, tactical board behind, "
+        f"reporters, media room, {context}, sports photography"
+    )
+    return generate_ai_image_bytes(prompt, 1200, 800)
+
+
+def get_ai_transfer_bytes(context):
+    prompt = (
+        f"Realistic photo of football transfer announcement, player holding club jersey at stadium, "
+        f"cameras flashing, crowd in background, {context}, sports photography"
+    )
+    return generate_ai_image_bytes(prompt, 1200, 800)
 
 
 def get_real_player_photo(player_name):
@@ -483,7 +565,18 @@ def get_real_player_photo(player_name):
     return None, None
 
 
-def get_real_team_banner(team_name):
+def get_real_player_image_bytes(player_name):
+    im, _ = get_real_player_photo(player_name)
+    if im:
+        buf = io.BytesIO()
+        im.convert("RGB").save(buf, format="PNG")
+        return buf.getvalue()
+    return None
+
+
+def get_real_team_images(team_name):
+    urls = []
+    team_info = {}
     try:
         url = f"https://www.thesportsdb.com/api/v1/json/3/searchteams.php?t={urllib.parse.quote(team_name)}"
         r = requests.get(url, timeout=20)
@@ -491,28 +584,20 @@ def get_real_team_banner(team_name):
             teams = r.json().get("teams") or []
             if teams:
                 t = teams[0]
+                team_info = t
                 for field in ("strStadiumThumb", "strFanart1", "strTeamFanart1", "strTeamBadge"):
-                    img_url = t.get(field)
-                    if img_url:
-                        ir = requests.get(img_url, timeout=20)
-                        if ir.status_code == 200:
-                            return Image.open(io.BytesIO(ir.content)).convert("RGB"), t
+                    u = t.get(field)
+                    if u:
+                        urls.append(u)
     except Exception as e:
-        print("TheSportsDB team banner failed:", e)
-    return None, None
-
-
-def generate_crazy_ai_image(prompt):
-    try:
-        encoded = urllib.parse.quote(prompt)
-        seed = random.randint(1, 999999)
-        url = f"https://image.pollinations.ai/prompt/{encoded}?width=1200&height=630&nologo=true&seed={seed}"
-        r = requests.get(url, timeout=60)
-        if r.status_code == 200 and len(r.content) > 5000:
-            return Image.open(io.BytesIO(r.content)).convert("RGB")
-    except Exception as e:
-        print("Pollinations image failed:", e)
-    return None
+        print("TheSportsDB team fetch failed:", e)
+    images = []
+    for u in urls[:2]:
+        raw = download_image_bytes(u)
+        b = raw_to_png_bytes(raw)
+        if b:
+            images.append(b)
+    return images, team_info
 
 
 def wrap_text(text, max_chars=34, max_lines=4):
@@ -674,6 +759,20 @@ def get_match_score(m):
         hs = ht.get("home")
         as_ = ht.get("away")
     return hs, as_
+
+
+def get_match_scorers(m):
+    scorers = []
+    goals = m.get("goals") or []
+    for g in goals:
+        sc = g.get("scorer")
+        if isinstance(sc, dict):
+            name = sc.get("name")
+        else:
+            name = sc
+        if name:
+            scorers.append(name)
+    return scorers
 
 
 def fetch_all_matches(live_only=False):
@@ -1179,13 +1278,24 @@ Output ONLY the caption."""
             posted.append(state_key)
             return False
 
-        img = make_match_graphic(
+        images = []
+        graphic = make_match_graphic(
             comp, home, away, score_line, status_label,
             m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
             subtitle="LIVE MATCH UPDATE",
         )
-        pid = upload_photo_bytes(img)
-        if publish_post(msg, pid):
+        images.append((graphic, "live_score.png"))
+        action = get_ai_action_bytes(home, away, comp)
+        if action:
+            images.append((action, "live_action.png"))
+
+        scorers = get_match_scorers(m)
+        if scorers:
+            scorer_img = get_real_player_image_bytes(scorers[-1])
+            if scorer_img:
+                images.append((scorer_img, "live_scorer.png"))
+
+        if publish_with_images(msg, images):
             posted.append(state_key)
             return True
         return False
@@ -1264,13 +1374,30 @@ def try_post_match(matches):
         posted.append(key)
         return False
 
-    img = make_match_graphic(
+    images = []
+    graphic = make_match_graphic(
         comp, home, away, score_line, "FULL TIME",
         m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
         subtitle="Post-Match Summary, Standings & Next Fixtures",
     )
-    pid = upload_photo_bytes(img)
-    if publish_post(msg, pid):
+    images.append((graphic, "post_score.png"))
+
+    celebration = get_ai_stadium_bytes(home, "fans celebrating after full time, flags and flares")
+    if celebration:
+        images.append((celebration, "post_crowd.png"))
+
+    scorers = get_match_scorers(m)
+    if scorers:
+        scorer_img = get_real_player_image_bytes(scorers[-1])
+        if scorer_img:
+            images.append((scorer_img, "post_scorer.png"))
+
+    if len(images) < 3:
+        tactical = get_ai_tactical_bytes(f"{home} vs {away} post-match tactical review")
+        if tactical:
+            images.append((tactical, "post_tactical.png"))
+
+    if publish_with_images(msg, images):
         posted.append(key)
         return True
     return False
@@ -1289,12 +1416,10 @@ def try_pre_match(matches):
             continue
         dt = datetime.fromisoformat(d.replace("Z", "+00:00"))
         key = f"pre_{m['id']}"
-        # Pre-match analysis only within 2 hours before kickoff
         if now <= dt <= now + timedelta(hours=2) and key not in posted:
             upcoming.append((dt, m, key))
     if not upcoming:
         return False
-    # Prioritize European matches first, then soonest kickoff in the 2-hour window
     upcoming.sort(key=lambda x: (x[1].get("_league_code") in EUROPEAN_CODES, -x[0].timestamp()), reverse=True)
     _, m, key = upcoming[0]
 
@@ -1340,13 +1465,28 @@ def try_pre_match(matches):
         posted.append(key)
         return False
 
-    img = make_match_graphic(
+    images = []
+    graphic = make_match_graphic(
         comp, home, away, "VS", "PRE-MATCH ANALYSIS",
         m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
         subtitle="Preview, Prediction & Last 5 Form",
     )
-    pid = upload_photo_bytes(img)
-    if publish_post(msg, pid):
+    images.append((graphic, "pre_match.png"))
+
+    stadium = get_ai_stadium_bytes(home, "before kickoff, fans filling stands, players warming up")
+    if stadium:
+        images.append((stadium, "pre_stadium.png"))
+
+    press = get_ai_press_bytes(f"{home} vs {away} pre-match press conference")
+    if press:
+        images.append((press, "pre_press.png"))
+
+    if len(images) < 4:
+        tactical = get_ai_tactical_bytes(f"{home} vs {away} tactical preview")
+        if tactical:
+            images.append((tactical, "pre_tactical.png"))
+
+    if publish_with_images(msg, images):
         posted.append(key)
         return True
     return False
@@ -1369,10 +1509,24 @@ def try_breaking_news():
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
-    img_bytes = download_image_bytes(chosen.get("image"))
-    card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3), bg_bytes=img_bytes, label="BREAKING FOOTBALL NEWS")
-    pid = upload_photo_bytes(card, "breaking_news.png")
-    if publish_post(msg, pid):
+
+    images = []
+    raw_article = download_image_bytes(chosen.get("image"))
+    article_png = raw_to_png_bytes(raw_article)
+    if article_png:
+        images.append((article_png, "news_article.png"))
+
+    ai_scene = generate_ai_image_bytes(
+        f"Breaking football news scene about: {chosen['title']}, dramatic stadium crowd, news broadcast atmosphere, realistic sports photo"
+    )
+    if ai_scene:
+        images.append((ai_scene, "news_ai_scene.png"))
+
+    if not images:
+        card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3), bg_bytes=raw_article, label="BREAKING FOOTBALL NEWS")
+        images.append((card, "breaking_news.png"))
+
+    if publish_with_images(msg, images):
         mark_story_used(chosen)
         return True
     return False
@@ -1398,10 +1552,22 @@ def try_transfer_rumour():
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
-    img_bytes = download_image_bytes(chosen.get("image"))
-    card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3), bg_bytes=img_bytes, label="TRANSFER NEWS & RUMOURS")
-    pid = upload_photo_bytes(card, "transfer_news.png")
-    if publish_post(msg, pid):
+
+    images = []
+    raw_article = download_image_bytes(chosen.get("image"))
+    article_png = raw_to_png_bytes(raw_article)
+    if article_png:
+        images.append((article_png, "transfer_article.png"))
+
+    ai_transfer = get_ai_transfer_bytes(f"transfer news: {chosen['title']}")
+    if ai_transfer:
+        images.append((ai_transfer, "transfer_ai.png"))
+
+    if not images:
+        card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3), bg_bytes=raw_article, label="TRANSFER NEWS & RUMOURS")
+        images.append((card, "transfer_news.png"))
+
+    if publish_with_images(msg, images):
         mark_story_used(chosen)
         return True
     return False
@@ -1427,10 +1593,22 @@ def try_interview_attitude():
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
-    img_bytes = download_image_bytes(chosen.get("image"))
-    card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3), bg_bytes=img_bytes, label="INTERVIEW & GAME ATTITUDE")
-    pid = upload_photo_bytes(card, "interview_attitude.png")
-    if publish_post(msg, pid):
+
+    images = []
+    raw_article = download_image_bytes(chosen.get("image"))
+    article_png = raw_to_png_bytes(raw_article)
+    if article_png:
+        images.append((article_png, "interview_article.png"))
+
+    ai_press = get_ai_press_bytes(f"interview about {chosen['title']}")
+    if ai_press:
+        images.append((ai_press, "interview_ai.png"))
+
+    if not images:
+        card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3), bg_bytes=raw_article, label="INTERVIEW & GAME ATTITUDE")
+        images.append((card, "interview_attitude.png"))
+
+    if publish_with_images(msg, images):
         mark_story_used(chosen)
         return True
     return False
@@ -1452,10 +1630,22 @@ def try_tactical_analysis():
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
-    img_bytes = download_image_bytes(chosen.get("image"))
-    card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3), bg_bytes=img_bytes, label="TACTICAL ANALYSIS")
-    pid = upload_photo_bytes(card, "tactical_analysis.png")
-    if publish_post(msg, pid):
+
+    images = []
+    raw_article = download_image_bytes(chosen.get("image"))
+    article_png = raw_to_png_bytes(raw_article)
+    if article_png:
+        images.append((article_png, "tactical_article.png"))
+
+    ai_tactical = get_ai_tactical_bytes(f"tactical analysis: {chosen['title']}")
+    if ai_tactical:
+        images.append((ai_tactical, "tactical_ai.png"))
+
+    if not images:
+        card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3), bg_bytes=raw_article, label="TACTICAL ANALYSIS")
+        images.append((card, "tactical_analysis.png"))
+
+    if publish_with_images(msg, images):
         mark_story_used(chosen)
         return True
     return False
@@ -1496,14 +1686,26 @@ def try_player_spotlight():
         if is_duplicate_caption(msg, strict=True):
             posted.append(key)
             return False
+
+        images = []
+        real_photo_bytes = get_real_player_image_bytes(p_name)
+        if real_photo_bytes:
+            images.append((real_photo_bytes, "player_real.png"))
+
+        action = generate_ai_image_bytes(
+            f"Cinematic realistic action photo of football striker resembling {p_name}, {team_name} jersey, stadium lights, crowd, dynamic shot"
+        )
+        if action:
+            images.append((action, "player_action.png"))
+
         photo_img, _ = get_real_player_photo(p_name)
-        if not photo_img:
-            photo_img = generate_crazy_ai_image(f"dramatic action photo of football striker resembling {p_name}, stadium lights, cinematic")
-            if photo_img:
-                photo_img = photo_img.convert("RGBA")
-        img = make_player_graphic(p_name, team_name, league_name, goals, assists, photo_img)
-        pid = upload_photo_bytes(img)
-        if publish_post(msg, pid):
+        if not photo_img and action:
+            photo_img = Image.open(io.BytesIO(action)).convert("RGBA")
+
+        graphic = make_player_graphic(p_name, team_name, league_name, goals, assists, photo_img)
+        images.append((graphic, "player_card.png"))
+
+        if publish_with_images(msg, images):
             posted.append(key)
             return True
     except Exception as e:
@@ -1533,9 +1735,16 @@ def try_team_performance_xg():
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
+
+    images = []
     card = make_text_card(f"{league_name} • xG PERFORMANCE", "xG Leaders & Strugglers", wrap_text(msg, 55, 4))
-    pid = upload_photo_bytes(card, "xg_performance.png")
-    if publish_post(msg, pid):
+    images.append((card, "xg_card.png"))
+
+    crowd = get_ai_stadium_bytes(top["name"], "fans celebrating strong xG performance")
+    if crowd:
+        images.append((crowd, "xg_crowd.png"))
+
+    if publish_with_images(msg, images):
         posted.append(key)
         return True
     return False
@@ -1555,11 +1764,34 @@ Output ONLY the caption."""
     msg = ensure_hashtags(msg, ["#ViralFootball", "#CrazyFootball"])
     if is_duplicate_caption(msg, strict=True):
         return False
-    img_prompt = ask_gemini(f"Short surreal funny image prompt (max 18 words) for:\n{msg}\nReturn ONLY prompt.", temperature=0.9, max_tokens=100)
-    ai_img = generate_crazy_ai_image(img_prompt or "surreal funny football meme, dramatic stadium, crazy celebration, vibrant")
-    img_bytes = make_text_card("CRAZY FOOTBALL", "Viral Football Moment", wrap_text(msg, 55, 4), bg_img=ai_img) if ai_img else make_text_card("CRAZY FOOTBALL", "Viral Football Moment", wrap_text(msg, 55, 4))
-    pid = upload_photo_bytes(img_bytes, "crazy_post.png")
-    if publish_post(msg, pid):
+
+    images = []
+    img_prompt_1 = ask_gemini(
+        f"Short surreal funny football image prompt (max 18 words) for:\n{msg}\nReturn ONLY prompt.",
+        temperature=0.9,
+        max_tokens=100,
+    )
+    ai_img_1 = generate_ai_image_bytes(
+        img_prompt_1 or "surreal funny football meme, dramatic stadium, crazy celebration, vibrant"
+    )
+    if ai_img_1:
+        images.append((ai_img_1, "crazy_ai_1.png"))
+
+    ai_img_2 = generate_ai_image_bytes(
+        "hilarious surreal football scene, fans and players in absurd celebration, giant trophy, confetti, stadium lights, funny meme style"
+    )
+    if ai_img_2:
+        images.append((ai_img_2, "crazy_ai_2.png"))
+
+    if ai_img_1:
+        bg = Image.open(io.BytesIO(ai_img_1)).convert("RGB")
+        card = make_text_card("CRAZY FOOTBALL", "Viral Football Moment", wrap_text(msg, 55, 4), bg_img=bg)
+        images.append((card, "crazy_card.png"))
+    else:
+        card = make_text_card("CRAZY FOOTBALL", "Viral Football Moment", wrap_text(msg, 55, 4))
+        images.append((card, "crazy_card.png"))
+
+    if publish_with_images(msg, images[:4]):
         posted.append(key)
         return True
     return False
@@ -1574,19 +1806,27 @@ def try_team_stadium_vibe():
         return False
     teams = ["Real Madrid", "Barcelona", "Manchester City", "Arsenal", "Bayern Munich", "Liverpool", "Inter Milan", "Paris Saint-Germain"]
     team_name = random.choice(teams)
-    team_img, team_info = get_real_team_banner(team_name)
+    team_images, team_info = get_real_team_images(team_name)
     stadium = (team_info or {}).get("strStadium") or "home stadium"
-    if not team_img:
-        team_img = generate_crazy_ai_image(f"epic night view of {team_name} stadium packed with fans, flares, cinematic")
     prompt = news_style_prompt("STADIUM ATMOSPHERE & TEAM ATTITUDE", "The Goal Post", f"{team_name} — Stadium Vibe at {stadium}", f"Atmosphere and game attitude of {team_name} at {stadium}.", "Capture crowd energy and home advantage mentality.")
     msg = ask_gemini(prompt, temperature=0.8, max_tokens=1024)
     msg = ensure_hashtags(msg)
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
-    img_bytes = make_text_card(f"{team_name.upper()} • STADIUM VIBE", f"{team_name} Atmosphere", wrap_text(msg, 55, 4), bg_img=team_img)
-    pid = upload_photo_bytes(img_bytes, "team_vibe.png")
-    if publish_post(msg, pid):
+
+    images = []
+    for i, img_b in enumerate(team_images[:2]):
+        images.append((img_b, f"team_real_{i}.png"))
+
+    crowd = get_ai_stadium_bytes(team_name, "packed crowd with flags and flares, electric atmosphere")
+    if crowd:
+        images.append((crowd, "team_crowd.png"))
+
+    card = make_text_card(f"{team_name.upper()} • STADIUM VIBE", f"{team_name} Atmosphere", wrap_text(msg, 55, 4))
+    images.append((card, "team_vibe.png"))
+
+    if publish_with_images(msg, images[:4]):
         posted.append(key)
         return True
     return False
@@ -1635,9 +1875,16 @@ def try_standings():
         if is_duplicate_caption(msg, strict=True):
             posted.append(table_key)
             return False
-        img = make_table_graphic(league_name, rows)
-        pid = upload_photo_bytes(img)
-        if publish_post(msg, pid):
+
+        images = []
+        table_img = make_table_graphic(league_name, rows)
+        images.append((table_img, "table.png"))
+
+        crowd = get_ai_stadium_bytes(top_team, "fans celebrating top of the league, title race atmosphere")
+        if crowd:
+            images.append((crowd, "table_crowd.png"))
+
+        if publish_with_images(msg, images):
             posted.append(table_key)
             return True
     except Exception as e:
@@ -1657,44 +1904,50 @@ def try_generic_football_update():
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
-    card = make_news_card("The Goal Post", "Daily Football Update", wrap_text(msg, 56, 3))
-    pid = upload_photo_bytes(card, "daily_update.png")
-    if publish_post(msg, pid):
+
+    images = []
+    insight_bg = generate_ai_image_bytes(
+        "Cinematic football stadium at night, fans in the crowd, tactical atmosphere, dramatic floodlights, realistic sports photography"
+    )
+    if insight_bg:
+        bg = Image.open(io.BytesIO(insight_bg)).convert("RGB")
+        card = make_text_card("THE GOAL POST • DAILY INSIGHT", "Football Tactical Insight", wrap_text(msg, 55, 4), bg_img=bg)
+        images.append((card, "daily_insight.png"))
+    else:
+        card = make_text_card("THE GOAL POST • DAILY INSIGHT", "Football Tactical Insight", wrap_text(msg, 55, 4))
+        images.append((card, "daily_insight.png"))
+
+    if publish_with_images(msg, images):
         posted.append(key)
         return True
     return False
 
 
-# ---------- Main ----------
 def main():
     global last_index
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    print("The Goal Post bot v6.1 - Pre-match within 2h before kickoff")
+    print("The Goal Post bot v7 - multi-photo football media automation")
     print("Event:", event_name)
 
     is_dispatch = event_name == "repository_dispatch"
     matches = fetch_all_matches(live_only=is_dispatch)
 
-    # 1. LIVE match update (always first)
     if try_live_match(matches):
         save_history()
         print("Posted: LIVE match update")
         return
 
-    # 2. POST-MATCH summary + analysis + standing + upcoming fixtures
     if try_post_match(matches):
         save_history()
         print("Posted: Post-match summary with standings & fixtures")
         return
 
-    # 3. PRE-MATCH analysis (only when kickoff is within 2 hours)
     if try_pre_match(matches):
         save_history()
         print("Posted: Pre-match analysis (within 2h before kickoff)")
         return
 
-    # 4. General football content rotation (non-match hours/days)
-    GENERAL_GAP = 9000  # ~2.5 hours between general posts
+    GENERAL_GAP = 9000
     if not can_post(GENERAL_GAP):
         print(f"General content throttled (gap {GENERAL_GAP}s). Next cron will retry.")
         return
