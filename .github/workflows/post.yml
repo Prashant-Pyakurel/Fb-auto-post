@@ -44,24 +44,34 @@ jobs:
           git rebase --abort 2>/dev/null || true
           git merge --abort 2>/dev/null || true
 
+          # Save whatever this run produced
           cp history.json /tmp/local_history.json 2>/dev/null || true
-          git add history.json || true
-          git diff --cached --quiet || git commit -m "Update content history"
 
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+
+            # Merge local run's history with latest remote history
+            if [ -f /tmp/local_history.json ]; then
+              python merge_history.py
+            fi
+
+            git add history.json || true
+            if git diff --cached --quiet; then
+              echo "No history changes to push."
+              exit 0
+            fi
+
+            git commit -m "Update content history"
+
             if git push origin HEAD:main; then
               echo "History pushed successfully."
               exit 0
             fi
 
-            echo "Push attempt $i failed, fetching remote and merging..."
-            git fetch origin main
-            git checkout origin/main -- history.json 2>/dev/null || true
-            python merge_history.py
-            git add history.json
-            git diff --cached --quiet || git commit -m "Merge history safely" || true
-            sleep 3
+            echo "Push attempt $i failed, retrying..."
+            sleep 4
           done
 
-          echo "Warning: history push failed after 3 attempts."
+          echo "Warning: history push failed after 5 attempts."
           exit 1
