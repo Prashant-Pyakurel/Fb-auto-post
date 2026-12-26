@@ -32,10 +32,18 @@ def union(a, b):
 merged = {
     "posted": union(local.get("posted", []), remote.get("posted", [])),
     "last_index": local.get("last_index", remote.get("last_index", 0)),
-    "recent_captions": union(local.get("recent_captions", []), remote.get("recent_captions", [])),
+    "recent_captions": union(
+        local.get("recent_captions", []), remote.get("recent_captions", [])
+    ),
     "recent_meta": [],
-    "last_news_ts": max(local.get("last_news_ts", 0) or 0, remote.get("last_news_ts", 0) or 0),
-    "last_post_ts": max(local.get("last_post_ts", 0) or 0, remote.get("last_post_ts", 0) or 0),
+    "last_news_ts": max(
+        local.get("last_news_ts", 0) or 0,
+        remote.get("last_news_ts", 0) or 0,
+    ),
+    "last_post_ts": max(
+        local.get("last_post_ts", 0) or 0,
+        remote.get("last_post_ts", 0) or 0,
+    ),
 }
 
 seen_titles = set()
