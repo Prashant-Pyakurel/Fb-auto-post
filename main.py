@@ -39,7 +39,7 @@ LEAGUE_TAGS = {
     "PD": ["#LaLiga", "#LaLigaEA"],
     "BL1": ["#Bundesliga"],
     "SA": ["#SerieA"],
-    "FL1": ["#Ligue1", "#Ligue1UberEats"],
+    "FL1": ["#Ligue1"],
     "DED": ["#Eredivisie"],
     "PPL": ["#PrimeiraLiga"],
 }
@@ -87,7 +87,6 @@ STOPWORDS = {
     "their", "they", "them", "he", "she", "we", "you", "your", "our",
 }
 
-# ---------- State ----------
 DEFAULT_STATE = {
     "posted": [],
     "last_index": 0,
@@ -149,7 +148,6 @@ def save_history():
     print(f"Saved history.json (posted={len(posted)}, captions={len(recent_captions)})")
 
 
-# ---------- Normalization & Similarity ----------
 def normalize_text(text):
     if not text:
         return ""
@@ -191,8 +189,6 @@ def is_similar_text(a, b, seq_threshold=0.78, jaccard_threshold=0.60):
         return False
     if na == nb:
         return True
-
-    # substring containment for very close copies
     if len(na) > 40 and (na in nb or nb in na):
         return True
 
@@ -208,10 +204,7 @@ def is_similar_text(a, b, seq_threshold=0.78, jaccard_threshold=0.60):
             return True
 
     ratio = difflib.SequenceMatcher(None, na[:600], nb[:600]).ratio()
-    if ratio >= seq_threshold:
-        return True
-
-    return False
+    return ratio >= seq_threshold
 
 
 def is_similar_story_title(title_a, title_b):
@@ -237,7 +230,6 @@ def story_signature(title, desc=""):
     return hashlib.md5(sig.encode("utf-8")).hexdigest()[:14]
 
 
-# ---------- Hashtags ----------
 def ensure_hashtags(message, extra_tags=None, min_tags=6, max_tags=10):
     extra_tags = extra_tags or []
     existing = re.findall(r"#[A-Za-z0-9_]+", message)
@@ -255,7 +247,6 @@ def ensure_hashtags(message, extra_tags=None, min_tags=6, max_tags=10):
         if len(ordered) >= max_tags:
             break
 
-    # if still fewer than min_tags, add fallback
     fallbacks = ["#Football", "#Soccer", "#TheGoalPost", "#FootballNews", "#MatchDay", "#TransferNews"]
     for tag in fallbacks:
         if len(ordered) >= min_tags:
@@ -264,13 +255,13 @@ def ensure_hashtags(message, extra_tags=None, min_tags=6, max_tags=10):
             seen.add(tag.lower())
             ordered.append(tag)
 
-    missing = [t for t in ordered if t.lower() not in {x.lower() for x in existing}]
+    existing_lower = {x.lower() for x in existing}
+    missing = [t for t in ordered if t.lower() not in existing_lower]
     if missing:
         message = message.rstrip() + "\n\n" + " ".join(missing)
     return message.strip()
 
 
-# ---------- Fonts ----------
 def load_fonts():
     try:
         big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 62)
@@ -283,7 +274,6 @@ def load_fonts():
         return f, f, f, f
 
 
-# ---------- Gemini ----------
 _models_cache = None
 
 
@@ -367,7 +357,6 @@ def ask_gemini(prompt, temperature=0.75, max_tokens=1024):
     raise RuntimeError(f"Gemini failed: {last_error}")
 
 
-# ---------- Facebook ----------
 def get_recent_fb_posts(limit=25, force=False):
     global _fb_recent_cache
     if _fb_recent_cache is not None and not force:
@@ -399,19 +388,16 @@ def is_duplicate_caption(message, strict=True):
     if not message or len(normalize_text(message)) < 20:
         return False
 
-    # 1) Check our own stored recent captions
     for old in recent_captions[-60:]:
         if strict:
             if is_similar_text(message, old, seq_threshold=0.78, jaccard_threshold=0.60):
                 print("Duplicate against stored caption:", old[:80])
                 return True
         else:
-            # For live match updates, allow if score/status changed; only block near-exact
             if is_similar_text(message, old, seq_threshold=0.93, jaccard_threshold=0.85):
                 print("Near-exact duplicate against stored caption:", old[:80])
                 return True
 
-    # 2) Check last 25 live Facebook posts
     for post in get_recent_fb_posts(25):
         old_msg = post.get("message", "")
         if strict:
@@ -476,7 +462,6 @@ def publish_post(message, photo_id=None):
     return False
 
 
-# ---------- External Visuals ----------
 def get_real_player_photo(player_name):
     try:
         url = f"https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p={urllib.parse.quote(player_name)}"
@@ -527,7 +512,6 @@ def generate_crazy_ai_image(prompt):
     return None
 
 
-# ---------- Graphics ----------
 def wrap_text(text, max_chars=34, max_lines=4):
     words = text.split()
     lines, line = [], ""
@@ -689,7 +673,26 @@ def make_player_graphic(player_name, team_name, league_name, goals, assists, pho
     return to_png_bytes(img)
 
 
-# ---------- Football Data ----------
+def get_match_score(m):
+    score = m.get("score", {}) or {}
+    ft = score.get("fullTime") or {}
+    rt = score.get("regularTime") or {}
+    ht = score.get("halfTime") or {}
+
+    hs = ft.get("home")
+    as_ = ft.get("away")
+
+    if hs is None or as_ is None:
+        hs = rt.get("home")
+        as_ = rt.get("away")
+
+    if hs is None or as_ is None:
+        hs = ht.get("home")
+        as_ = ht.get("away")
+
+    return hs, as_
+
+
 def fetch_all_matches():
     headers = {"X-Auth-Token": FOOTBALL_API_KEY}
     matches = []
@@ -724,11 +727,6 @@ def match_status_label(status):
     }.get(status, status)
 
 
-def match_key(m):
-    ft = m.get("score", {}).get("fullTime", {})
-    return f"match_{m['id']}_{m['status']}_{ft.get('home')}_{ft.get('away')}"
-
-
 def get_local_team_form(matches, team_name, code, limit=5):
     team_lower = normalize_text(team_name)
     finished = []
@@ -747,8 +745,7 @@ def get_local_team_form(matches, team_name, code, limit=5):
     results = []
     gf, ga = 0, 0
     for _, m, h, a in finished[:limit]:
-        ft = m.get("score", {}).get("fullTime", {})
-        hs, as_ = ft.get("home"), ft.get("away")
+        hs, as_ = get_match_score(m)
         if hs is None or as_ is None:
             continue
         if team_lower == h:
@@ -770,7 +767,6 @@ def get_understat_xg(league_code):
         url = f"https://understat.com/league/{ust_code}"
         r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
         if r.status_code != 200:
-            print("Understat status:", r.status_code)
             return {}
         m = re.search(r"var teamsData = JSON\.parse\('(.*?)'\);", r.text)
         if not m:
@@ -812,7 +808,6 @@ def find_team_xg(xg_map, team_name):
     return None
 
 
-# ---------- RSS ----------
 def extract_image_from_item(item, desc_raw):
     image = None
     for child in item:
@@ -876,19 +871,13 @@ def is_used_story(candidate):
 
     for old_title in recent_story_titles[-80:]:
         if is_similar_story_title(candidate["title"], old_title):
-            print("Story cluster duplicate (history title):", candidate["title"], "~", old_title)
+            print("Story cluster duplicate:", candidate["title"])
             return True
     return False
 
 
 def filter_fresh_and_clustered(candidates):
-    fresh = []
-    for c in candidates:
-        if is_used_story(c):
-            continue
-        fresh.append(c)
-
-    # Cluster similar stories across different feeds; keep best item per cluster
+    fresh = [c for c in candidates if not is_used_story(c)]
     fresh.sort(key=lambda c: (bool(c.get("image")), len(c.get("desc", ""))), reverse=True)
     clustered = []
     for c in fresh:
@@ -909,7 +898,6 @@ def mark_story_used(candidate):
     recent_story_titles.append(candidate["title"])
 
 
-# ---------- Long News Caption Prompt ----------
 def news_style_prompt(kind, source, title, desc, extra_context="", league_code=None):
     extra_tags = LEAGUE_TAGS.get(league_code, []) if league_code else []
     tag_hint = ", ".join(extra_tags + ["#Football", "#TransferNews", "#TheGoalPost"])
@@ -923,7 +911,7 @@ EXTRA CONTEXT: {extra_context}
 
 Write a LONG, proper news-style Facebook caption in English (120-200 words, roughly 800-1300 characters).
 Follow this exact structure with line breaks:
-1. A bold hook/headline with 1-2 emojis (ALL CAPS headline is fine).
+1. A bold hook/headline with 1-2 emojis.
 2. 2-3 short news paragraphs explaining:
    - What happened, who is involved, club/league context.
    - Tactical / game attitude / performance / transfer impact.
@@ -934,11 +922,9 @@ Follow this exact structure with line breaks:
 STRICT RULES:
 - Rewrite in your own words; never copy the source text verbatim.
 - Only use facts from the headline/details/context. Do NOT invent quotes, scores, fees, or injury details.
-- Sound like a trusted, exciting football news page.
-- Output ONLY the post caption. No explanations, no markdown code fences."""
+- Output ONLY the post caption."""
 
 
-# ---------- Content Pillars ----------
 def try_live_match(matches):
     live = [m for m in matches if m.get("status") in ("LIVE", "IN_PLAY", "PAUSED")]
     if not live:
@@ -950,8 +936,7 @@ def try_live_match(matches):
     )
 
     for m in live:
-        ft = m.get("score", {}).get("fullTime", {})
-        hs, as_ = ft.get("home"), ft.get("away")
+        hs, as_ = get_match_score(m)
         state_key = f"live_{m['id']}_{m['status']}_{hs}_{as_}"
         if state_key in posted:
             continue
@@ -973,15 +958,13 @@ Score: {score_line}
 
 Write 2-3 short paragraphs (60-120 words) like a live news update:
 - Headline with emoji (e.g. "⚡ LIVE: {home} vs {away}")
-- Current score, match state, and what it means tactically / game attitude
+- Current score, match state, tactical / game attitude
 - Short question for fans
 - 5-8 hashtags including league/team hashtags.
-
 Output ONLY the caption."""
         msg = ask_gemini(prompt, temperature=0.7, max_tokens=600)
         msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []))
 
-        # live update dedup: strict=False allows new score; state_key prevents repeats
         if is_duplicate_caption(msg, strict=False):
             print("Live caption duplicate — marking state skipped.")
             posted.append(state_key)
@@ -1027,8 +1010,7 @@ def try_post_match(matches):
 
     home = m["homeTeam"]["name"]
     away = m["awayTeam"]["name"]
-    ft = m.get("score", {}).get("fullTime", {})
-    hs, as_ = ft.get("home"), ft.get("away")
+    hs, as_ = get_match_score(m)
     code = m.get("_league_code", "")
     comp = m.get("_league_name", "League")
     score_line = f"{hs} - {as_}" if hs is not None and as_ is not None else "FT"
@@ -1190,16 +1172,10 @@ def try_breaking_news():
         return False
 
     img_bytes = download_image_bytes(chosen.get("image"))
-    if img_bytes:
-        card = make_news_card(
-            chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3),
-            bg_bytes=img_bytes, label="BREAKING FOOTBALL NEWS"
-        )
-    else:
-        card = make_news_card(
-            chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3),
-            bg_bytes=None, label="BREAKING FOOTBALL NEWS"
-        )
+    card = make_news_card(
+        chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3),
+        bg_bytes=img_bytes, label="BREAKING FOOTBALL NEWS"
+    )
     pid = upload_photo_bytes(card, "breaking_news.png")
     if publish_post(msg, pid):
         mark_story_used(chosen)
@@ -1616,12 +1592,10 @@ def try_generic_football_update():
     return False
 
 
-# ---------- Main ----------
 def main():
     global last_index
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
 
-    # 1. External 2-minute live trigger
     if event_name == "repository_dispatch":
         print("Mode: live-check (repository_dispatch)")
         try:
@@ -1636,7 +1610,6 @@ def main():
             traceback.print_exc()
         return
 
-    # 2. Normal scheduled/manual full run
     print("Mode: scheduled/manual full run")
     matches = []
     try:
@@ -1648,7 +1621,6 @@ def main():
     except Exception as e:
         print("Live pillar failed:", e)
 
-    # 3. Priority: automatic breaking news with long captions
     print("=== Trying breaking football news ===")
     try:
         if try_breaking_news():
@@ -1659,7 +1631,6 @@ def main():
         print("Breaking news failed:", e)
         traceback.print_exc()
 
-    # 4. Rotate through all rich pillars
     generators = [
         ("transfer_rumour", try_transfer_rumour),
         ("pre_match", lambda: try_pre_match_prediction(matches)),
@@ -1688,7 +1659,6 @@ def main():
             print(f"Pillar {name} failed:", e)
             traceback.print_exc()
 
-    # 5. Fallback
     print("=== Fallback update ===")
     try:
         if try_generic_football_update():
