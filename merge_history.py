@@ -1,4 +1,4 @@
-    import json
+import json
 import os
 
 local_path = "/tmp/local_history.json"
@@ -45,6 +45,8 @@ merged = {
     "recent_meta": [],
     "last_news_ts": max(local.get("last_news_ts", 0) or 0, remote.get("last_news_ts", 0) or 0),
     "last_post_ts": max(local.get("last_post_ts", 0) or 0, remote.get("last_post_ts", 0) or 0),
+    "standings_snapshot": local.get("standings_snapshot") or remote.get("standings_snapshot") or {},
+    "last_token_check": max(local.get("last_token_check") or "", remote.get("last_token_check") or ""),
 }
 
 seen_titles = set()
