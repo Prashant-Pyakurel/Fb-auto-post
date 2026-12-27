@@ -1,69 +1,8 @@
 {
-  "posted": [
-    "news_https://www.bbc.co.uk/sport/football/videos/c5rmmng3m09lo",
-    "title_164084deef97",
-    "sig_56ea4f96546d51"
-  ],
-  "last_index": 1,
-  "recent_captions": [
-    "🚨 **CONTROVERSY AT FULL-TIME: Is the injury time-out law actually broken?** 🛑\n\nLiverpool were left fuming after conceding a costly late equaliser against Hull City while temporarily reduced to ten men. The dramatic moment unfolded because defender Joe Gomez was forced off the pitch to receive treatment following a foul, sparking a massive debate among pundits and supporters alike.\n\nSpeaking on Match of the Day, former Premier League stars Glenn Murray and Wayne Rooney both agreed that the severity of the challenge did not warrant the strict enforcement of the rule. They argued the defender simply wasn't grounded long enough to justify leaving his team shorthanded during a crucial phase of the match. \n\nThis flashpoint has reignited discussions across the footballing world regarding how referees and medical protocols handle minor injuries. As clubs fight for every single point in the league standings, unintended tactical consequences like this could heavily influence upcoming fixtures and title or relegation races.\n\nWhat do you think? 👇\n\n#Football #TheGoalPost #Premier League #MatchOfTheDay #LiverpoolFC #HullCity #FootballNews #Soccer\n\n#TransferNews #ChampionsLeague"
-  ],
-  "recent_meta": [
-    {
-      "title": "Is the injury time out law flawed?",
-      "entities": [
-        "match",
-        "wayne rooney",
-        "glenn murray",
-        "day",
-        "joe gomez",
-        "hull city"
-      ],
-      "tokens": [
-        "down",
-        "feel",
-        "off",
-        "defend",
-        "liverpool",
-        "treatment",
-        "joe",
-        "hull",
-        "receive",
-        "against",
-        "requiring",
-        "flawed",
-        "considered",
-        "conceded",
-        "injury",
-        "taken",
-        "men",
-        "city",
-        "glenn",
-        "field",
-        "long",
-        "forced",
-        "out",
-        "gomez",
-        "wayne",
-        "rooney",
-        "day",
-        "while",
-        "ten",
-        "ground",
-        "wasn",
-        "match",
-        "murray",
-        "equaliser",
-        "enough",
-        "being",
-        "time",
-        "law",
-        "pundits",
-        "fouled"
-      ],
-      "ts": 1798330258.0
-    }
-  ],
-  "last_news_ts": 1798330258.0,
-  "last_post_ts": 1798344114.1110132
+  "posted": [],
+  "last_index": 0,
+  "recent_captions": [],
+  "recent_meta": [],
+  "last_news_ts": 0,
+  "last_post_ts": 0
 }
