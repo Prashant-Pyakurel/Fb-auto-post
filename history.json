@@ -4,5 +4,7 @@
   "recent_captions": [],
   "recent_meta": [],
   "last_news_ts": 0,
-  "last_post_ts": 0
+  "last_post_ts": 0,
+  "standings_snapshot": {},
+  "last_token_check": ""
 }
