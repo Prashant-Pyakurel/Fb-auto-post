@@ -39,10 +39,10 @@ LEAGUE_NAMES = {
 }
 
 LEAGUE_TAGS = {
-    "CL": ["#UCL", "#ChampionsLeague"],
-    "EL": ["#UEL", "#EuropaLeague"],
-    "PL": ["#PremierLeague", "#EPL"],
-    "PD": ["#LaLiga", "#LaLigaEA"],
+    "CL": ["#UCL"],
+    "EL": ["#UEL"],
+    "PL": ["#PremierLeague"],
+    "PD": ["#LaLiga"],
     "BL1": ["#Bundesliga"],
     "SA": ["#SerieA"],
     "FL1": ["#Ligue1"],
@@ -51,8 +51,11 @@ LEAGUE_TAGS = {
 }
 
 UNDERSTAT_CODES = {
-    "PL": "EPL", "PD": "La_liga", "BL1": "Bundesliga",
-    "SA": "Serie_A", "FL1": "Ligue_1",
+    "PL": "EPL",
+    "PD": "La_liga",
+    "BL1": "Bundesliga",
+    "SA": "Serie_A",
+    "FL1": "Ligue_1",
 }
 
 EUROPEAN_CODES = {"CL", "EL"}
@@ -81,11 +84,7 @@ HISTORY_FILE = "history.json"
 
 COACH_OVERRIDES = {"manchester city": "Enzo Maresca"}
 
-GLOBAL_HASHTAGS = [
-    "#Football", "#Soccer", "#TheGoalPost", "#TransferNews",
-    "#ChampionsLeague", "#PremierLeague", "#LaLiga",
-    "#SerieA", "#Bundesliga", "#Ligue1", "#UCL", "#FootballNews",
-]
+GLOBAL_HASHTAGS = ["#Football", "#TheGoalPost"]
 
 RUMOR_KW = re.compile(
     r"\b(rumou?r|linked|eyeing|interest|could|may|might|target|set to|expected to|reportedly|tracking|monitoring)\b",
@@ -272,14 +271,30 @@ def entity_pair_duplicate(entities_a, entities_b):
     return len(specific) >= 2
 
 
-def ensure_hashtags(message, extra_tags=None, min_tags=6, max_tags=10):
+def ensure_hashtags(message, extra_tags=None, min_tags=3, max_tags=5):
     extra_tags = extra_tags or []
     existing = re.findall(r"#[A-Za-z0-9_]+", message)
+
+    # Strip all existing hashtags so we can strictly enforce max 5
+    clean = re.sub(r"#[A-Za-z0-9_]+", " ", message)
+    clean = re.sub(r"[ \t]+\n", "\n", clean)
+    clean = re.sub(r"\n{3,}", "\n\n", clean)
+    clean = re.sub(r" {2,}", " ", clean).strip()
+
     seen = set()
     ordered = []
-    for tag in existing + extra_tags + GLOBAL_HASHTAGS:
+
+    # Priority: league/topic tags -> AI tags -> brand/global tags
+    candidates = list(extra_tags) + existing + GLOBAL_HASHTAGS + ["#Soccer", "#FootballNews"]
+    for tag in candidates:
+        if not tag:
+            continue
+        tag = tag.strip()
         if not tag.startswith("#"):
             tag = "#" + tag
+        tag = "#" + re.sub(r"[^A-Za-z0-9_]", "", tag[1:])
+        if len(tag) < 2:
+            continue
         key = tag.lower()
         if key in seen:
             continue
@@ -287,18 +302,16 @@ def ensure_hashtags(message, extra_tags=None, min_tags=6, max_tags=10):
         ordered.append(tag)
         if len(ordered) >= max_tags:
             break
-    fallbacks = ["#Football", "#Soccer", "#TheGoalPost", "#FootballNews", "#MatchDay", "#TransferNews"]
-    for tag in fallbacks:
+
+    # Ensure at least 3 important tags
+    for fallback in ["#Football", "#TheGoalPost", "#Soccer"]:
         if len(ordered) >= min_tags:
             break
-        if tag.lower() not in seen:
-            seen.add(tag.lower())
-            ordered.append(tag)
-    existing_lower = {x.lower() for x in existing}
-    missing = [t for t in ordered if t.lower() not in existing_lower]
-    if missing:
-        message = message.rstrip() + "\n\n" + " ".join(missing)
-    return message.strip()
+        if fallback.lower() not in seen:
+            seen.add(fallback.lower())
+            ordered.append(fallback)
+
+    return clean.rstrip() + "\n\n" + " ".join(ordered)
 
 
 def add_rumor_disclaimer(message):
@@ -1517,7 +1530,7 @@ def mark_story_used(candidate):
 
 def news_style_prompt(kind, source, title, desc, extra_context="", league_code=None):
     extra_tags = LEAGUE_TAGS.get(league_code, []) if league_code else []
-    tag_hint = ", ".join(extra_tags + ["#Football", "#TheGoalPost"])
+    tag_hint = ", ".join(extra_tags[:2] + ["#Football", "#TheGoalPost"])
     avoid = "; ".join(m.get("title", "") for m in recent_meta[-6:])
     return f"""You are a senior football news editor writing a viral Facebook post for "The Goal Post".
 
@@ -1533,7 +1546,7 @@ Structure:
 1. Bold hook headline with 1-2 emojis.
 2. 2-3 short paragraphs: what happened, club/league context, tactical/game attitude/impact, what it means for fans/table/next fixtures.
 3. Engaging question for comments ("What do you think? 👇").
-4. End with 6-10 trending football hashtags ({tag_hint}).
+4. End with 3-5 important, relevant hashtags ONLY ({tag_hint}).
 
 STRICT RULES:
 - Rewrite in your own words. Never copy source sentences verbatim.
@@ -1602,7 +1615,7 @@ def try_live_match(matches):
             "LIVE MATCH UPDATE", "Football Data",
             f"LIVE: {home} {score_line} {away} | {comp}",
             f"Live match {home} vs {away}, status {status_label}, score {score_line}.",
-            extra_context=coach_text + " Keep it short live update style (80-130 words), 2-3 emojis, 5-8 hashtags.",
+            extra_context=coach_text + " Keep it short live update style (80-130 words), 2-3 emojis, 3-5 important hashtags only.",
             league_code=code,
         )
         msg = ask_gemini(prompt, temperature=0.7, max_tokens=600, fallback_template=fallback)
@@ -1867,7 +1880,7 @@ def try_transfer_rumour():
         "Label official vs rumour. Explain club project and style fit.",
     )
     msg = ask_gemini(prompt, temperature=0.75, max_tokens=1100, fallback_template=fallback)
-    msg = ensure_hashtags(msg, ["#TransferNews", "#TransferWindow"])
+    msg = ensure_hashtags(msg, ["#TransferNews"])
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
@@ -1921,7 +1934,7 @@ def try_tactical_analysis():
     fresh = filter_fresh_and_clustered(fetch_rss_items(ANALYSIS_FEEDS))
     if not fresh:
         return False
-    fresh.sort(key=lambda c: (c.get("pub_ts", 0), bool(c.get("image")), len(c["desc"])), reverse=True)
+    fresh.sort(key=lambda c: (c.get("pub_ts", 0), bool(c.get("image")), len(c.get("desc", ""))), reverse=True)
     chosen = fresh[0]
     fallback = f"📋 TACTICAL ANALYSIS: {chosen['title']}\n\n{chosen['desc'][:260]}"
     prompt = news_style_prompt(
@@ -1932,7 +1945,7 @@ def try_tactical_analysis():
         "Explain formation, pressing, build-up, game attitude.",
     )
     msg = ask_gemini(prompt, temperature=0.7, max_tokens=1100, fallback_template=fallback)
-    msg = ensure_hashtags(msg, ["#Tactics", "#FootballAnalysis"])
+    msg = ensure_hashtags(msg, ["#Tactics"])
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
@@ -2036,7 +2049,7 @@ def try_team_performance_xg():
         code,
     )
     msg = ask_gemini(prompt, temperature=0.7, max_tokens=1024, fallback_template=fallback)
-    msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#xG", "#Stats"])
+    msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#xG"])
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
@@ -2191,7 +2204,7 @@ def try_crazy_football():
         return False
     prompt = (
         "Create a LONG, FUNNY, CRAZY football Facebook caption (120-180 words). "
-        "Hook headline, 2-3 funny paragraphs, question to fans, 6-8 viral hashtags. Output ONLY caption."
+        "Hook headline, 2-3 funny paragraphs, question to fans, 3-5 relevant hashtags only. Output ONLY caption."
     )
     fallback = (
         "🤯 CRAZY FOOTBALL FACT OF THE DAY!\n\n"
@@ -2200,7 +2213,7 @@ def try_crazy_football():
         "What is the craziest football moment you have ever seen? 👇"
     )
     msg = ask_gemini(prompt, temperature=0.95, max_tokens=900, fallback_template=fallback)
-    msg = ensure_hashtags(msg, ["#ViralFootball", "#CrazyFootball"])
+    msg = ensure_hashtags(msg, ["#ViralFootball"])
     if is_duplicate_caption(msg, strict=True):
         return False
 
@@ -2234,7 +2247,7 @@ def try_weekly_roundup():
         f"You are a football news editor writing a Sunday WEEK IN REVIEW Facebook post for The Goal Post.\n"
         f"Recent topics posted this week: {titles_text}\n\n"
         f"Write a 130-190 word weekly recap covering top talking points, title race momentum, standout performers, and what to watch next.\n"
-        f"Include 2-3 emojis, a comment question, and 6-9 hashtags (#TheGoalPost #Football #WeeklyRoundup).\n"
+        f"Include 2-3 emojis, a comment question, and 3-5 important hashtags (#TheGoalPost #Football #WeeklyRoundup).\n"
         f"Only use the topics provided above; do not invent specific scores or names not in the list. Output ONLY caption."
     )
     fallback = (
@@ -2293,7 +2306,7 @@ def try_generic_football_update():
 def main():
     global last_index
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    print("The Goal Post bot v11 - Free upgrades (Groq fallback, Telegram alerts, credits, H2H, xG charts, weekly recap)")
+    print("The Goal Post bot v11.1 - Max 5 important hashtags + HD real photos + Groq/Telegram + match lifecycle")
     print("Event:", event_name)
 
     check_token_expiry()
