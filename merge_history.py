@@ -1,4 +1,4 @@
-import json
+    import json
 import os
 
 local_path = "/tmp/local_history.json"
@@ -17,6 +17,15 @@ def load(path):
 
 local = load(local_path)
 remote = load(remote_path)
+
+if isinstance(local, list):
+    local = {"posted": local}
+if isinstance(remote, list):
+    remote = {"posted": remote}
+if not isinstance(local, dict):
+    local = {}
+if not isinstance(remote, dict):
+    remote = {}
 
 
 def union(a, b):
