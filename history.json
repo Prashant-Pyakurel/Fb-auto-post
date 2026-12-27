@@ -3,13 +3,17 @@
     "weekly_2026-W51",
     "news_https://www.skysports.com/football/news/12040/13627721/hull-1-1-liverpool-joe-gomez-and-andoni-iraola-frustrated-at-injury-incident-that-cost-reds-win",
     "title_a60e439ea70f",
-    "sig_8598f371ce9e10"
+    "sig_8598f371ce9e10",
+    "news_https://www.espn.com/soccer/story/_/id/50818287/usmnt-jack-mcglynn-stoke-world-cup-championship",
+    "title_e0407d4b1544",
+    "sig_a08b47236c7827"
   ],
-  "last_index": 1,
+  "last_index": 2,
   "recent_captions": [
     "What a massive week of football here at The Goal Post! ⚽ We’ve broken down the biggest European league clashes as title race momentum heats up across the continent. Tactical insights revealed how top managers are outsmarting their rivals on the pitch, while the latest transfer market whispers continue to keep fans guessing about summer moves. \n\nStandout performers have been delivering masterclasses week in and week out, proving why strategy and star power go hand in hand. But the action never stops! \n\nWhat was your absolute favorite moment from this week's European matches? Let us know below! 👇\n\n#TheGoalPost #Football #WeeklyRoundup #EuropeanLeagues #TransferNews #TacticalInsights #TitleRace #Soccer\n\n#ChampionsLeague #PremierLeague\n\n📸 Source: The Goal Post / Wikimedia",
     "What a massive week of football here\n\n#WeeklyRoundup #TheGoalPost #Football #Soccer #TransferNews #ChampionsLeague #PremierLeague #LaLiga #SerieA #Bundesliga\n\n📸 Source: The Goal Post / Wikimedia",
-    "🚨 **CONTROVERSY AT THE COAST: Iraola Slams Referee After Costly Equalizer!** 🤯\n\nFollowing a dramatic draw, Liverpool manager Andoni Iraola didn't hold back in his post-match assessment, pointing the finger directly at match official Darren England. The flashpoint arrived when defender Joe Gomez was abruptly forced off the pitch to receive treatment, leaving the Reds temporarily shorthanded at a crucial moment. Capitalizing on the sudden numerical disadvantage, Hull City swiftly struck back to net a highly controversial equalizer that completely altered the momentum of the fixture.\n\nThe sequence of events left the Liverpool boss fuming on the touchline, with the tactician publicly stating that the referee committed \"a lot of mistakes in a row\" during the chaotic passage of play. Decisions like this can completely derail a team's defensive structure and tactical game plan, turning a hard-fought victory into a frustrating stalemate that leaves vital points slipping away in the league table.\n\nAs the squad prepares to regroup for their upcoming fixtures, this flashpoint will undoubtedly remain a major talking point among supporters and pundits alike.\n\nWhat do you think? 👇\n\n#Football #TheGoalPost #LiverpoolFC #PremierLeague #HullCity\n\n📸 Source: Sky Sports Football / Wikimedia Commons"
+    "🚨 **CONTROVERSY AT THE COAST: Iraola Slams Referee After Costly Equalizer!** 🤯\n\nFollowing a dramatic draw, Liverpool manager Andoni Iraola didn't hold back in his post-match assessment, pointing the finger directly at match official Darren England. The flashpoint arrived when defender Joe Gomez was abruptly forced off the pitch to receive treatment, leaving the Reds temporarily shorthanded at a crucial moment. Capitalizing on the sudden numerical disadvantage, Hull City swiftly struck back to net a highly controversial equalizer that completely altered the momentum of the fixture.\n\nThe sequence of events left the Liverpool boss fuming on the touchline, with the tactician publicly stating that the referee committed \"a lot of mistakes in a row\" during the chaotic passage of play. Decisions like this can completely derail a team's defensive structure and tactical game plan, turning a hard-fought victory into a frustrating stalemate that leaves vital points slipping away in the league table.\n\nAs the squad prepares to regroup for their upcoming fixtures, this flashpoint will undoubtedly remain a major talking point among supporters and pundits alike.\n\nWhat do you think? 👇\n\n#Football #TheGoalPost #LiverpoolFC #PremierLeague #HullCity\n\n📸 Source: Sky Sports Football / Wikimedia Commons",
+    "**💔 TO TRIUMPH: THE JACK\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Source: ESPN Soccer / Wikimedia Commons"
   ],
   "recent_meta": [
     {
@@ -52,10 +56,47 @@
         "darren"
       ],
       "ts": 1798355100.0
+    },
+    {
+      "title": "How USMNT's McGlynn bounced back after 'worst day of my life' World Cup snub",
+      "entities": [
+        "stoke city",
+        "how usmnt's mcglynn",
+        "espn",
+        "midfielder jack mcglynn",
+        "usmnt's"
+      ],
+      "tokens": [
+        "usmnt",
+        "out",
+        "bounced",
+        "day",
+        "stoke",
+        "midfielder",
+        "career",
+        "missed",
+        "snub",
+        "espn",
+        "move",
+        "mcglynn",
+        "tells",
+        "reinvigorated",
+        "squad",
+        "worst",
+        "life",
+        "world",
+        "city",
+        "back",
+        "jack",
+        "how",
+        "2026",
+        "cup"
+      ],
+      "ts": 1798364615.0
     }
   ],
-  "last_news_ts": 1798355100.0,
-  "last_post_ts": 1798356088.6903398,
+  "last_news_ts": 1798364615.0,
+  "last_post_ts": 1798365453.8651757,
   "standings_snapshot": {},
   "last_token_check": "2026-12-27"
 }
