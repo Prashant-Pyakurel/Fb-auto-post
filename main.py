@@ -1852,4 +1852,523 @@ def try_transfer_rumour():
     fresh = filter_fresh_and_clustered(get_cached_rss())
     if not fresh:
         return False
-    kw = re.compile(r"(transfer|sign|loan|deal|here we go|official|bid|contract|unveil
+    kw = re.compile(r"(transfer|sign|loan|deal|here we go|official|bid|contract|unveil|target|move|joins|agree|fee|rumou?r)", re.I)
+    matched = [c for c in fresh if kw.search(c["title"] + " " + c["desc"])]
+    if not matched:
+        return False
+    matched.sort(key=lambda c: (c.get("pub_ts", 0), bool(c.get("image")), len(c["desc"])), reverse=True)
+    chosen = matched[0]
+    fallback = f"🔄 TRANSFER UPDATE: {chosen['title']}\n\n{chosen['desc'][:260]}"
+    prompt = news_style_prompt(
+        "TRANSFER NEWS & RUMOUR UPDATE",
+        chosen["source"],
+        chosen["title"],
+        chosen["desc"],
+        "Label official vs rumour. Explain club project and style fit.",
+    )
+    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1100, fallback_template=fallback)
+    msg = ensure_hashtags(msg, ["#TransferNews", "#TransferWindow"])
+    if is_duplicate_caption(msg, strict=True):
+        mark_story_used(chosen)
+        return False
+    images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
+    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ Follow The Goal Post for daily transfer updates!"
+    if publish_with_images(msg, images[:4], source_name=credit, first_comment=first_comment, enable_rumor_disclaimer=True):
+        mark_story_used(chosen)
+        return True
+    return False
+
+
+def try_interview_attitude():
+    if not can_post(1800):
+        return False
+    fresh = filter_fresh_and_clustered(get_cached_rss())
+    if not fresh:
+        return False
+    kw = re.compile(
+        r"(interview|says|admits|reveals|boss|coach|manager|mentality|attitude|quotes|confident|warning|insists|demands|praises)",
+        re.I,
+    )
+    matched = [c for c in fresh if kw.search(c["title"] + " " + c["desc"])]
+    if not matched:
+        return False
+    matched.sort(key=lambda c: (c.get("pub_ts", 0), bool(c.get("image")), len(c["desc"])), reverse=True)
+    chosen = matched[0]
+    fallback = f"🎙️ {chosen['title']}\n\n{chosen['desc'][:260]}"
+    prompt = news_style_prompt(
+        "INTERVIEW, COACH & PLAYER GAME ATTITUDE",
+        chosen["source"],
+        chosen["title"],
+        chosen["desc"],
+        "Focus on quotes, mentality, pressure, and game attitude. Use only names present in source details.",
+    )
+    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1100, fallback_template=fallback)
+    msg = ensure_hashtags(msg)
+    if is_duplicate_caption(msg, strict=True):
+        mark_story_used(chosen)
+        return False
+    images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
+    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ Follow The Goal Post for daily football interviews!"
+    if publish_with_images(msg, images[:4], source_name=credit, first_comment=first_comment):
+        mark_story_used(chosen)
+        return True
+    return False
+
+
+def try_tactical_analysis():
+    if not can_post(1800):
+        return False
+    fresh = filter_fresh_and_clustered(fetch_rss_items(ANALYSIS_FEEDS))
+    if not fresh:
+        return False
+    fresh.sort(key=lambda c: (c.get("pub_ts", 0), bool(c.get("image")), len(c["desc"])), reverse=True)
+    chosen = fresh[0]
+    fallback = f"📋 TACTICAL ANALYSIS: {chosen['title']}\n\n{chosen['desc'][:260]}"
+    prompt = news_style_prompt(
+        "TACTICAL ANALYSIS & FOOTBALL INSIGHT",
+        chosen["source"],
+        chosen["title"],
+        chosen["desc"],
+        "Explain formation, pressing, build-up, game attitude.",
+    )
+    msg = ask_gemini(prompt, temperature=0.7, max_tokens=1100, fallback_template=fallback)
+    msg = ensure_hashtags(msg, ["#Tactics", "#FootballAnalysis"])
+    if is_duplicate_caption(msg, strict=True):
+        mark_story_used(chosen)
+        return False
+    images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
+    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ Follow The Goal Post for daily tactical insights!"
+    if publish_with_images(msg, images[:4], source_name=credit, first_comment=first_comment):
+        mark_story_used(chosen)
+        return True
+    return False
+
+
+def try_player_spotlight():
+    if not can_post(1800):
+        return False
+    headers = {"X-Auth-Token": FOOTBALL_API_KEY}
+    code = random.choice(["PL", "PD", "BL1", "SA", "FL1", "CL"])
+    try:
+        r = requests.get(
+            f"https://api.football-data.org/v4/competitions/{code}/scorers?limit=10",
+            headers=headers,
+            timeout=20,
+        )
+        if r.status_code != 200:
+            return False
+        scorers = r.json().get("scorers", [])
+        if not scorers:
+            return False
+        chosen = None
+        for s in scorers:
+            p_name = s["player"]["name"]
+            key = f"player_{code}_{normalize_text(p_name)}_{s.get('goals')}_{s.get('assists')}"
+            if key not in posted:
+                chosen = (key, s)
+                break
+        if not chosen:
+            return False
+        key, s = chosen
+        p_name = s["player"]["name"]
+        team_name = s["team"]["name"]
+        goals = s.get("goals", 0)
+        assists = s.get("assists", 0)
+        league_name = LEAGUE_NAMES.get(code, code)
+        coach = get_current_coach(team_name)
+        fallback = f"🎯 PLAYER SPOTLIGHT: {p_name} ({team_name})\n\n{goals} goals • {assists} assists in {league_name}\n\nWhat do you think of his form? 👇"
+        prompt = news_style_prompt(
+            "PLAYER PERFORMANCE SPOTLIGHT",
+            "Football Data",
+            f"{p_name} — {goals} Goals & {assists} Assists | {league_name}",
+            f"Top scorer {p_name} for {team_name} with {goals} goals and {assists} assists.",
+            f"Club verified coach: {team_name} — {coach or 'unknown'}. Discuss form, style, attitude, importance to team.",
+            code,
+        )
+        msg = ask_gemini(prompt, temperature=0.75, max_tokens=1024, fallback_template=fallback)
+        msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#TopScorer"])
+        if is_duplicate_caption(msg, strict=True):
+            posted.append(key)
+            return False
+
+        images = []
+        credits = ["The Goal Post"]
+        real_b = get_real_player_image_bytes(p_name)
+        if real_b:
+            images.append((real_b, "player_real.jpg"))
+            credits.append("TheSportsDB / Wikimedia")
+        wm = fetch_wikimedia_photos(p_name, limit=1)
+        if wm:
+            images.append((wm[0], "player_wiki.jpg"))
+            credits.append("Wikimedia Commons")
+        photo_img, _ = get_real_player_photo(p_name)
+        images.append((make_player_graphic(p_name, team_name, league_name, goals, assists, photo_img), "player_card.png"))
+        if publish_with_images(msg, images[:4], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
+            posted.append(key)
+            return True
+    except Exception as e:
+        print("Player spotlight failed:", e)
+    return False
+
+
+def try_team_performance_xg():
+    if not can_post(1800):
+        return False
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    key = f"teamperf_{today}"
+    if key in posted:
+        return False
+    code = random.choice(["PL", "PD", "BL1", "SA", "FL1"])
+    xg_map = get_understat_xg(code)
+    if not xg_map:
+        return False
+    teams = list(xg_map.values())
+    teams.sort(key=lambda t: t["xg_last5"], reverse=True)
+    top, low = teams[0], teams[-1]
+    league_name = LEAGUE_NAMES.get(code, code)
+    fallback = f"📊 {league_name} xG Insight\n\n🔥 Best recent xG: {top['name']} ({top['xg_last5']})\n📉 Struggling xG: {low['name']} ({low['xg_last5']})\n\nWho will bounce back? 👇"
+    prompt = news_style_prompt(
+        "TEAM PERFORMANCE & xG INSIGHT",
+        "Understat",
+        f"{league_name} xG Performance: {top['name']} Flying, {low['name']} Struggling",
+        f"Best xG: {top['name']} ({top['xg_last5']}). Struggling: {low['name']} ({low['xg_last5']}).",
+        "Explain attacking/defensive attitude.",
+        code,
+    )
+    msg = ask_gemini(prompt, temperature=0.7, max_tokens=1024, fallback_template=fallback)
+    msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#xG", "#Stats"])
+    if is_duplicate_caption(msg, strict=True):
+        posted.append(key)
+        return False
+
+    images = []
+    credits = ["The Goal Post"]
+    team_imgs, _ = get_real_team_images(top["name"])
+    if team_imgs:
+        images.append((team_imgs[0], "xg_team.jpg"))
+        credits.append("TheSportsDB")
+    bg = team_imgs[0] if team_imgs else None
+    images.append((make_photo_card(f"{league_name} • xG PERFORMANCE", "xG Leaders & Strugglers", wrap_text(msg, 55, 4), bg_bytes=bg), "xg_card.png"))
+    if publish_with_images(msg, images[:3], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
+        posted.append(key)
+        return True
+    return False
+
+
+def try_standings():
+    global standings_snapshot
+    if not can_post(1800):
+        return False
+    headers = {"X-Auth-Token": FOOTBALL_API_KEY}
+    standings_codes = ["CL", "PL", "PD", "BL1", "SA", "FL1", "DED", "PPL"]
+    code = standings_codes[datetime.now(timezone.utc).timetuple().tm_yday % len(standings_codes)]
+    table_key = f"table_{code}_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}"
+    if table_key in posted:
+        return False
+    try:
+        r = requests.get(f"https://api.football-data.org/v4/competitions/{code}/standings", headers=headers, timeout=20)
+        if r.status_code != 200:
+            return False
+        total = None
+        for st in r.json().get("standings", []):
+            if st.get("type") == "TOTAL":
+                total = st.get("table", [])
+                break
+        if not total:
+            return False
+        rows = [{
+            "team": row["team"]["name"],
+            "played": row["playedGames"],
+            "won": row["won"],
+            "draw": row["draw"],
+            "lost": row["lost"],
+            "gd": row["goalDifference"],
+            "pts": row["points"],
+        } for row in total[:6]]
+        league_name = LEAGUE_NAMES.get(code, code)
+        top_team = rows[0]["team"]
+        second = rows[1]["team"] if len(rows) > 1 else ""
+
+        old_order = standings_snapshot.get(code, [])
+        arrows = {}
+        if old_order:
+            old_pos = {t: i for i, t in enumerate(old_order)}
+            for i, r in enumerate(rows):
+                old_i = old_pos.get(r["team"])
+                if old_i is None:
+                    arrows[r["team"]] = "→"
+                elif i < old_i:
+                    arrows[r["team"]] = "↑"
+                elif i > old_i:
+                    arrows[r["team"]] = "↓"
+                else:
+                    arrows[r["team"]] = "→"
+
+        table_summary = "; ".join(f"{i+1}. {r['team']} {r['pts']}pts" for i, r in enumerate(rows))
+        fallback = f"📊 {league_name} Standings\n\n🥇 {top_team} lead the table\n🥈 {second} chase behind\n\nCan they hold on? 👇"
+        prompt = news_style_prompt(
+            "LEAGUE TABLE & TITLE RACE UPDATE",
+            "Football Data",
+            f"{league_name} Standings: {top_team} on Top",
+            f"Top 6: {table_summary}",
+            f"Leader {top_team}, second {second}.",
+            code,
+        )
+        msg = ask_gemini(prompt, temperature=0.7, max_tokens=1024, fallback_template=fallback)
+        msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#LeagueTable"])
+        if is_duplicate_caption(msg, strict=True):
+            posted.append(table_key)
+            return False
+
+        images = []
+        credits = ["The Goal Post"]
+        images.append((make_table_graphic(league_name, rows, arrows=arrows if arrows else None), "table.png"))
+        team_imgs, _ = get_real_team_images(top_team)
+        if team_imgs:
+            images.append((team_imgs[0], "table_team.jpg"))
+            credits.append("TheSportsDB")
+        if publish_with_images(msg, images[:3], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
+            posted.append(table_key)
+            standings_snapshot[code] = [r["team"] for r in rows]
+            return True
+    except Exception as e:
+        print("Standings failed:", e)
+    return False
+
+
+def try_team_stadium_vibe():
+    if not can_post(1800):
+        return False
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    key = f"vibe_{today}"
+    if key in posted:
+        return False
+    teams = [
+        "Real Madrid", "Barcelona", "Manchester City", "Arsenal",
+        "Bayern Munich", "Liverpool", "Inter Milan", "Paris Saint-Germain",
+    ]
+    team_name = random.choice(teams)
+    team_images, team_info = get_real_team_images(team_name)
+    stadium = (team_info or {}).get("strStadium") or "home stadium"
+    coach = get_current_coach(team_name)
+    fallback = f"🏟️ {team_name} at {stadium}\n\nOne of the most electric atmospheres in football! ⚽\n\nWhat is your favourite stadium? 👇"
+    prompt = news_style_prompt(
+        "STADIUM ATMOSPHERE & TEAM ATTITUDE",
+        "The Goal Post",
+        f"{team_name} — Stadium Vibe at {stadium}",
+        f"Atmosphere and game attitude of {team_name} at {stadium}.",
+        f"Verified coach: {coach or 'unknown'}. Capture crowd energy and home advantage.",
+    )
+    msg = ask_gemini(prompt, temperature=0.8, max_tokens=1024, fallback_template=fallback)
+    msg = ensure_hashtags(msg)
+    if is_duplicate_caption(msg, strict=True):
+        posted.append(key)
+        return False
+
+    images = []
+    credits = ["The Goal Post"]
+    for i, img_b in enumerate(team_images[:3]):
+        images.append((img_b, f"team_real_{i}.jpg"))
+        credits.append("TheSportsDB")
+    wm = fetch_wikimedia_photos(f"{team_name} fans", limit=1)
+    if wm:
+        images.append((wm[0], "team_fans.jpg"))
+        credits.append("Wikimedia Commons")
+    bg = team_images[0] if team_images else (wm[0] if wm else None)
+    images.append((make_photo_card(f"{team_name.upper()} • STADIUM VIBE", f"{team_name} Atmosphere", wrap_text(msg, 55, 4), bg_bytes=bg), "team_vibe.png"))
+    if publish_with_images(msg, images[:4], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
+        posted.append(key)
+        return True
+    return False
+
+
+def try_crazy_football():
+    if not can_post(1800):
+        return False
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    key = f"crazy_{today}"
+    if key in posted:
+        return False
+    prompt = (
+        "Create a LONG, FUNNY, CRAZY football Facebook caption (120-180 words). "
+        "Hook headline, 2-3 funny paragraphs, question to fans, 6-8 viral hashtags. Output ONLY caption."
+    )
+    fallback = (
+        "🤯 CRAZY FOOTBALL FACT OF THE DAY!\n\n"
+        "Football never stops surprising us — from impossible comebacks to last-second winners. "
+        "That is why we love the beautiful game! ⚽🔥\n\n"
+        "What is the craziest football moment you have ever seen? 👇"
+    )
+    msg = ask_gemini(prompt, temperature=0.95, max_tokens=900, fallback_template=fallback)
+    msg = ensure_hashtags(msg, ["#ViralFootball", "#CrazyFootball"])
+    if is_duplicate_caption(msg, strict=True):
+        return False
+
+    images = []
+    credits = ["Wikimedia Commons"]
+    wm = fetch_wikimedia_photos("football stadium crowd fans", limit=2)
+    for i, b in enumerate(wm):
+        images.append((b, f"real_crowd_{i}.jpg"))
+    bg = wm[0] if wm else None
+    images.append((make_photo_card("CRAZY FOOTBALL", "Viral Football Moment", wrap_text(msg, 55, 4), bg_bytes=bg), "crazy_card.png"))
+    if publish_with_images(msg, images[:4], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
+        posted.append(key)
+        return True
+    return False
+
+
+def try_weekly_roundup():
+    """Sunday weekly recap generated from history.json."""
+    if datetime.now(timezone.utc).weekday() != 6:
+        return False
+    week_key = f"weekly_{datetime.now(timezone.utc).strftime('%Y-W%W')}"
+    if week_key in posted:
+        return False
+    if not can_post(3600):
+        return False
+
+    recent_titles = [m.get("title", "") for m in recent_meta[-15:] if m.get("title")]
+    titles_text = "; ".join(recent_titles[-10:]) if recent_titles else "Top European league clashes, transfers, and tactical insights."
+
+    prompt = (
+        f"You are a football news editor writing a Sunday WEEK IN REVIEW Facebook post for The Goal Post.\n"
+        f"Recent topics posted this week: {titles_text}\n\n"
+        f"Write a 130-190 word weekly recap covering top talking points, title race momentum, standout performers, and what to watch next.\n"
+        f"Include 2-3 emojis, a comment question, and 6-9 hashtags (#TheGoalPost #Football #WeeklyRoundup).\n"
+        f"Only use the topics provided above; do not invent specific scores or names not in the list. Output ONLY caption."
+    )
+    fallback = (
+        "🗓️ WEEK IN REVIEW — THE GOAL POST\n\n"
+        "Another action-packed week of football! From big league battles to transfer buzz, "
+        "the title races are heating up across Europe. ⚽🔥\n\n"
+        "What was your highlight of the week? 👇"
+    )
+    msg = ask_gemini(prompt, temperature=0.8, max_tokens=1000, fallback_template=fallback)
+    msg = ensure_hashtags(msg, ["#WeeklyRoundup", "#TheGoalPost", "#Football"])
+
+    if is_duplicate_caption(msg, strict=True):
+        posted.append(week_key)
+        return False
+
+    wm = fetch_wikimedia_photos("football stadium fans match", limit=1)
+    bg = wm[0] if wm else None
+    card = make_photo_card("THE GOAL POST • WEEK IN REVIEW", "Weekly Football Recap", wrap_text(msg, 55, 4), bg_bytes=bg)
+    if publish_with_images(msg, [(card, "weekly_roundup.png")], source_name="The Goal Post / Wikimedia", enable_rumor_disclaimer=False):
+        posted.append(week_key)
+        return True
+    return False
+
+
+def try_generic_football_update():
+    now = datetime.now(timezone.utc)
+    slot = now.hour // 6
+    key = f"update_{now.strftime('%Y-%m-%d')}_{slot}"
+    if key in posted:
+        return False
+    fallback = (
+        "⚽ DAILY FOOTBALL INSIGHT\n\n"
+        "Tactics and mentality decide the biggest matches. Pressing high, controlling tempo, and staying calm under pressure are what separate champions from contenders. 🏆\n\n"
+        "What tactical trend do you love most right now? 👇"
+    )
+    prompt = news_style_prompt(
+        "DAILY FOOTBALL INSIGHT",
+        "The Goal Post",
+        "Daily Football Tactical Insight & Game Attitude",
+        "Write a daily football news-style insight about tactics, mentality, or title race momentum.",
+    )
+    msg = ask_gemini(prompt, temperature=0.8, max_tokens=900, fallback_template=fallback)
+    msg = ensure_hashtags(msg)
+    if is_duplicate_caption(msg, strict=True):
+        posted.append(key)
+        return False
+    wm = fetch_wikimedia_photos("football stadium crowd", limit=1)
+    bg = wm[0] if wm else None
+    card = make_photo_card("THE GOAL POST • DAILY INSIGHT", "Football Tactical Insight", wrap_text(msg, 55, 4), bg_bytes=bg)
+    if publish_with_images(msg, [(card, "daily_insight.png")], source_name="The Goal Post / Wikimedia", enable_rumor_disclaimer=False):
+        posted.append(key)
+        return True
+    return False
+
+
+def main():
+    global last_index
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    print("The Goal Post bot v11 - Free upgrades (Groq fallback, Telegram alerts, credits, H2H, xG charts, weekly recap)")
+    print("Event:", event_name)
+
+    check_token_expiry()
+
+    is_dispatch = event_name == "repository_dispatch"
+    matches = fetch_all_matches(live_only=is_dispatch)
+
+    # 1. Live match update
+    if try_live_match(matches):
+        save_history()
+        print("Posted: LIVE match update")
+        return
+
+    # 2. Post-match summary + standings + upcoming fixtures + H2H
+    if try_post_match(matches):
+        save_history()
+        print("Posted: Post-match summary with standings & fixtures")
+        return
+
+    # 3. Pre-match analysis only within 2 hours before kickoff
+    if try_pre_match(matches):
+        save_history()
+        print("Posted: Pre-match analysis (within 2h before kickoff)")
+        return
+
+    # 4. Sunday weekly recap
+    if try_weekly_roundup():
+        save_history()
+        print("Posted: Weekly roundup")
+        return
+
+    # 5. General content rotation (non-match hours/days)
+    GENERAL_GAP = 9000  # ~2.5 hours between general posts
+    if not can_post(GENERAL_GAP):
+        print(f"General content throttled (gap {GENERAL_GAP}s). Next cron will retry.")
+        return
+
+    generators = [
+        ("breaking_news", try_breaking_news),
+        ("transfer_rumour", try_transfer_rumour),
+        ("interview_attitude", try_interview_attitude),
+        ("tactical_analysis", try_tactical_analysis),
+        ("player_spotlight", try_player_spotlight),
+        ("team_performance_xg", try_team_performance_xg),
+        ("standings", try_standings),
+        ("team_vibe", try_team_stadium_vibe),
+        ("crazy_football", try_crazy_football),
+    ]
+
+    n = len(generators)
+    for offset in range(n):
+        idx = (last_index + offset) % n
+        name, fn = generators[idx]
+        print(f"Trying pillar: {name}")
+        try:
+            if fn():
+                last_index = (idx + 1) % n
+                save_history()
+                print(f"Posted using pillar: {name}")
+                return
+        except Exception as e:
+            print(f"Pillar {name} failed:", e)
+            traceback.print_exc()
+
+    print("=== Fallback update ===")
+    try:
+        if try_generic_football_update():
+            save_history()
+            print("Posted: Fallback update")
+            return
+    except Exception as e:
+        print("Fallback failed:", e)
+
+    print("Nothing posted this run.")
+
+
+if __name__ == "__main__":
+    main()
