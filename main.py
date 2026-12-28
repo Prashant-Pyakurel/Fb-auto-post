@@ -19,10 +19,23 @@ TOKEN = os.environ["FB_PAGE_ACCESS_TOKEN"]
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
 FOOTBALL_API_KEY = os.environ["FOOTBALL_DATA_API_KEY"]
 
-# Optional free upgrades - code works without them
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
+
+# Brand colors
+NAVY = (10, 20, 40)        # #0A1428
+NAVY_SOFT = (16, 30, 58)
+WHITE = (255, 255, 255)
+GREEN = (0, 230, 118)      # #00E676
+GREEN_DARK = (0, 168, 107)
+MUTED = (165, 185, 210)
+YELLOW = (255, 214, 102)
+RED = (255, 92, 92)
+
+BRAND = "THEGOALPOST"
+BRAND_TAGLINE = "Football, Beyond the 90 Minutes"
+BRAND_FOOTER = "THEGOALPOST • Football, Beyond the 90 Minutes"
 
 LEAGUE_CODES = ["CL", "EL", "PL", "PD", "BL1", "SA", "FL1", "DED", "PPL"]
 
@@ -81,9 +94,7 @@ ANALYSIS_FEEDS = [
 ]
 
 HISTORY_FILE = "history.json"
-
 COACH_OVERRIDES = {"manchester city": "Enzo Maresca"}
-
 GLOBAL_HASHTAGS = ["#Football", "#TheGoalPost"]
 
 RUMOR_KW = re.compile(
@@ -271,11 +282,10 @@ def entity_pair_duplicate(entities_a, entities_b):
     return len(specific) >= 2
 
 
-def ensure_hashtags(message, extra_tags=None, min_tags=3, max_tags=5):
+def ensure_hashtags(message, extra_tags=None, min_tags=2, max_tags=5):
     extra_tags = extra_tags or []
     existing = re.findall(r"#[A-Za-z0-9_]+", message)
 
-    # Strip all existing hashtags so we can strictly enforce max 5
     clean = re.sub(r"#[A-Za-z0-9_]+", " ", message)
     clean = re.sub(r"[ \t]+\n", "\n", clean)
     clean = re.sub(r"\n{3,}", "\n\n", clean)
@@ -284,7 +294,6 @@ def ensure_hashtags(message, extra_tags=None, min_tags=3, max_tags=5):
     seen = set()
     ordered = []
 
-    # Priority: league/topic tags -> AI tags -> brand/global tags
     candidates = list(extra_tags) + existing + GLOBAL_HASHTAGS + ["#Soccer", "#FootballNews"]
     for tag in candidates:
         if not tag:
@@ -303,7 +312,6 @@ def ensure_hashtags(message, extra_tags=None, min_tags=3, max_tags=5):
         if len(ordered) >= max_tags:
             break
 
-    # Ensure at least 3 important tags
     for fallback in ["#Football", "#TheGoalPost", "#Soccer"]:
         if len(ordered) >= min_tags:
             break
@@ -362,8 +370,8 @@ def load_fonts():
     try:
         big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 62)
         med = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 42)
-        small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 30)
-        tiny = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)
+        small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
+        tiny = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 22)
         return big, med, small, tiny
     except Exception:
         f = ImageFont.load_default()
@@ -399,7 +407,7 @@ def get_gemini_models():
     return _models_cache
 
 
-def ask_groq(prompt, temperature=0.75, max_tokens=1024):
+def ask_groq(prompt, temperature=0.75, max_tokens=700):
     if not GROQ_API_KEY:
         return None
     try:
@@ -425,7 +433,7 @@ def ask_groq(prompt, temperature=0.75, max_tokens=1024):
     return None
 
 
-def ask_gemini(prompt, temperature=0.75, max_tokens=1024, fallback_template=None):
+def ask_gemini(prompt, temperature=0.75, max_tokens=700, fallback_template=None):
     last_error = None
     for model in get_gemini_models():
         for attempt in range(3):
@@ -489,7 +497,7 @@ def get_recent_fb_posts(limit=40, force=False):
 
 
 def is_duplicate_caption(message, strict=True):
-    if not message or len(normalize_text(message)) < 20:
+    if not message or len(normalize_text(message)) < 15:
         return False
     for old in recent_captions[-100:]:
         if strict:
@@ -558,7 +566,7 @@ def photo_to_jpeg_bytes(raw, min_width=1000, max_width=2048, quality=92):
     try:
         if im.mode in ("RGBA", "LA") or "transparency" in im.info:
             rgba = im.convert("RGBA")
-            bg = Image.new("RGB", rgba.size, (15, 23, 42))
+            bg = Image.new("RGB", rgba.size, NAVY)
             bg.paste(rgba, mask=rgba.split()[-1])
             im = bg
         else:
@@ -653,7 +661,9 @@ def publish_with_images(message, images, source_name=None, first_comment=None, e
         message = add_rumor_disclaimer(message)
 
     if source_name and "📸" not in message:
-        message = message.rstrip() + f"\n\n📸 Source: {source_name}"
+        message = message.rstrip() + f"\n\n📸 {source_name}"
+
+    message = message.rstrip() + f"\n⚽ {BRAND} — {BRAND_TAGLINE}"
 
     post_id = publish_post_and_get_id(message, photo_ids if photo_ids else None)
     if post_id:
@@ -664,7 +674,7 @@ def publish_with_images(message, images, source_name=None, first_comment=None, e
     return False
 
 
-# ---------- REAL PHOTO SOURCES (HD) ----------
+# ---------- REAL FOOTBALL PHOTO SOURCES (HD) ----------
 def sportsdb_hd(url):
     if not url or "thesportsdb.com" not in url:
         return url
@@ -699,7 +709,8 @@ def fetch_og_image(article_url):
     return None
 
 
-def fetch_wikimedia_photos(query, limit=2):
+def fetch_wikimedia_exact(query, limit=1):
+    """Only returns exact-name football player/team/stadium photos."""
     results = []
     if not query:
         return results
@@ -708,7 +719,7 @@ def fetch_wikimedia_photos(query, limit=2):
         params = {
             "action": "query",
             "generator": "search",
-            "gsrsearch": f"{query} football",
+            "gsrsearch": f'"{query}" football',
             "gsrnamespace": 6,
             "gsrlimit": limit + 4,
             "prop": "imageinfo",
@@ -720,7 +731,11 @@ def fetch_wikimedia_photos(query, limit=2):
         if r.status_code != 200:
             return results
         pages = (r.json().get("query") or {}).get("pages") or {}
+        q_low = query.lower()
         for p in pages.values():
+            title = (p.get("title") or "").lower()
+            if q_low not in title and not any(w in title for w in q_low.split() if len(w) > 3):
+                continue
             infos = p.get("imageinfo") or []
             if not infos:
                 continue
@@ -738,7 +753,7 @@ def fetch_wikimedia_photos(query, limit=2):
                 if len(results) >= limit:
                     break
     except Exception as e:
-        print("Wikimedia fetch failed:", e)
+        print("Wikimedia exact fetch failed:", e)
     return results
 
 
@@ -749,6 +764,9 @@ def get_real_player_photo(player_name):
         if r.status_code == 200:
             players = r.json().get("player") or []
             for p in players:
+                pname = (p.get("strPlayer") or "").lower()
+                if player_name.lower() not in pname and pname not in player_name.lower():
+                    continue
                 for field in ("strCutout", "strRender", "strThumb"):
                     img_url = p.get(field)
                     if img_url:
@@ -769,7 +787,7 @@ def get_real_player_image_bytes(player_name):
         hd = photo_to_jpeg_bytes(buf.getvalue(), min_width=800)
         if hd:
             return hd
-    wm = fetch_wikimedia_photos(player_name, limit=1)
+    wm = fetch_wikimedia_exact(player_name, limit=1)
     return wm[0] if wm else None
 
 
@@ -781,23 +799,25 @@ def get_real_team_images(team_name):
         r = requests.get(url, timeout=20)
         if r.status_code == 200:
             teams = r.json().get("teams") or []
-            if teams:
-                t = teams[0]
-                team_info = t
-                for field in ("strStadiumThumb", "strFanart1", "strTeamFanart1", "strTeamBadge"):
-                    u = t.get(field)
-                    if u:
-                        urls.append(sportsdb_hd(u))
+            for t in teams:
+                tname = (t.get("strTeam") or "").lower()
+                if team_name.lower() in tname or tname in team_name.lower():
+                    team_info = t
+                    for field in ("strStadiumThumb", "strFanart1", "strTeamFanart1", "strTeamBadge"):
+                        u = t.get(field)
+                        if u:
+                            urls.append(sportsdb_hd(u))
+                    break
     except Exception as e:
         print("TheSportsDB team fetch failed:", e)
     images = []
-    for u in urls[:3]:
+    for u in urls[:2]:
         raw = download_image_bytes(u)
         hd = photo_to_jpeg_bytes(raw)
         if hd:
             images.append(hd)
-    if len(images) < 2:
-        images.extend(fetch_wikimedia_photos(f"{team_name} stadium", limit=2))
+    if not images:
+        images.extend(fetch_wikimedia_exact(f"{team_name} stadium", limit=1))
     return images, team_info
 
 
@@ -843,44 +863,81 @@ def get_current_coach(team_name):
                     return manager
     except Exception as e:
         print("Coach lookup failed:", e)
-    try:
-        items = get_cached_rss()
-        team_tokens = token_set(team_name)
-        kw = re.compile(r"(appoint|new coach|new manager|head coach|manager|boss)", re.I)
-        for c in sorted(items, key=lambda x: x.get("pub_ts", 0), reverse=True)[:80]:
-            text = c["title"] + " " + c["desc"]
-            if not (team_tokens & token_set(text)):
-                continue
-            if kw.search(text):
-                m = re.search(r"(?:coach|manager|boss)\s+([A-Z][a-zA-Z'\-]+(?:\s+[A-Z][a-zA-Z'\-]+)*)", c["title"], re.I)
-                if m:
-                    name = m.group(1).strip()
-                    if name and len(name) < 40:
-                        _coach_cache[norm_team] = name
-                        return name
-    except Exception as e:
-        print("Coach RSS lookup failed:", e)
     _coach_cache[norm_team] = ""
     return ""
 
 
-def find_manager_news_snippet(team_names):
-    items = get_cached_rss()
-    team_tokens = set()
-    for t in team_names:
-        team_tokens |= token_set(t)
-    if not team_tokens:
+# ---------- MATCH GOALS / ASSISTS ----------
+def fetch_match_detail(match_id):
+    if not match_id:
+        return {}
+    try:
+        r = requests.get(
+            f"https://api.football-data.org/v4/matches/{match_id}",
+            headers={"X-Auth-Token": FOOTBALL_API_KEY},
+            timeout=20,
+        )
+        if r.status_code == 200:
+            return r.json()
+        print("Match detail status:", r.status_code)
+    except Exception as e:
+        print("Match detail failed:", e)
+    return {}
+
+
+def extract_goals_with_assists(match_obj):
+    goals_out = []
+    goals = match_obj.get("goals") or []
+    for g in goals:
+        minute = g.get("minute")
+        injury = g.get("injuryTime")
+        minute_str = f"{minute}+{injury}'" if injury else (f"{minute}'" if minute is not None else "")
+        scorer = g.get("scorer")
+        if isinstance(scorer, dict):
+            scorer = scorer.get("name")
+        assist = g.get("assist")
+        if isinstance(assist, dict):
+            assist = assist.get("name")
+        team = g.get("team")
+        if isinstance(team, dict):
+            team = team.get("name")
+        gtype = g.get("type", "REGULAR")
+        goals_out.append({
+            "minute": minute,
+            "minute_str": minute_str,
+            "scorer": scorer or "",
+            "assist": assist or "",
+            "team": team or "",
+            "type": gtype,
+        })
+    return goals_out
+
+
+def format_goals_line(goals, limit=4):
+    if not goals:
         return ""
-    kw = re.compile(r"(appoint|manager|coach|boss|press conference|team news|injur|doubt|preview|ahead of|lineup|squad|interview|confident|warning)", re.I)
-    for c in sorted(items, key=lambda x: x.get("pub_ts", 0), reverse=True):
-        text = c["title"] + " " + c["desc"]
-        if not (team_tokens & token_set(text)):
+    parts = []
+    for g in goals[:limit]:
+        sc = g["scorer"]
+        ast = g["assist"]
+        if not sc:
             continue
-        if kw.search(text):
-            return f"{c['source']}: {c['title']} — {c['desc'][:320]}"
-    return ""
+        if g["type"] == "OWN":
+            sc = f"{sc} (OG)"
+        elif g["type"] == "PENALTY":
+            sc = f"{sc} (pen)"
+        if ast and g["type"] not in ("OWN",):
+            parts.append(f"⚽ {g['minute_str']} {sc} (A: {ast})")
+        else:
+            parts.append(f"⚽ {g['minute_str']} {sc}")
+    return " | ".join(parts)
 
 
+def get_match_scorers(m):
+    return [g["scorer"] for g in extract_goals_with_assists(m) if g.get("scorer")]
+
+
+# ---------- GRAPHICS (BRAND: NAVY / WHITE / ELECTRIC GREEN) ----------
 def wrap_text(text, max_chars=34, max_lines=4):
     words = text.split()
     lines, line = [], ""
@@ -903,18 +960,40 @@ def to_png_bytes(img):
     return buf.getvalue()
 
 
-def make_match_graphic(league_name, home, away, score_line, status_label, home_crest, away_crest, subtitle=""):
+def draw_pitch_lines(draw, W, H):
+    # subtle football pitch markings
+    draw.rectangle([20, 20, W - 20, H - 20], outline=(26, 52, 84), width=2)
+    draw.line([(W // 2, 20), (W // 2, H - 20)], fill=(26, 52, 84), width=2)
+    draw.ellipse([W // 2 - 110, H // 2 - 110, W // 2 + 110, H // 2 + 110], outline=(26, 52, 84), width=2)
+    draw.rectangle([20, H // 2 - 170, 150, H // 2 + 170], outline=(26, 52, 84), width=2)
+    draw.rectangle([W - 150, H // 2 - 170, W - 20, H // 2 + 170], outline=(26, 52, 84), width=2)
+
+
+def make_match_graphic(league_name, home, away, score_line, status_label, home_crest, away_crest, subtitle="", goals=None, minute_text=""):
     W, H = 1200, 630
-    img = Image.new("RGB", (W, H), (15, 32, 39))
+    img = Image.new("RGB", (W, H), NAVY)
     draw = ImageDraw.Draw(img)
+    draw_pitch_lines(draw, W, H)
     big, med, small, tiny = load_fonts()
-    draw.text((W / 2, 60), league_name.upper()[:42], fill=(120, 220, 180), font=small, anchor="mm")
-    draw.text((W / 2, 300), score_line, fill=(255, 255, 255), font=big, anchor="mm")
-    draw.text((290, 420), home[:18], fill=(255, 255, 255), font=med, anchor="mm")
-    draw.text((910, 420), away[:18], fill=(255, 255, 255), font=med, anchor="mm")
-    draw.text((W / 2, 520), status_label, fill=(150, 200, 180), font=small, anchor="mm")
+
+    draw.rectangle([0, 0, 14, H], fill=GREEN)
+    draw.text((70, 52), league_name.upper()[:42], fill=GREEN, font=small, anchor="lm")
+    draw.text((W - 40, 52), BRAND, fill=WHITE, font=small, anchor="rm")
+
+    draw.text((W / 2, 250), score_line, fill=WHITE, font=big, anchor="mm")
+    draw.text((280, 390), home[:18], fill=WHITE, font=med, anchor="mm")
+    draw.text((920, 390), away[:18], fill=WHITE, font=med, anchor="mm")
+    draw.text((W / 2, 440), status_label + (f" • {minute_text}" if minute_text else ""), fill=GREEN, font=small, anchor="mm")
     if subtitle:
-        draw.text((W / 2, 580), subtitle[:70], fill=(200, 210, 220), font=tiny, anchor="mm")
+        draw.text((W / 2, 490), subtitle[:70], fill=MUTED, font=tiny, anchor="mm")
+
+    goals_line = format_goals_line(goals or [])
+    if goals_line:
+        lines = wrap_text(goals_line, 78, 2)
+        gy = 535
+        for ln in lines:
+            draw.text((W / 2, gy), ln, fill=WHITE, font=tiny, anchor="mm")
+            gy += 30
 
     def paste_crest(url, pos, size=160):
         if not url:
@@ -928,8 +1007,37 @@ def make_match_graphic(league_name, home, away, score_line, status_label, home_c
         except Exception as e:
             print("Crest failed:", e)
 
-    paste_crest(home_crest, (130, 150))
-    paste_crest(away_crest, (W - 130 - 160, 150))
+    paste_crest(home_crest, (120, 130))
+    paste_crest(away_crest, (W - 120 - 160, 130))
+    draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
+    return to_png_bytes(img)
+
+
+def make_goals_card(home, away, goals, league_name=""):
+    W, H = 1200, 630
+    img = Image.new("RGB", (W, H), NAVY)
+    draw = ImageDraw.Draw(img)
+    draw_pitch_lines(draw, W, H)
+    big, med, small, tiny = load_fonts()
+    draw.rectangle([0, 0, 14, H], fill=GREEN)
+    draw.text((70, 52), "GOALS & ASSISTS", fill=GREEN, font=small, anchor="lm")
+    draw.text((W - 40, 52), BRAND, fill=WHITE, font=small, anchor="rm")
+    draw.text((W / 2, 120), f"{home} vs {away}"[:50], fill=WHITE, font=med, anchor="mm")
+    if league_name:
+        draw.text((W / 2, 170), league_name.upper()[:50], fill=MUTED, font=tiny, anchor="mm")
+    y = 240
+    for g in goals[:7]:
+        sc = g.get("scorer") or ""
+        ast = g.get("assist") or ""
+        minute = g.get("minute_str") or ""
+        if not sc:
+            continue
+        label = f"⚽ {minute} {sc}"
+        if ast and g.get("type") not in ("OWN",):
+            label += f"   🎯 Assist: {ast}"
+        draw.text((W / 2, y), label[:78], fill=WHITE, font=small, anchor="mm")
+        y += 52
+    draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
 
@@ -939,165 +1047,132 @@ def make_photo_card(top_label, title, body_lines, bg_bytes=None):
         try:
             bg = Image.open(io.BytesIO(bg_bytes)).convert("RGB")
             img = ImageOps.fit(bg, (W, H), method=Image.Resampling.LANCZOS)
-            overlay = Image.new("RGBA", (W, H), (0, 0, 0, 160))
+            overlay = Image.new("RGBA", (W, H), (4, 10, 24, 175))
             img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
         except Exception:
-            img = Image.new("RGB", (W, H), (18, 24, 38))
+            img = Image.new("RGB", (W, H), NAVY)
     else:
-        img = Image.new("RGB", (W, H), (18, 24, 38))
+        img = Image.new("RGB", (W, H), NAVY)
     draw = ImageDraw.Draw(img)
+    draw.rectangle([0, 0, 14, H], fill=GREEN)
     big, med, small, tiny = load_fonts()
-    draw.text((W / 2, 70), top_label.upper()[:48], fill=(120, 220, 180), font=small, anchor="mm")
-    y = 180
-    for ln in wrap_text(title, 30, 3):
-        draw.text((W / 2, y), ln, fill=(255, 255, 255), font=med, anchor="mm")
+    draw.text((70, 52), top_label.upper()[:48], fill=GREEN, font=small, anchor="lm")
+    draw.text((W - 40, 52), BRAND, fill=WHITE, font=small, anchor="rm")
+    y = 160
+    for ln in wrap_text(title, 34, 3):
+        draw.text((W / 2, y), ln, fill=WHITE, font=med, anchor="mm")
         y += 58
-    y += 30
+    y += 20
     for ln in body_lines:
-        draw.text((W / 2, y), ln, fill=(220, 230, 240), font=small, anchor="mm")
-        y += 48
-    draw.text((20, H - 30), "Photos: TheSportsDB / Wikimedia / RSS Source", fill=(170, 180, 190), font=tiny, anchor="lm")
+        draw.text((W / 2, y), ln, fill=WHITE, font=small, anchor="mm")
+        y += 46
+    draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
 
-def make_news_card(source_name, title, body_lines, bg_bytes=None, label="BREAKING FOOTBALL NEWS"):
+def make_news_card(source_name, title, body_lines, bg_bytes=None, label="FOOTBALL NEWS"):
     W, H = 1200, 630
     if bg_bytes:
         try:
             bg = Image.open(io.BytesIO(bg_bytes)).convert("RGB")
             img = ImageOps.fit(bg, (W, H), method=Image.Resampling.LANCZOS)
-            overlay = Image.new("RGBA", (W, H), (0, 0, 0, 165))
+            overlay = Image.new("RGBA", (W, H), (4, 10, 24, 175))
             img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
         except Exception:
-            img = Image.new("RGB", (W, H), (16, 24, 36))
+            img = Image.new("RGB", (W, H), NAVY_SOFT)
     else:
-        img = Image.new("RGB", (W, H), (16, 24, 36))
+        img = Image.new("RGB", (W, H), NAVY_SOFT)
     draw = ImageDraw.Draw(img)
+    draw.rectangle([0, 0, 14, H], fill=GREEN)
     big, med, small, tiny = load_fonts()
-    draw.rectangle([0, 0, 24, H], fill=(0, 210, 120))
-    draw.text((70, 65), f"{source_name.upper()} • {label}"[:56], fill=(120, 230, 180), font=small, anchor="lm")
-    y = 165
-    for ln in wrap_text(title, 30, 3):
-        draw.text((W / 2, y), ln, fill=(255, 255, 255), font=med, anchor="mm")
+    draw.text((70, 52), f"{source_name.upper()} • {label}"[:58], fill=GREEN, font=small, anchor="lm")
+    draw.text((W - 40, 52), BRAND, fill=WHITE, font=small, anchor="rm")
+    y = 150
+    for ln in wrap_text(title, 32, 3):
+        draw.text((W / 2, y), ln, fill=WHITE, font=med, anchor="mm")
         y += 58
-    y += 25
+    y += 20
     for ln in body_lines:
-        draw.text((W / 2, y), ln, fill=(225, 232, 240), font=small, anchor="mm")
-        y += 46
-    draw.text((70, H - 45), "Photo: RSS / TheSportsDB / Wikimedia", fill=(140, 160, 180), font=tiny, anchor="lm")
+        draw.text((W / 2, y), ln, fill=MUTED, font=small, anchor="mm")
+        y += 44
+    draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
 
 def make_table_graphic(league_name, rows, arrows=None):
     W, H = 1200, 680
-    img = Image.new("RGB", (W, H), (16, 26, 38))
+    img = Image.new("RGB", (W, H), NAVY)
     draw = ImageDraw.Draw(img)
     big, med, small, tiny = load_fonts()
-    draw.text((W / 2, 55), f"{league_name.upper()} STANDINGS"[:45], fill=(120, 220, 180), font=small, anchor="mm")
+    draw.rectangle([0, 0, 14, H], fill=GREEN)
+    draw.text((70, 52), f"{league_name.upper()} STANDINGS"[:45], fill=GREEN, font=small, anchor="lm")
+    draw.text((W - 40, 52), BRAND, fill=WHITE, font=small, anchor="rm")
     headers = ["#", "Team", "P", "W", "D", "L", "GD", "Pts"]
     xs = [90, 230, 760, 830, 900, 970, 1050, 1130]
     for h, x in zip(headers, xs):
-        draw.text((x, 120), h, fill=(160, 190, 200), font=tiny, anchor="mm")
+        draw.text((x, 120), h, fill=GREEN, font=tiny, anchor="mm")
     y = 170
     for idx, r in enumerate(rows[:6], start=1):
-        draw.text((xs[0], y), str(idx), fill=(255, 255, 255), font=tiny, anchor="mm")
+        draw.text((xs[0], y), str(idx), fill=WHITE, font=tiny, anchor="mm")
         team_text = r["team"][:22]
         if arrows:
             arrow = arrows.get(r["team"], "")
-            color = {"↑": (120, 230, 130), "↓": (255, 120, 120), "→": (160, 190, 200)}.get(arrow, (160, 190, 200))
-            draw.text((150, y), team_text, fill=(255, 255, 255), font=tiny, anchor="lm")
+            color = {"↑": GREEN, "↓": RED, "→": MUTED}.get(arrow, MUTED)
+            draw.text((150, y), team_text, fill=WHITE, font=tiny, anchor="lm")
             draw.text((xs[1] + 230, y), arrow, fill=color, font=tiny, anchor="mm")
         else:
-            draw.text((150, y), team_text, fill=(255, 255, 255), font=tiny, anchor="lm")
+            draw.text((150, y), team_text, fill=WHITE, font=tiny, anchor="lm")
         for val, x in zip([r["played"], r["won"], r["draw"], r["lost"], r["gd"], r["pts"]], xs[2:]):
-            draw.text((x, y), str(val), fill=(255, 255, 255), font=tiny, anchor="mm")
+            draw.text((x, y), str(val), fill=WHITE, font=tiny, anchor="mm")
         y += 68
+    draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
 
 def make_player_graphic(player_name, team_name, league_name, goals, assists, photo_img=None):
     W, H = 1200, 630
-    img = Image.new("RGB", (W, H), (18, 22, 34))
+    img = Image.new("RGB", (W, H), NAVY)
     draw = ImageDraw.Draw(img)
+    draw_pitch_lines(draw, W, H)
     big, med, small, tiny = load_fonts()
-    draw.rectangle([0, 0, 20, H], fill=(0, 200, 120))
-    draw.text((60, 70), f"{league_name.upper()} • PLAYER SPOTLIGHT"[:46], fill=(120, 220, 180), font=small, anchor="lm")
-    draw.text((60, 190), player_name[:24], fill=(255, 255, 255), font=big, anchor="lm")
-    draw.text((60, 280), f"Club: {team_name}"[:36], fill=(200, 220, 230), font=med, anchor="lm")
-    draw.text((60, 390), f"Goals: {goals}   Assists: {assists}", fill=(255, 220, 100), font=med, anchor="lm")
-    draw.text((60, 510), "Photo: TheSportsDB / Wikimedia", fill=(140, 160, 180), font=tiny, anchor="lm")
+    draw.rectangle([0, 0, 14, H], fill=GREEN)
+    draw.text((70, 52), f"{league_name.upper()} • PLAYER SPOTLIGHT"[:48], fill=GREEN, font=small, anchor="lm")
+    draw.text((W - 40, 52), BRAND, fill=WHITE, font=small, anchor="rm")
+    draw.text((60, 190), player_name[:24], fill=WHITE, font=big, anchor="lm")
+    draw.text((60, 280), f"Club: {team_name}"[:36], fill=MUTED, font=med, anchor="lm")
+    draw.text((60, 380), f"⚽ Goals: {goals}   🎯 Assists: {assists}", fill=GREEN, font=med, anchor="lm")
     if photo_img:
         try:
             p = photo_img.copy()
             p.thumbnail((460, 560))
-            x = W - p.width - 50
+            x = W - p.width - 40
             y = (H - p.height) // 2
             img.paste(p, (x, y), p)
         except Exception as e:
             print("Player paste failed:", e)
+    draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
 
 def make_h2h_graphic(home, away, h2h_list, league_name=""):
     W, H = 1200, 630
-    img = Image.new("RGB", (W, H), (15, 32, 39))
+    img = Image.new("RGB", (W, H), NAVY)
     draw = ImageDraw.Draw(img)
     big, med, small, tiny = load_fonts()
-    draw.text((W / 2, 60), f"{league_name.upper() if league_name else 'HEAD TO HEAD'}".strip()[:45], fill=(120, 220, 180), font=small, anchor="mm")
-    draw.text((W / 2, 130), f"{home} vs {away}", fill=(255, 255, 255), font=med, anchor="mm")
-    draw.text((W / 2, 190), "Recent meetings", fill=(160, 200, 180), font=tiny, anchor="mm")
+    draw.rectangle([0, 0, 14, H], fill=GREEN)
+    draw.text((70, 52), f"{league_name.upper() if league_name else 'HEAD TO HEAD'}".strip()[:45], fill=GREEN, font=small, anchor="lm")
+    draw.text((W - 40, 52), BRAND, fill=WHITE, font=small, anchor="rm")
+    draw.text((W / 2, 130), f"{home} vs {away}", fill=WHITE, font=med, anchor="mm")
+    draw.text((W / 2, 190), "Recent meetings", fill=GREEN, font=tiny, anchor="mm")
     y = 250
     if h2h_list:
         for m in h2h_list[:5]:
             line = f"{m['date']}   {m['home']}  {m['home_score']}-{m['away_score']}  {m['away']}"
-            draw.text((W / 2, y), line[:74], fill=(230, 235, 245), font=small, anchor="mm")
+            draw.text((W / 2, y), line[:74], fill=WHITE, font=small, anchor="mm")
             y += 62
     else:
-        draw.text((W / 2, y), "No previous meetings in current data", fill=(180, 190, 200), font=small, anchor="mm")
-    draw.text((20, H - 30), "The Goal Post • Head-to-Head", fill=(170, 180, 190), font=tiny, anchor="lm")
-    return to_png_bytes(img)
-
-
-def make_xg_bar_graphic(league_name, home, away, hx_data, ax_data):
-    W, H = 1200, 630
-    img = Image.new("RGB", (W, H), (15, 32, 39))
-    draw = ImageDraw.Draw(img)
-    big, med, small, tiny = load_fonts()
-    draw.text((W / 2, 60), f"{league_name.upper()} • xG — LAST 5".strip()[:45], fill=(120, 220, 180), font=small, anchor="mm")
-    draw.text((W / 2, 130), f"{home} vs {away}", fill=(255, 255, 255), font=med, anchor="mm")
-
-    hx = hx_data.get("xg_list", []) if hx_data else []
-    ax = ax_data.get("xg_list", []) if ax_data else []
-    n = max(len(hx), len(ax), 5)
-    left = 220
-    right = W - 220
-    top = 220
-    bottom = H - 130
-    bar_area = (right - left) / float(max(n, 1))
-    max_xg = max(hx + ax + [1]) if (hx or ax) else 1
-    hx_color = (120, 220, 180)
-    ax_color = (250, 200, 100)
-
-    for i in range(n):
-        x_center = left + bar_area * (i + 0.5)
-        if i < len(hx):
-            hval = hx[i]
-            hh = (bottom - top) * (hval / max_xg)
-            draw.rectangle([x_center - 40, bottom - hh, x_center - 6, bottom], fill=hx_color)
-            draw.text((x_center - 23, bottom - hh - 18), f"{hval}", fill=(255, 255, 255), font=tiny, anchor="mm")
-        if i < len(ax):
-            aval = ax[i]
-            ah = (bottom - top) * (aval / max_xg)
-            draw.rectangle([x_center + 6, bottom - ah, x_center + 40, bottom], fill=ax_color)
-            draw.text((x_center + 23, bottom - ah - 18), f"{aval}", fill=(255, 255, 255), font=tiny, anchor="mm")
-        draw.text((x_center, bottom + 20), f"#{i+1}", fill=(160, 190, 200), font=tiny, anchor="mm")
-
-    draw.rectangle([left, 200, left + 16, 216], fill=hx_color)
-    draw.text((left + 24, 208), home[:24], fill=(230, 235, 245), font=tiny, anchor="lm")
-    draw.rectangle([left + 300, 200, left + 316, 216], fill=ax_color)
-    draw.text((left + 324, 208), away[:24], fill=(230, 235, 245), font=tiny, anchor="lm")
-
-    draw.text((20, H - 30), "The Goal Post • Understat xG (last 5 matches)", fill=(170, 180, 190), font=tiny, anchor="lm")
+        draw.text((W / 2, y), "No previous meetings in current data", fill=MUTED, font=small, anchor="mm")
+    draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
 
@@ -1115,20 +1190,6 @@ def get_match_score(m):
         hs = ht.get("home")
         as_ = ht.get("away")
     return hs, as_
-
-
-def get_match_scorers(m):
-    scorers = []
-    goals = m.get("goals") or []
-    for g in goals:
-        sc = g.get("scorer")
-        if isinstance(sc, dict):
-            name = sc.get("name")
-        else:
-            name = sc
-        if name:
-            scorers.append(name)
-    return scorers
 
 
 def get_h2h_matches(matches, team_a, team_b, limit=5):
@@ -1162,7 +1223,7 @@ def fetch_all_matches(live_only=False):
     if live_only:
         now = datetime.now(timezone.utc)
         date_from = (now - timedelta(days=1)).strftime("%Y-%m-%d")
-        date_to = (now + timedelta(days=7)).strftime("%Y-%m-%d")
+        date_to = (now + timedelta(days=3)).strftime("%Y-%m-%d")
         try:
             r = requests.get(
                 "https://api.football-data.org/v4/matches",
@@ -1266,11 +1327,11 @@ def get_team_standing_info(code, team_name):
     for idx, row in enumerate(table):
         tname = normalize_text(row["team"]["name"])
         if norm in tname or tname in norm:
-            return f"Position {idx + 1} ({row['points']} pts, P{row['playedGames']} W{row['won']} D{row['draw']} L{row['lost']})"
+            return f"#{idx + 1} ({row['points']} pts)"
     return ""
 
 
-def get_team_upcoming_fixtures(matches, team_name, code, limit=3):
+def get_team_upcoming_fixtures(matches, team_name, code, limit=2):
     norm = normalize_text(team_name)
     now = datetime.now(timezone.utc)
     upcoming = []
@@ -1321,7 +1382,6 @@ def get_understat_xg(league_code):
                 "xga_last5": round(xga, 2),
                 "form_pts_last5": pts,
                 "xg_list": [round(float(x.get("xG", 0)), 2) for x in recent],
-                "xga_list": [round(float(x.get("xGA", 0)), 2) for x in recent],
             }
         return result
     except Exception as e:
@@ -1467,7 +1527,7 @@ def find_match_news_snippet(team_names, kw_pattern):
         if not (team_tokens & token_set(text)):
             continue
         if kw_pattern.search(text):
-            return f"{c['source']}: {c['title']} — {c['desc'][:320]}"
+            return f"{c['source']}: {c['title']} — {c['desc'][:260]}"
     return ""
 
 
@@ -1528,33 +1588,31 @@ def mark_story_used(candidate):
         last_news_ts = candidate["pub_ts"]
 
 
-def news_style_prompt(kind, source, title, desc, extra_context="", league_code=None):
+def short_caption_prompt(kind, source, title, desc, extra_context="", league_code=None, max_words=65):
     extra_tags = LEAGUE_TAGS.get(league_code, []) if league_code else []
     tag_hint = ", ".join(extra_tags[:2] + ["#Football", "#TheGoalPost"])
-    avoid = "; ".join(m.get("title", "") for m in recent_meta[-6:])
-    return f"""You are a senior football news editor writing a viral Facebook post for "The Goal Post".
+    avoid = "; ".join(m.get("title", "") for m in recent_meta[-5:])
+    return f"""You are the football news editor for THEGOALPOST — Football, Beyond the 90 Minutes.
 
 TYPE: {kind}
 SOURCE: {source}
 HEADLINE: {title}
 DETAILS: {desc}
 EXTRA CONTEXT: {extra_context}
-RECENT POSTED TOPICS (do not repeat): {avoid}
+RECENT POSTED (do not repeat): {avoid}
 
-Write a LONG, proper news-style Facebook caption in English (120-200 words).
-Structure:
-1. Bold hook headline with 1-2 emojis.
-2. 2-3 short paragraphs: what happened, club/league context, tactical/game attitude/impact, what it means for fans/table/next fixtures.
-3. Engaging question for comments ("What do you think? 👇").
-4. End with 3-5 important, relevant hashtags ONLY ({tag_hint}).
+Write a SHORT, punchy Facebook caption in English.
+HARD LIMIT: MAXIMUM {max_words} words. No long paragraphs.
 
-STRICT RULES:
-- Rewrite in your own words. Never copy source sentences verbatim.
-- Only use facts from headline/details/context.
-- Do NOT invent quotes, fees, injuries, lineups, or stats.
-- Use ONLY the coach/manager names provided in EXTRA CONTEXT. If no verified coach name is provided for a team, write "the manager" or "the coach" without naming anyone.
-- NEVER use historical memory to name a coach (for example: do NOT say Pep Guardiola is Manchester City coach unless explicitly stated in EXTRA CONTEXT).
-- Output ONLY the post caption."""
+Rules:
+- 1 strong hook line with 1-2 emojis.
+- 1-2 short sentences with only key facts from details/context (score, minute, scorer + assist if provided, league/team impact).
+- 1 short question to fans (e.g. "Your thoughts? 👇").
+- End with 3-5 important hashtags ONLY ({tag_hint}).
+- Rewrite in your own words. Never copy source verbatim.
+- Never invent quotes, fees, injuries, lineups, or stats.
+- NEVER mention any coach/player name unless it appears in DETAILS or EXTRA CONTEXT (e.g. do NOT say Pep Guardiola is Man City coach; use verified coach only if given).
+- Output ONLY the caption text."""
 
 
 def get_article_images(chosen, entity_queries=None):
@@ -1569,17 +1627,17 @@ def get_article_images(chosen, entity_queries=None):
         images.append((hd_article, "article_photo.jpg"))
         credits.append(chosen.get("source", "RSS"))
 
-    if entity_queries:
+    if not images and entity_queries:
         for q in entity_queries[:2]:
-            wm = fetch_wikimedia_photos(q, limit=1)
-            if wm:
-                images.append((wm[0], "wikimedia_photo.jpg"))
-                credits.append("Wikimedia Commons")
+            pimg = get_real_player_image_bytes(q)
+            if pimg:
+                images.append((pimg, "entity_player.jpg"))
+                credits.append("TheSportsDB / Wikimedia")
 
     if not images:
-        card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 3), bg_bytes=raw_article, label="FOOTBALL NEWS")
+        card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 2), label="FOOTBALL NEWS")
         images.append((card, "news_card.png"))
-        credits.append("The Goal Post")
+        credits.append(BRAND)
 
     return images, " / ".join(sorted(set(credits)))
 
@@ -1598,27 +1656,33 @@ def try_live_match(matches):
         if not can_post(60):
             return False
 
+        detail = fetch_match_detail(m["id"])
+        goals = extract_goals_with_assists(detail if detail else m)
+        minute_text = ""
+        if detail:
+            minute_text = str(detail.get("minute") or m.get("minute") or "")
+            if minute_text and not minute_text.endswith("'"):
+                minute_text += "'"
+
         home = m["homeTeam"]["name"]
         away = m["awayTeam"]["name"]
         score_line = f"{hs} - {as_}" if hs is not None and as_ is not None else "LIVE"
         status_label = match_status_label(m["status"])
         comp = m.get("_league_name", "Football")
         code = m.get("_league_code")
-        home_coach = get_current_coach(home)
-        away_coach = get_current_coach(away)
-        coach_text = f"Verified coaches: {home} — {home_coach or 'unknown'}; {away} — {away_coach or 'unknown'}."
-        print(f"Live change: {home} {score_line} {away} [{status_label}]")
+        goals_line = format_goals_line(goals)
 
-        fallback = f"🔴 LIVE: {home} {score_line} {away}\n\n{comp} • {status_label}\n\nFollow The Goal Post for live football updates! ⚽"
+        print(f"Live change: {home} {score_line} {away} [{status_label}] goals={goals_line}")
 
-        prompt = news_style_prompt(
+        fallback = f"🔴 LIVE: {home} {score_line} {away} ({status_label})\n{goals_line}\n\nWho will win this one? 👇"
+        prompt = short_caption_prompt(
             "LIVE MATCH UPDATE", "Football Data",
             f"LIVE: {home} {score_line} {away} | {comp}",
-            f"Live match {home} vs {away}, status {status_label}, score {score_line}.",
-            extra_context=coach_text + " Keep it short live update style (80-130 words), 2-3 emojis, 3-5 important hashtags only.",
-            league_code=code,
+            f"Status: {status_label}. Minute: {minute_text or 'live'}. Score: {score_line}. Goals/Assists: {goals_line or 'None yet'}.",
+            extra_context="Mention exact scorers and assist providers shown above. Keep very short (max 40 words).",
+            league_code=code, max_words=40,
         )
-        msg = ask_gemini(prompt, temperature=0.7, max_tokens=600, fallback_template=fallback)
+        msg = ask_gemini(prompt, temperature=0.65, max_tokens=350, fallback_template=fallback)
         msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []))
 
         if is_duplicate_caption(msg, strict=False):
@@ -1626,22 +1690,23 @@ def try_live_match(matches):
             return False
 
         images = []
-        credits = ["The Goal Post"]
-        images.append((make_match_graphic(comp, home, away, score_line, status_label, m["homeTeam"].get("crest"), m["awayTeam"].get("crest"), "LIVE MATCH UPDATE"), "live_score.png"))
-        ev = get_real_match_event_photo(home, away)
-        if ev:
-            images.append((ev, "live_event.jpg"))
-            credits.append("TheSportsDB")
-        team_imgs, _ = get_real_team_images(home)
-        if team_imgs:
-            images.append((team_imgs[0], "live_stadium.jpg"))
-            credits.append("TheSportsDB")
-        scorers = get_match_scorers(m)
-        if scorers:
-            sc_img = get_real_player_image_bytes(scorers[-1])
-            if sc_img:
-                images.append((sc_img, "live_scorer.jpg"))
-                credits.append("TheSportsDB / Wikimedia")
+        credits = [BRAND]
+        images.append((make_match_graphic(comp, home, away, score_line, status_label,
+                                          m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
+                                          "LIVE MATCH UPDATE", goals=goals, minute_text=minute_text),
+                       "live_score.png"))
+        if goals:
+            images.append((make_goals_card(home, away, goals, comp), "live_goals.png"))
+            # exact scorer/assist photos
+            added_players = set()
+            for g in goals[-2:]:
+                for pname in (g.get("scorer"), g.get("assist")):
+                    if pname and pname not in added_players and len(images) < 4:
+                        pimg = get_real_player_image_bytes(pname)
+                        if pimg:
+                            images.append((pimg, f"live_player_{len(added_players)}.jpg"))
+                            credits.append("TheSportsDB / Wikimedia")
+                            added_players.add(pname)
 
         if publish_with_images(msg, images[:4], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
             posted.append(state_key)
@@ -1670,9 +1735,12 @@ def try_post_match(matches):
     finished.sort(key=lambda x: (x[1].get("_league_code") in EUROPEAN_CODES, x[0].timestamp()), reverse=True)
     _, m, key = finished[0]
 
+    detail = fetch_match_detail(m["id"])
+    goals = extract_goals_with_assists(detail if detail else m)
+
     home = m["homeTeam"]["name"]
     away = m["awayTeam"]["name"]
-    hs, as_ = get_match_score(m)
+    hs, as_ = get_match_score(detail if detail else m)
     if hs is None or as_ is None:
         return False
     code = m.get("_league_code", "")
@@ -1681,67 +1749,60 @@ def try_post_match(matches):
 
     home_form = get_local_team_form(matches, home, code)
     away_form = get_local_team_form(matches, away, code)
-    xg_map = get_understat_xg(code) if code in UNDERSTAT_CODES else {}
-    hx = find_team_xg(xg_map, home)
-    ax = find_team_xg(xg_map, away)
     home_standing = get_team_standing_info(code, home)
     away_standing = get_team_standing_info(code, away)
-    home_upcoming = get_team_upcoming_fixtures(matches, home, code, limit=3)
-    away_upcoming = get_team_upcoming_fixtures(matches, away, code, limit=3)
+    home_upcoming = get_team_upcoming_fixtures(matches, home, code, limit=2)
+    away_upcoming = get_team_upcoming_fixtures(matches, away, code, limit=2)
     home_coach = get_current_coach(home)
     away_coach = get_current_coach(away)
 
+    goals_line = format_goals_line(goals, limit=6)
     extra = (
         f"Verified coaches: {home} — {home_coach or 'unknown'}; {away} — {away_coach or 'unknown'}. "
-        f"{home} form {home_form['form']} (GF {home_form['gf']}, GA {home_form['ga']}); "
-        f"{away} form {away_form['form']} (GF {away_form['gf']}, GA {away_form['ga']})."
+        f"Goals: {goals_line or 'None'}. "
+        f"Form: {home} {home_form['form']} | {away} {away_form['form']}. "
+        f"Standings: {home} {home_standing or 'N/A'}, {away} {away_standing or 'N/A'}."
     )
-    if hx or ax:
-        extra += f" Last5 xG: {home} {hx['xg_last5'] if hx else 'N/A'}, {away} {ax['xg_last5'] if ax else 'N/A'}."
-    if home_standing or away_standing:
-        extra += f" Standings: {home} {home_standing or 'N/A'}; {away} {away_standing or 'N/A'}."
     if home_upcoming or away_upcoming:
-        extra += f" Upcoming: {home}: {home_upcoming or 'N/A'}; {away}: {away_upcoming or 'N/A'}."
+        extra += f" Next: {home}: {home_upcoming or 'N/A'}; {away}: {away_upcoming or 'N/A'}."
 
-    reaction = find_match_news_snippet([home, away], re.compile(r"(react|says|said|admits|boss|manager|coach|interview|full-time|report|praises|blast)", re.I))
-    extra += f" Reaction: {reaction or 'Focus on tactical review and game attitude.'}"
+    reaction = find_match_news_snippet([home, away], re.compile(r"(react|says|admits|boss|manager|coach|praises|blast)", re.I))
+    if reaction:
+        extra += f" Reaction: {reaction}"
 
-    fallback = f"🏁 FULL TIME: {home} {score_line} {away}\n\n{comp}\n\n{home} form: {home_form['form']} | {away} form: {away_form['form']}\n\nWhat did you think of the match? 👇"
-
-    prompt = news_style_prompt(
-        "POST-MATCH SUMMARY, TACTICAL ANALYSIS, STANDINGS & UPCOMING FIXTURES",
-        "Football Data / RSS",
-        f"FULL TIME: {home} {score_line} {away} | {comp}",
-        f"Match finished {home} {score_line} {away}.",
-        extra, code,
+    fallback = f"🏁 FT: {home} {score_line} {away}\n{goals_line}\n\nWhat did you make of the match? 👇"
+    prompt = short_caption_prompt(
+        "POST-MATCH SUMMARY & REACTION", "Football Data / RSS",
+        f"FT: {home} {score_line} {away} | {comp}",
+        f"Full time. Scorers/Assists: {goals_line or 'None'}.",
+        extra + " Include standing/upcoming in 1 short line. Max 75 words.",
+        code, max_words=75,
     )
-    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1200, fallback_template=fallback)
+    msg = ask_gemini(prompt, temperature=0.7, max_tokens=500, fallback_template=fallback)
     msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#PostMatch"])
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
 
     images = []
-    credits = ["The Goal Post"]
-    images.append((make_match_graphic(comp, home, away, score_line, "FULL TIME", m["homeTeam"].get("crest"), m["awayTeam"].get("crest"), "Post-Match Summary, Standings & Next Fixtures"), "post_score.png"))
-    ev = get_real_match_event_photo(home, away)
-    if ev:
-        images.append((ev, "post_event.jpg"))
-        credits.append("TheSportsDB")
-    team_imgs, _ = get_real_team_images(home)
-    if team_imgs:
-        images.append((team_imgs[0], "post_stadium.jpg"))
-        credits.append("TheSportsDB")
-    scorers = get_match_scorers(m)
-    if scorers:
-        sc_img = get_real_player_image_bytes(scorers[-1])
-        if sc_img:
-            images.append((sc_img, "post_scorer.jpg"))
-            credits.append("TheSportsDB / Wikimedia")
+    credits = [BRAND]
+    images.append((make_match_graphic(comp, home, away, score_line, "FULL TIME",
+                                      m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
+                                      "Post-Match Summary", goals=goals), "post_score.png"))
+    if goals:
+        images.append((make_goals_card(home, away, goals, comp), "post_goals.png"))
+        added_players = set()
+        for g in goals[-2:]:
+            for pname in (g.get("scorer"), g.get("assist")):
+                if pname and pname not in added_players and len(images) < 4:
+                    pimg = get_real_player_image_bytes(pname)
+                    if pimg:
+                        images.append((pimg, f"post_player_{len(added_players)}.jpg"))
+                        credits.append("TheSportsDB / Wikimedia")
+                        added_players.add(pname)
     h2h = get_h2h_matches(matches, home, away, limit=5)
-    if h2h:
+    if h2h and len(images) < 4:
         images.append((make_h2h_graphic(home, away, h2h, comp), "post_h2h.png"))
-        credits.append("The Goal Post")
 
     if publish_with_images(msg, images[:4], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
         posted.append(key)
@@ -1777,58 +1838,49 @@ def try_pre_match(matches):
 
     home_form = get_local_team_form(matches, home, code)
     away_form = get_local_team_form(matches, away, code)
-    xg_map = get_understat_xg(code) if code in UNDERSTAT_CODES else {}
-    hx = find_team_xg(xg_map, home)
-    ax = find_team_xg(xg_map, away)
     home_coach = get_current_coach(home)
     away_coach = get_current_coach(away)
 
     extra = (
-        f"Kickoff UTC: {kickoff}. "
-        f"Verified coaches: {home} — {home_coach or 'unknown'}; {away} — {away_coach or 'unknown'}. "
-        f"{home} last5: {'; '.join(home_form['details']) or 'N/A'} (Form {home_form['form']}, GF {home_form['gf']}, GA {home_form['ga']}). "
-        f"{away} last5: {'; '.join(away_form['details']) or 'N/A'} (Form {away_form['form']}, GF {away_form['gf']}, GA {away_form['ga']})."
+        f"Kickoff UTC: {kickoff}. Coaches: {home} — {home_coach or 'unknown'}; {away} — {away_coach or 'unknown'}. "
+        f"Last5 form: {home} {home_form['form']} ({'; '.join(home_form['details'][:3])}); "
+        f"{away} {away_form['form']} ({'; '.join(away_form['details'][:3])})."
     )
-    if hx or ax:
-        extra += f" Last5 xG: {home} {hx['xg_last5'] if hx else 'N/A'}, {away} {ax['xg_last5'] if ax else 'N/A'}."
+    team_news = find_match_news_snippet([home, away], re.compile(r"(press conference|team news|injur|doubt|lineup|squad|preview)", re.I))
+    if team_news:
+        extra += f" Team news: {team_news}"
 
-    team_news = find_match_news_snippet(
-        [home, away],
-        re.compile(r"(press conference|team news|injur|doubt|boss|manager|coach|says|admits|preview|ahead of|lineup|squad|interview|confident|warning)", re.I),
-    )
-    extra += f" Team news/press conference snippet: {team_news or 'Infer tactical preview from form and xG.'}"
-
-    fallback = f"⚽ PREVIEW: {home} vs {away}\n\n{comp}\nKickoff: {kickoff}\n\n{home} form: {home_form['form']} | {away} form: {away_form['form']}\n\nWho do you think will win? 👇"
-
-    prompt = news_style_prompt(
-        "PRE-MATCH ANALYSIS, PREDICTION, TEAM NEWS & LAST 5 MATCH STATUS",
-        "Football Data / RSS",
+    fallback = f"⚽ PREVIEW: {home} vs {away}\nForm: {home} {home_form['form']} | {away} {away_form['form']}\n\nYour prediction? 👇"
+    prompt = short_caption_prompt(
+        "PRE-MATCH PREVIEW", "Football Data / RSS",
         f"PREVIEW: {home} vs {away} | {comp}",
-        f"Upcoming match {home} vs {away} within 2 hours of kickoff.",
-        extra + " Include a bold score prediction, favourite, tactical game attitude/pressing style.",
-        code,
+        f"Kickoff soon. Last 5: {home} {home_form['form']}, {away} {away_form['form']}.",
+        extra + " Add 1 bold score prediction. Max 65 words.",
+        code, max_words=65,
     )
-    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1200, fallback_template=fallback)
+    msg = ask_gemini(prompt, temperature=0.7, max_tokens=450, fallback_template=fallback)
     msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#MatchPreview"])
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
 
     images = []
-    credits = ["The Goal Post"]
-    images.append((make_match_graphic(comp, home, away, "VS", "PRE-MATCH ANALYSIS", m["homeTeam"].get("crest"), m["awayTeam"].get("crest"), "Preview, Prediction & Last 5 Form"), "pre_match.png"))
+    credits = [BRAND]
+    images.append((make_match_graphic(comp, home, away, "VS", "PRE-MATCH PREVIEW",
+                                      m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
+                                      "Preview, Prediction & Last 5 Form"), "pre_match.png"))
     team_imgs, _ = get_real_team_images(home)
     if team_imgs:
         images.append((team_imgs[0], "pre_stadium.jpg"))
         credits.append("TheSportsDB")
-    ev = get_real_match_event_photo(home, away)
-    if ev:
-        images.append((ev, "pre_event.jpg"))
-        credits.append("TheSportsDB")
     h2h = get_h2h_matches(matches, home, away, limit=5)
     if h2h:
         images.append((make_h2h_graphic(home, away, h2h, comp), "pre_h2h.png"))
-        credits.append("The Goal Post")
+    if len(images) < 4:
+        ev = get_real_match_event_photo(home, away)
+        if ev:
+            images.append((ev, "pre_event.jpg"))
+            credits.append("TheSportsDB")
 
     if publish_with_images(msg, images[:4], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
         posted.append(key)
@@ -1844,16 +1896,16 @@ def try_breaking_news():
         return False
     fresh.sort(key=lambda c: (round(c.get("pub_ts", 0) / 1800), bool(c.get("image")), len(c.get("desc", ""))), reverse=True)
     chosen = fresh[0]
-    fallback = f"📰 {chosen['title']}\n\n{chosen['desc'][:280]}"
-    prompt = news_style_prompt("BREAKING FOOTBALL NEWS", chosen["source"], chosen["title"], chosen["desc"])
-    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1100, fallback_template=fallback)
+    fallback = f"📰 {chosen['title']}\n\n{chosen['desc'][:160]}"
+    prompt = short_caption_prompt("BREAKING FOOTBALL NEWS", chosen["source"], chosen["title"], chosen["desc"], max_words=60)
+    msg = ask_gemini(prompt, temperature=0.7, max_tokens=400, fallback_template=fallback)
     msg = ensure_hashtags(msg)
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
-    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ Follow The Goal Post for daily football news!"
-    if publish_with_images(msg, images[:4], source_name=credit, first_comment=first_comment):
+    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ {BRAND} — {BRAND_TAGLINE}"
+    if publish_with_images(msg, images[:3], source_name=credit, first_comment=first_comment):
         mark_story_used(chosen)
         return True
     return False
@@ -1871,22 +1923,19 @@ def try_transfer_rumour():
         return False
     matched.sort(key=lambda c: (c.get("pub_ts", 0), bool(c.get("image")), len(c["desc"])), reverse=True)
     chosen = matched[0]
-    fallback = f"🔄 TRANSFER UPDATE: {chosen['title']}\n\n{chosen['desc'][:260]}"
-    prompt = news_style_prompt(
-        "TRANSFER NEWS & RUMOUR UPDATE",
-        chosen["source"],
-        chosen["title"],
-        chosen["desc"],
-        "Label official vs rumour. Explain club project and style fit.",
+    fallback = f"🔄 TRANSFER: {chosen['title']}\n\n{chosen['desc'][:160]}"
+    prompt = short_caption_prompt(
+        "TRANSFER NEWS / RUMOUR", chosen["source"], chosen["title"], chosen["desc"],
+        "Label official vs rumour clearly. Max 60 words.", max_words=60,
     )
-    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1100, fallback_template=fallback)
+    msg = ask_gemini(prompt, temperature=0.7, max_tokens=400, fallback_template=fallback)
     msg = ensure_hashtags(msg, ["#TransferNews"])
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
-    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ Follow The Goal Post for daily transfer updates!"
-    if publish_with_images(msg, images[:4], source_name=credit, first_comment=first_comment, enable_rumor_disclaimer=True):
+    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ {BRAND} — {BRAND_TAGLINE}"
+    if publish_with_images(msg, images[:3], source_name=credit, first_comment=first_comment, enable_rumor_disclaimer=True):
         mark_story_used(chosen)
         return True
     return False
@@ -1898,31 +1947,25 @@ def try_interview_attitude():
     fresh = filter_fresh_and_clustered(get_cached_rss())
     if not fresh:
         return False
-    kw = re.compile(
-        r"(interview|says|admits|reveals|boss|coach|manager|mentality|attitude|quotes|confident|warning|insists|demands|praises)",
-        re.I,
-    )
+    kw = re.compile(r"(interview|says|admits|reveals|boss|coach|manager|mentality|attitude|quotes|confident|warning|insists|demands|praises)", re.I)
     matched = [c for c in fresh if kw.search(c["title"] + " " + c["desc"])]
     if not matched:
         return False
     matched.sort(key=lambda c: (c.get("pub_ts", 0), bool(c.get("image")), len(c["desc"])), reverse=True)
     chosen = matched[0]
-    fallback = f"🎙️ {chosen['title']}\n\n{chosen['desc'][:260]}"
-    prompt = news_style_prompt(
-        "INTERVIEW, COACH & PLAYER GAME ATTITUDE",
-        chosen["source"],
-        chosen["title"],
-        chosen["desc"],
-        "Focus on quotes, mentality, pressure, and game attitude. Use only names present in source details.",
+    fallback = f"🎙️ {chosen['title']}\n\n{chosen['desc'][:160]}"
+    prompt = short_caption_prompt(
+        "INTERVIEW / GAME ATTITUDE", chosen["source"], chosen["title"], chosen["desc"],
+        "Focus on quotes/mentality. Use only names in source. Max 60 words.", max_words=60,
     )
-    msg = ask_gemini(prompt, temperature=0.75, max_tokens=1100, fallback_template=fallback)
+    msg = ask_gemini(prompt, temperature=0.7, max_tokens=400, fallback_template=fallback)
     msg = ensure_hashtags(msg)
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
-    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ Follow The Goal Post for daily football interviews!"
-    if publish_with_images(msg, images[:4], source_name=credit, first_comment=first_comment):
+    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ {BRAND} — {BRAND_TAGLINE}"
+    if publish_with_images(msg, images[:3], source_name=credit, first_comment=first_comment):
         mark_story_used(chosen)
         return True
     return False
@@ -1936,22 +1979,19 @@ def try_tactical_analysis():
         return False
     fresh.sort(key=lambda c: (c.get("pub_ts", 0), bool(c.get("image")), len(c.get("desc", ""))), reverse=True)
     chosen = fresh[0]
-    fallback = f"📋 TACTICAL ANALYSIS: {chosen['title']}\n\n{chosen['desc'][:260]}"
-    prompt = news_style_prompt(
-        "TACTICAL ANALYSIS & FOOTBALL INSIGHT",
-        chosen["source"],
-        chosen["title"],
-        chosen["desc"],
-        "Explain formation, pressing, build-up, game attitude.",
+    fallback = f"📋 TACTICS: {chosen['title']}\n\n{chosen['desc'][:160]}"
+    prompt = short_caption_prompt(
+        "TACTICAL ANALYSIS", chosen["source"], chosen["title"], chosen["desc"],
+        "Explain formation/pressing/game attitude briefly. Max 60 words.", max_words=60,
     )
-    msg = ask_gemini(prompt, temperature=0.7, max_tokens=1100, fallback_template=fallback)
+    msg = ask_gemini(prompt, temperature=0.7, max_tokens=400, fallback_template=fallback)
     msg = ensure_hashtags(msg, ["#Tactics"])
     if is_duplicate_caption(msg, strict=True):
         mark_story_used(chosen)
         return False
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
-    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ Follow The Goal Post for daily tactical insights!"
-    if publish_with_images(msg, images[:4], source_name=credit, first_comment=first_comment):
+    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ {BRAND} — {BRAND_TAGLINE}"
+    if publish_with_images(msg, images[:3], source_name=credit, first_comment=first_comment):
         mark_story_used(chosen)
         return True
     return False
@@ -1963,11 +2003,7 @@ def try_player_spotlight():
     headers = {"X-Auth-Token": FOOTBALL_API_KEY}
     code = random.choice(["PL", "PD", "BL1", "SA", "FL1", "CL"])
     try:
-        r = requests.get(
-            f"https://api.football-data.org/v4/competitions/{code}/scorers?limit=10",
-            headers=headers,
-            timeout=20,
-        )
+        r = requests.get(f"https://api.football-data.org/v4/competitions/{code}/scorers?limit=10", headers=headers, timeout=20)
         if r.status_code != 200:
             return False
         scorers = r.json().get("scorers", [])
@@ -1988,35 +2024,28 @@ def try_player_spotlight():
         goals = s.get("goals", 0)
         assists = s.get("assists", 0)
         league_name = LEAGUE_NAMES.get(code, code)
-        coach = get_current_coach(team_name)
-        fallback = f"🎯 PLAYER SPOTLIGHT: {p_name} ({team_name})\n\n{goals} goals • {assists} assists in {league_name}\n\nWhat do you think of his form? 👇"
-        prompt = news_style_prompt(
-            "PLAYER PERFORMANCE SPOTLIGHT",
-            "Football Data",
-            f"{p_name} — {goals} Goals & {assists} Assists | {league_name}",
-            f"Top scorer {p_name} for {team_name} with {goals} goals and {assists} assists.",
-            f"Club verified coach: {team_name} — {coach or 'unknown'}. Discuss form, style, attitude, importance to team.",
-            code,
+        fallback = f"🎯 {p_name} ({team_name})\n⚽ {goals} goals • 🎯 {assists} assists\n\nBest form in {league_name}? 👇"
+        prompt = short_caption_prompt(
+            "PLAYER SPOTLIGHT", "Football Data",
+            f"{p_name} — {goals}G {assists}A",
+            f"{p_name} ({team_name}): {goals} goals, {assists} assists in {league_name}.",
+            "Keep it very short (max 50 words).", code, max_words=50,
         )
-        msg = ask_gemini(prompt, temperature=0.75, max_tokens=1024, fallback_template=fallback)
+        msg = ask_gemini(prompt, temperature=0.7, max_tokens=350, fallback_template=fallback)
         msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#TopScorer"])
         if is_duplicate_caption(msg, strict=True):
             posted.append(key)
             return False
 
         images = []
-        credits = ["The Goal Post"]
+        credits = [BRAND]
         real_b = get_real_player_image_bytes(p_name)
         if real_b:
             images.append((real_b, "player_real.jpg"))
             credits.append("TheSportsDB / Wikimedia")
-        wm = fetch_wikimedia_photos(p_name, limit=1)
-        if wm:
-            images.append((wm[0], "player_wiki.jpg"))
-            credits.append("Wikimedia Commons")
         photo_img, _ = get_real_player_photo(p_name)
         images.append((make_player_graphic(p_name, team_name, league_name, goals, assists, photo_img), "player_card.png"))
-        if publish_with_images(msg, images[:4], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
+        if publish_with_images(msg, images[:3], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
             posted.append(key)
             return True
     except Exception as e:
@@ -2039,29 +2068,27 @@ def try_team_performance_xg():
     teams.sort(key=lambda t: t["xg_last5"], reverse=True)
     top, low = teams[0], teams[-1]
     league_name = LEAGUE_NAMES.get(code, code)
-    fallback = f"📊 {league_name} xG Insight\n\n🔥 Best recent xG: {top['name']} ({top['xg_last5']})\n📉 Struggling xG: {low['name']} ({low['xg_last5']})\n\nWho will bounce back? 👇"
-    prompt = news_style_prompt(
-        "TEAM PERFORMANCE & xG INSIGHT",
-        "Understat",
-        f"{league_name} xG Performance: {top['name']} Flying, {low['name']} Struggling",
-        f"Best xG: {top['name']} ({top['xg_last5']}). Struggling: {low['name']} ({low['xg_last5']}).",
-        "Explain attacking/defensive attitude.",
-        code,
+    fallback = f"📊 {league_name} xG\n🔥 {top['name']} ({top['xg_last5']})\n📉 {low['name']} ({low['xg_last5']})\n\nWho bounces back? 👇"
+    prompt = short_caption_prompt(
+        "TEAM xG INSIGHT", "Understat",
+        f"{league_name} xG Leaders",
+        f"Best: {top['name']} xG {top['xg_last5']}. Struggling: {low['name']} xG {low['xg_last5']}.",
+        "Max 45 words.", code, max_words=45,
     )
-    msg = ask_gemini(prompt, temperature=0.7, max_tokens=1024, fallback_template=fallback)
+    msg = ask_gemini(prompt, temperature=0.7, max_tokens=300, fallback_template=fallback)
     msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#xG"])
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
 
     images = []
-    credits = ["The Goal Post"]
+    credits = [BRAND]
     team_imgs, _ = get_real_team_images(top["name"])
     if team_imgs:
         images.append((team_imgs[0], "xg_team.jpg"))
         credits.append("TheSportsDB")
     bg = team_imgs[0] if team_imgs else None
-    images.append((make_photo_card(f"{league_name} • xG PERFORMANCE", "xG Leaders & Strugglers", wrap_text(msg, 55, 4), bg_bytes=bg), "xg_card.png"))
+    images.append((make_photo_card(f"{league_name} • xG", "xG Leaders & Strugglers", wrap_text(msg, 55, 3), bg_bytes=bg), "xg_card.png"))
     if publish_with_images(msg, images[:3], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
         posted.append(key)
         return True
@@ -2117,30 +2144,24 @@ def try_standings():
                 else:
                     arrows[r["team"]] = "→"
 
-        table_summary = "; ".join(f"{i+1}. {r['team']} {r['pts']}pts" for i, r in enumerate(rows))
-        fallback = f"📊 {league_name} Standings\n\n🥇 {top_team} lead the table\n🥈 {second} chase behind\n\nCan they hold on? 👇"
-        prompt = news_style_prompt(
-            "LEAGUE TABLE & TITLE RACE UPDATE",
-            "Football Data",
-            f"{league_name} Standings: {top_team} on Top",
-            f"Top 6: {table_summary}",
-            f"Leader {top_team}, second {second}.",
-            code,
+        fallback = f"📊 {league_name} table\n🥇 {top_team}\n🥈 {second}\n\nCan they hold on? 👇"
+        prompt = short_caption_prompt(
+            "STANDINGS UPDATE", "Football Data",
+            f"{league_name} standings: {top_team} top",
+            f"Top 2: {top_team}, {second}.",
+            "Max 40 words.", code, max_words=40,
         )
-        msg = ask_gemini(prompt, temperature=0.7, max_tokens=1024, fallback_template=fallback)
+        msg = ask_gemini(prompt, temperature=0.7, max_tokens=280, fallback_template=fallback)
         msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#LeagueTable"])
         if is_duplicate_caption(msg, strict=True):
             posted.append(table_key)
             return False
 
-        images = []
-        credits = ["The Goal Post"]
-        images.append((make_table_graphic(league_name, rows, arrows=arrows if arrows else None), "table.png"))
+        images = [(make_table_graphic(league_name, rows, arrows=arrows if arrows else None), "table.png")]
         team_imgs, _ = get_real_team_images(top_team)
         if team_imgs:
             images.append((team_imgs[0], "table_team.jpg"))
-            credits.append("TheSportsDB")
-        if publish_with_images(msg, images[:3], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
+        if publish_with_images(msg, images[:3], source_name=BRAND, enable_rumor_disclaimer=False):
             posted.append(table_key)
             standings_snapshot[code] = [r["team"] for r in rows]
             return True
@@ -2156,40 +2177,29 @@ def try_team_stadium_vibe():
     key = f"vibe_{today}"
     if key in posted:
         return False
-    teams = [
-        "Real Madrid", "Barcelona", "Manchester City", "Arsenal",
-        "Bayern Munich", "Liverpool", "Inter Milan", "Paris Saint-Germain",
-    ]
+    teams = ["Real Madrid", "Barcelona", "Manchester City", "Arsenal", "Bayern Munich", "Liverpool", "Inter Milan", "Paris Saint-Germain"]
     team_name = random.choice(teams)
     team_images, team_info = get_real_team_images(team_name)
     stadium = (team_info or {}).get("strStadium") or "home stadium"
-    coach = get_current_coach(team_name)
-    fallback = f"🏟️ {team_name} at {stadium}\n\nOne of the most electric atmospheres in football! ⚽\n\nWhat is your favourite stadium? 👇"
-    prompt = news_style_prompt(
-        "STADIUM ATMOSPHERE & TEAM ATTITUDE",
-        "The Goal Post",
-        f"{team_name} — Stadium Vibe at {stadium}",
-        f"Atmosphere and game attitude of {team_name} at {stadium}.",
-        f"Verified coach: {coach or 'unknown'}. Capture crowd energy and home advantage.",
+    fallback = f"🏟️ {team_name} — {stadium}\n\nBest atmosphere in Europe? 👇"
+    prompt = short_caption_prompt(
+        "STADIUM VIBE", BRAND,
+        f"{team_name} at {stadium}",
+        f"{team_name} home atmosphere and crowd.",
+        "Max 35 words. Football only.", max_words=35,
     )
-    msg = ask_gemini(prompt, temperature=0.8, max_tokens=1024, fallback_template=fallback)
+    msg = ask_gemini(prompt, temperature=0.8, max_tokens=250, fallback_template=fallback)
     msg = ensure_hashtags(msg)
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
 
     images = []
-    credits = ["The Goal Post"]
-    for i, img_b in enumerate(team_images[:3]):
+    for i, img_b in enumerate(team_images[:2]):
         images.append((img_b, f"team_real_{i}.jpg"))
-        credits.append("TheSportsDB")
-    wm = fetch_wikimedia_photos(f"{team_name} fans", limit=1)
-    if wm:
-        images.append((wm[0], "team_fans.jpg"))
-        credits.append("Wikimedia Commons")
-    bg = team_images[0] if team_images else (wm[0] if wm else None)
-    images.append((make_photo_card(f"{team_name.upper()} • STADIUM VIBE", f"{team_name} Atmosphere", wrap_text(msg, 55, 4), bg_bytes=bg), "team_vibe.png"))
-    if publish_with_images(msg, images[:4], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
+    bg = team_images[0] if team_images else None
+    images.append((make_photo_card(f"{team_name.upper()} • STADIUM", f"{team_name} — {stadium}", wrap_text(msg, 55, 3), bg_bytes=bg), "team_vibe.png"))
+    if publish_with_images(msg, images[:3], source_name="TheSportsDB", enable_rumor_disclaimer=False):
         posted.append(key)
         return True
     return False
@@ -2203,35 +2213,23 @@ def try_crazy_football():
     if key in posted:
         return False
     prompt = (
-        "Create a LONG, FUNNY, CRAZY football Facebook caption (120-180 words). "
-        "Hook headline, 2-3 funny paragraphs, question to fans, 3-5 relevant hashtags only. Output ONLY caption."
+        "Write a SHORT, FUNNY football Facebook caption (max 45 words). "
+        "Football only. Hook + 1-2 funny lines + question + 3-4 hashtags. Output ONLY caption."
     )
-    fallback = (
-        "🤯 CRAZY FOOTBALL FACT OF THE DAY!\n\n"
-        "Football never stops surprising us — from impossible comebacks to last-second winners. "
-        "That is why we love the beautiful game! ⚽🔥\n\n"
-        "What is the craziest football moment you have ever seen? 👇"
-    )
-    msg = ask_gemini(prompt, temperature=0.95, max_tokens=900, fallback_template=fallback)
+    fallback = "🤯 Football never stops surprising us — impossible comebacks, last-second winners, crazy scenes! ⚽\n\nCraziest moment you've seen? 👇"
+    msg = ask_gemini(prompt, temperature=0.95, max_tokens=300, fallback_template=fallback)
     msg = ensure_hashtags(msg, ["#ViralFootball"])
     if is_duplicate_caption(msg, strict=True):
         return False
 
-    images = []
-    credits = ["Wikimedia Commons"]
-    wm = fetch_wikimedia_photos("football stadium crowd fans", limit=2)
-    for i, b in enumerate(wm):
-        images.append((b, f"real_crowd_{i}.jpg"))
-    bg = wm[0] if wm else None
-    images.append((make_photo_card("CRAZY FOOTBALL", "Viral Football Moment", wrap_text(msg, 55, 4), bg_bytes=bg), "crazy_card.png"))
-    if publish_with_images(msg, images[:4], source_name=" / ".join(sorted(set(credits))), enable_rumor_disclaimer=False):
+    card = make_photo_card("CRAZY FOOTBALL", "Unbelievable Football Moments", wrap_text(msg, 55, 3))
+    if publish_with_images(msg, [(card, "crazy_card.png")], source_name=BRAND, enable_rumor_disclaimer=False):
         posted.append(key)
         return True
     return False
 
 
 def try_weekly_roundup():
-    """Sunday weekly recap generated from history.json."""
     if datetime.now(timezone.utc).weekday() != 6:
         return False
     week_key = f"weekly_{datetime.now(timezone.utc).strftime('%Y-W%W')}"
@@ -2240,33 +2238,26 @@ def try_weekly_roundup():
     if not can_post(3600):
         return False
 
-    recent_titles = [m.get("title", "") for m in recent_meta[-15:] if m.get("title")]
-    titles_text = "; ".join(recent_titles[-10:]) if recent_titles else "Top European league clashes, transfers, and tactical insights."
+    recent_titles = [m.get("title", "") for m in recent_meta[-10:] if m.get("title")]
+    titles_text = "; ".join(recent_titles[-8:]) if recent_titles else "Top league clashes, transfers, and tactical stories."
 
     prompt = (
-        f"You are a football news editor writing a Sunday WEEK IN REVIEW Facebook post for The Goal Post.\n"
-        f"Recent topics posted this week: {titles_text}\n\n"
-        f"Write a 130-190 word weekly recap covering top talking points, title race momentum, standout performers, and what to watch next.\n"
-        f"Include 2-3 emojis, a comment question, and 3-5 important hashtags (#TheGoalPost #Football #WeeklyRoundup).\n"
-        f"Only use the topics provided above; do not invent specific scores or names not in the list. Output ONLY caption."
+        f"You are the football editor for THEGOALPOST — Football, Beyond the 90 Minutes.\n"
+        f"Write a SHORT Sunday WEEK IN REVIEW caption (max 75 words).\n"
+        f"Topics this week: {titles_text}\n"
+        f"Include: 1 bold hook, 2-3 quick highlights, 1 question, 3-5 hashtags (#TheGoalPost #Football #WeeklyRoundup).\n"
+        f"Only use topics provided. Output ONLY caption."
     )
-    fallback = (
-        "🗓️ WEEK IN REVIEW — THE GOAL POST\n\n"
-        "Another action-packed week of football! From big league battles to transfer buzz, "
-        "the title races are heating up across Europe. ⚽🔥\n\n"
-        "What was your highlight of the week? 👇"
-    )
-    msg = ask_gemini(prompt, temperature=0.8, max_tokens=1000, fallback_template=fallback)
+    fallback = "🗓️ WEEK IN REVIEW\n\nBig league battles, transfer buzz, title races heating up. ⚽🔥\n\nYour highlight of the week? 👇"
+    msg = ask_gemini(prompt, temperature=0.8, max_tokens=450, fallback_template=fallback)
     msg = ensure_hashtags(msg, ["#WeeklyRoundup", "#TheGoalPost", "#Football"])
 
     if is_duplicate_caption(msg, strict=True):
         posted.append(week_key)
         return False
 
-    wm = fetch_wikimedia_photos("football stadium fans match", limit=1)
-    bg = wm[0] if wm else None
-    card = make_photo_card("THE GOAL POST • WEEK IN REVIEW", "Weekly Football Recap", wrap_text(msg, 55, 4), bg_bytes=bg)
-    if publish_with_images(msg, [(card, "weekly_roundup.png")], source_name="The Goal Post / Wikimedia", enable_rumor_disclaimer=False):
+    card = make_photo_card("THEGOALPOST • WEEK IN REVIEW", "Weekly Football Recap", wrap_text(msg, 55, 3))
+    if publish_with_images(msg, [(card, "weekly_roundup.png")], source_name=BRAND, enable_rumor_disclaimer=False):
         posted.append(week_key)
         return True
     return False
@@ -2278,26 +2269,20 @@ def try_generic_football_update():
     key = f"update_{now.strftime('%Y-%m-%d')}_{slot}"
     if key in posted:
         return False
-    fallback = (
-        "⚽ DAILY FOOTBALL INSIGHT\n\n"
-        "Tactics and mentality decide the biggest matches. Pressing high, controlling tempo, and staying calm under pressure are what separate champions from contenders. 🏆\n\n"
-        "What tactical trend do you love most right now? 👇"
+    fallback = "⚽ Tactics + mentality win big matches. High press, tempo control, calm under pressure = champions. 🏆\n\nFavourite tactical trend? 👇"
+    prompt = short_caption_prompt(
+        "DAILY FOOTBALL INSIGHT", BRAND,
+        "Daily Football Tactical Insight",
+        "Short insight on tactics, mentality or title race.",
+        "Max 40 words. Football only.", max_words=40,
     )
-    prompt = news_style_prompt(
-        "DAILY FOOTBALL INSIGHT",
-        "The Goal Post",
-        "Daily Football Tactical Insight & Game Attitude",
-        "Write a daily football news-style insight about tactics, mentality, or title race momentum.",
-    )
-    msg = ask_gemini(prompt, temperature=0.8, max_tokens=900, fallback_template=fallback)
+    msg = ask_gemini(prompt, temperature=0.8, max_tokens=280, fallback_template=fallback)
     msg = ensure_hashtags(msg)
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
-    wm = fetch_wikimedia_photos("football stadium crowd", limit=1)
-    bg = wm[0] if wm else None
-    card = make_photo_card("THE GOAL POST • DAILY INSIGHT", "Football Tactical Insight", wrap_text(msg, 55, 4), bg_bytes=bg)
-    if publish_with_images(msg, [(card, "daily_insight.png")], source_name="The Goal Post / Wikimedia", enable_rumor_disclaimer=False):
+    card = make_photo_card("THEGOALPOST • DAILY INSIGHT", "Football Tactical Insight", wrap_text(msg, 55, 3))
+    if publish_with_images(msg, [(card, "daily_insight.png")], source_name=BRAND, enable_rumor_disclaimer=False):
         posted.append(key)
         return True
     return False
@@ -2306,7 +2291,7 @@ def try_generic_football_update():
 def main():
     global last_index
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
-    print("The Goal Post bot v11.1 - Max 5 important hashtags + HD real photos + Groq/Telegram + match lifecycle")
+    print("THEGOALPOST v12 — Short captions + scorer/assist + strict football images + navy/white/electric green")
     print("Event:", event_name)
 
     check_token_expiry()
@@ -2314,32 +2299,32 @@ def main():
     is_dispatch = event_name == "repository_dispatch"
     matches = fetch_all_matches(live_only=is_dispatch)
 
-    # 1. Live match update
+    # 1. Live match update (with scorer + assist)
     if try_live_match(matches):
         save_history()
         print("Posted: LIVE match update")
         return
 
-    # 2. Post-match summary + standings + upcoming fixtures + H2H
+    # 2. Post-match summary + goals/assists + H2H
     if try_post_match(matches):
         save_history()
-        print("Posted: Post-match summary with standings & fixtures")
+        print("Posted: Post-match summary")
         return
 
-    # 3. Pre-match analysis only within 2 hours before kickoff
+    # 3. Pre-match only within 2h before kickoff
     if try_pre_match(matches):
         save_history()
-        print("Posted: Pre-match analysis (within 2h before kickoff)")
+        print("Posted: Pre-match preview (within 2h)")
         return
 
-    # 4. Sunday weekly recap
+    # 4. Sunday weekly roundup
     if try_weekly_roundup():
         save_history()
         print("Posted: Weekly roundup")
         return
 
-    # 5. General content rotation (non-match hours/days)
-    GENERAL_GAP = 9000  # ~2.5 hours between general posts
+    # 5. General football rotation
+    GENERAL_GAP = 7200  # every 2 hours
     if not can_post(GENERAL_GAP):
         print(f"General content throttled (gap {GENERAL_GAP}s). Next cron will retry.")
         return
