@@ -93,6 +93,186 @@ ANALYSIS_FEEDS = [
     ("These Football Times", "https://thesefootballtimes.co/feed/"),
 ]
 
+# ---------- NEWS RELIABILITY & TRENDING ----------
+SOURCE_TIERS = {
+    "BBC Football": 5,
+    "Sky Sports Football": 5,
+    "The Guardian Football": 5,
+    "ESPN Soccer": 4,
+    "Premier League Official": 5,
+    "Bundesliga Official": 5,
+    "Football Italia": 3,
+    "Football España": 3,
+    "Get French Football News": 3,
+    "Google News Transfers": 1,
+    "Google News Fabrizio Romano": 2,
+}
+
+TOP_CLUB_TAGS = {
+    "manchester city": "#ManCity",
+    "manchester united": "#ManUtd",
+    "arsenal": "#Arsenal",
+    "chelsea": "#Chelsea",
+    "liverpool": "#Liverpool",
+    "tottenham": "#Spurs",
+    "real madrid": "#RealMadrid",
+    "barcelona": "#Barca",
+    "atletico madrid": "#Atleti",
+    "bayern munich": "#Bayern",
+    "borussia dortmund": "#BVB",
+    "juventus": "#Juventus",
+    "inter milan": "#Inter",
+    "ac milan": "#ACMilan",
+    "napoli": "#Napoli",
+    "paris saint-germain": "#PSG",
+    "psg": "#PSG",
+}
+
+IMPORTANCE_KW = re.compile(
+    r"(official|confirmed|announced|signs|joins|unveiled|sacked|appointed|"
+    r"injur|ruled out|returns|derby|title race|record|hat-trick|winner|"
+    r"final|semi-final|qualified|eliminated|transfer fee|release clause)",
+    re.I,
+)
+
+
+def detect_league_code(text):
+    t = (text or "").lower()
+    mapping = {
+        "premier league": "PL",
+        "epl": "PL",
+        "la liga": "PD",
+        "laliga": "PD",
+        "bundesliga": "BL1",
+        "serie a": "SA",
+        "ligue 1": "FL1",
+        "champions league": "CL",
+        "ucl": "CL",
+        "europa league": "EL",
+        "uel": "EL",
+    }
+    for k, v in mapping.items():
+        if k in t:
+            return v
+    return None
+
+
+def news_extra_hashtags(rep, max_tier, distinct_sources):
+    text = (rep.get("title", "") + " " + rep.get("desc", "")).lower()
+    tags = []
+
+    code = detect_league_code(text)
+    if code and code in LEAGUE_TAGS:
+        tags.extend(LEAGUE_TAGS[code][:1])
+
+    for club, tag in TOP_CLUB_TAGS.items():
+        if club in text and tag not in tags:
+            tags.append(tag)
+        if len(tags) >= 3:
+            break
+
+    if re.search(r"(transfer|sign|loan|bid|contract|deal|joins|unveil)", text, re.I):
+        tags.append("#TransferNews")
+
+    if re.search(r"(injur|ruled out|return|fitness|doubt)", text, re.I):
+        tags.append("#InjuryNews")
+
+    tags.append("#Football")
+    if max_tier >= 4 or distinct_sources >= 2:
+        tags.append("#TheGoalPost")
+
+    seen = set()
+    clean = []
+    for t in tags:
+        if t.lower() not in seen:
+            seen.add(t.lower())
+            clean.append(t)
+    return clean[:5]
+
+
+def group_story_clusters(items):
+    clusters = []
+    for c in items:
+        placed = False
+        for cl in clusters:
+            rep = cl[0]
+            if (
+                entity_pair_duplicate(c["entities"], rep["entities"])
+                or is_similar_text(c["title"], rep["title"], 0.65, 0.40)
+                or c["sig"] == rep["sig"]
+            ):
+                cl.append(c)
+                placed = True
+                break
+        if not placed:
+            clusters.append([c])
+    return clusters
+
+
+def get_unused_fresh_news(max_hours=24):
+    now = time.time()
+    items = get_cached_rss()
+    recent = [
+        c for c in items
+        if c.get("pub_ts", 0) and now - c["pub_ts"] <= max_hours * 3600
+    ]
+    if not recent:
+        recent = [
+            c for c in items
+            if c.get("pub_ts", 0) and now - c["pub_ts"] <= 48 * 3600
+        ]
+    return [c for c in recent if not is_used_story(c)]
+
+
+def select_top_trending_news():
+    fresh = get_unused_fresh_news(24)
+    if not fresh:
+        fresh = get_unused_fresh_news(48)
+    if not fresh:
+        return None
+
+    clusters = group_story_clusters(fresh)
+    scored = []
+    now = time.time()
+
+    for cl in clusters:
+        sources = {c["source"] for c in cl}
+        distinct_sources = len(sources)
+        max_tier = max(SOURCE_TIERS.get(c["source"], 2) for c in cl)
+
+        # Reject single-source low-tier aggregator-only stories (fake/rumour risk)
+        if max_tier < 3 and distinct_sources < 2:
+            continue
+
+        rep = max(
+            cl,
+            key=lambda c: (
+                SOURCE_TIERS.get(c["source"], 2),
+                c.get("pub_ts", 0),
+                bool(c.get("image")),
+            ),
+        )
+
+        text = rep.get("title", "") + " " + rep.get("desc", "")
+        imp = len(IMPORTANCE_KW.findall(text))
+        age_h = max(0.0, (now - float(rep.get("pub_ts") or now)) / 3600.0)
+        recency = max(0.0, 10.0 - min(age_h, 10.0))
+
+        score = (
+            max_tier * 10
+            + distinct_sources * 8
+            + min(imp, 5) * 2
+            + recency
+            + (3 if rep.get("image") else 0)
+        )
+        scored.append((score, rep, cl, max_tier, distinct_sources))
+
+    if not scored:
+        return None
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return scored[0][1], scored[0][2], scored[0][3], scored[0][4], scored[0][0]
+
 HISTORY_FILE = "history.json"
 COACH_OVERRIDES = {"manchester city": "Enzo Maresca"}
 GLOBAL_HASHTAGS = ["#Football", "#TheGoalPost"]
