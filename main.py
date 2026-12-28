@@ -2705,4 +2705,310 @@ def try_reel_live_match(matches):
     home = m["homeTeam"]["name"]
     away = m["awayTeam"]["name"]
     score_line = f"{hs} - {as_}" if hs is not None and as_ is not None else "LIVE"
-    comp = m.get
+    comp = m.get("_league_name", "Football")
+    status_label = match_status_label(m["status"])
+    code = m.get("_league_code")
+
+    goal_text = format_goals_line(goals, limit=3)
+    reel_desc = (
+        f"🔴 LIVE: {home} {score_line} {away}\n"
+        f"{goal_text}\n"
+        f"Follow {BRAND} for live football! ⚽"
+    )
+    reel_desc = ensure_hashtags(reel_desc, LEAGUE_TAGS.get(code, []))
+    reel_desc = reel_desc + f"\n{BRAND} — {BRAND_TAGLINE}"
+
+    frames = [
+        make_vertical_match_frame(comp, home, away, score_line, status_label,
+                                  m["homeTeam"].get("crest"), m["awayTeam"].get("crest"), goals),
+    ]
+    if goals:
+        frames.append(make_vertical_frame(None, "⚽ GOALS", goal_text or "", accent=GREEN))
+    frames.append(make_vertical_frame(None, "Who wins this one?", f"{home} vs {away}", accent=YELLOW))
+
+    out = "/tmp/reel_live.mp4"
+    if not build_reel_video(frames, out, per_frame_sec=3):
+        return False
+
+    result = upload_reel_to_facebook(out, reel_desc)
+    if result:
+        key = f"reel_live_{m['id']}_{hs}_{as_}"
+        posted.append(key)
+        telegram_notify(f"🎬 <b>Reel posted</b>\n{home} {score_line} {away}")
+        return True
+    return False
+
+
+def try_global_star_spotlight():
+    if not can_post(2400):
+        return False
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if sum(1 for k in posted[-50:] if k.startswith(f"star_{today}")) >= 1:
+        return False
+    star = random.choice(GLOBAL_STARS)
+    photo = get_real_player_image_bytes(star)
+    if not photo:
+        return False
+
+    club_hint = ""
+    try:
+        im, pinfo = get_real_player_photo(star)
+        if pinfo:
+            club_hint = (pinfo.get("strTeam") or "").strip()
+    except Exception:
+        pass
+
+    fallback = f"⭐ {star}\n\n{club_hint or 'Football star'}\n\nStill the best? 👇"
+    prompt = short_caption_prompt(
+        "GLOBAL STAR SPOTLIGHT", BRAND,
+        star + (f" — {club_hint}" if club_hint else ""),
+        f"Global star spotlight on {star}. " + (f"Current club: {club_hint}." if club_hint else ""),
+        "Global hook. Ask the world fan base a question. Max 35 words.", max_words=35,
+    )
+    msg = ask_gemini(prompt, temperature=0.75, max_tokens=250, fallback_template=fallback)
+    msg = ensure_hashtags(msg, ["#Football", "#" + star.replace(" ", "")])
+
+    if is_duplicate_caption(msg, strict=True):
+        return False
+
+    key = f"star_{today}_{normalize_text(star).replace(' ', '_')}"
+
+    frames = [
+        make_vertical_frame(photo, star, club_hint or "Football star", accent=GREEN),
+        make_vertical_frame(None, "Still the best?", "Your thoughts 👇", accent=YELLOW),
+    ]
+    out = "/tmp/reel_star.mp4"
+    reel_ok = False
+    if build_reel_video(frames, out, per_frame_sec=3):
+        reel_desc = msg + f"\n{BRAND} — {BRAND_TAGLINE}"
+        result = upload_reel_to_facebook(out, reel_desc)
+        if result:
+            reel_ok = True
+            posted.append(key)
+            telegram_notify(f"🎬 <b>Star Reel posted</b>\n{star}")
+
+    images = [(photo, "star_photo.jpg"),
+              (make_photo_card(f"⭐ {star}", "Global Star Spotlight",
+                               wrap_text(msg, 40, 3), bg_bytes=photo), "star_card.png")]
+    if publish_with_images(msg, images[:2], source_name=BRAND, enable_rumor_disclaimer=False):
+        posted.append(key)
+        return True
+    return reel_ok
+
+
+def make_comparison_card(n1, t1, g1, a1, img1, n2, t2, g2, a2, img2, league_name):
+    W, H = 1200, 630
+    img = Image.new("RGB", (W, H), NAVY)
+    draw = ImageDraw.Draw(img)
+    big, med, small, tiny = load_fonts()
+    draw.rectangle([0, 0, W, 14], fill=GREEN)
+    draw.text((W / 2, 60), f"{league_name.upper()} • VS".strip()[:45], fill=GREEN, font=small, anchor="mm")
+    draw.text((W - 40, 60), BRAND, fill=WHITE, font=small, anchor="rm")
+    draw.line([(W // 2, 100), (W // 2, H - 100)], fill=(40, 68, 100), width=3)
+
+    def paste_player(pimg, pos, size=280):
+        if not pimg:
+            return
+        try:
+            p = Image.open(io.BytesIO(pimg)).convert("RGBA")
+            p.thumbnail((size, size))
+            img.paste(p, pos, p)
+        except Exception as e:
+            print("Comp paste failed:", e)
+
+    paste_player(img1, (80, 110))
+    paste_player(img2, (W - 80 - 280, 110))
+
+    draw.text((W // 4, 420), n1[:16], fill=WHITE, font=med, anchor="mm")
+    draw.text((3 * W // 4, 420), n2[:16], fill=WHITE, font=med, anchor="mm")
+    draw.text((W // 4, 470), t1[:18], fill=MUTED, font=tiny, anchor="mm")
+    draw.text((3 * W // 4, 470), t2[:18], fill=MUTED, font=tiny, anchor="mm")
+    draw.text((W // 4, 530), f"⚽ {g1}  🎯 {a1}", fill=GREEN, font=small, anchor="mm")
+    draw.text((3 * W // 4, 530), f"⚽ {g2}  🎯 {a2}", fill=GREEN, font=small, anchor="mm")
+    draw.text((W / 2, H - 30), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
+    return to_png_bytes(img)
+
+
+def try_player_comparison():
+    if not can_post(2400):
+        return False
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    key = f"compare_{today}"
+    if key in posted:
+        return False
+
+    headers = {"X-Auth-Token": FOOTBALL_API_KEY}
+    code = random.choice(["PL", "PD", "BL1", "SA", "FL1"])
+    try:
+        r = requests.get(f"https://api.football-data.org/v4/competitions/{code}/scorers?limit=2",
+                         headers=headers, timeout=20)
+        if r.status_code != 200:
+            return False
+        scorers = r.json().get("scorers", [])
+        if len(scorers) < 2:
+            return False
+        p1, p2 = scorers[0], scorers[1]
+        n1 = p1["player"]["name"]
+        n2 = p2["player"]["name"]
+        t1 = p1["team"]["name"]
+        t2 = p2["team"]["name"]
+        g1, a1 = p1.get("goals", 0), p1.get("assists", 0)
+        g2, a2 = p2.get("goals", 0), p2.get("assists", 0)
+        league_name = LEAGUE_NAMES.get(code, code)
+
+        img1 = get_real_player_image_bytes(n1)
+        img2 = get_real_player_image_bytes(n2)
+
+        fallback = (
+            f"⚔️ {n1} vs {n2}\n"
+            f"{n1}: {g1}G {a1}A | {n2}: {g2}G {a2}A\n"
+            f"Who is on top right now? 👇"
+        )
+        prompt = short_caption_prompt(
+            "PLAYER COMPARISON", "Football Data",
+            f"{n1} vs {n2} — {league_name}",
+            f"{n1} ({t1}): {g1} goals, {a1} assists. "
+            f"{n2} ({t2}): {g2} goals, {a2} assists. Same league.",
+            "Global debate hook. Ask 'Who is better right now?' Max 35 words.", code, max_words=35,
+        )
+        msg = ask_gemini(prompt, temperature=0.8, max_tokens=280, fallback_template=fallback)
+        msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#Football"])
+
+        if is_duplicate_caption(msg, strict=True):
+            posted.append(key)
+            return False
+
+        comp_img = make_comparison_card(n1, t1, g1, a1, img1, n2, t2, g2, a2, img2, league_name)
+        images = [(comp_img, "comparison.png")]
+        if img1:
+            images.append((img1, "p1.jpg"))
+        if img2:
+            images.append((img2, "p2.jpg"))
+
+        if publish_with_images(msg, images[:3], source_name=BRAND, enable_rumor_disclaimer=False):
+            posted.append(key)
+            return True
+    except Exception as e:
+        print("Comparison failed:", e)
+    return False
+
+
+def try_debate_post():
+    if not can_post(1800):
+        return False
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if sum(1 for k in posted[-50:] if k.startswith(f"debate_{today}")) >= 2:
+        return False
+
+    title, question = random.choice(DEBATE_TOPICS)
+    fallback = f"🔥 {title}\n\n{question}\n\nDrop your answer 👇"
+    prompt = short_caption_prompt(
+        "GLOBAL DEBATE", BRAND,
+        title, question,
+        "Global football debate. Short, punchy. Ask for opinions. Max 30 words.", max_words=30,
+    )
+    msg = ask_gemini(prompt, temperature=0.9, max_tokens=250, fallback_template=fallback)
+    msg = ensure_hashtags(msg, ["#Football", "#Debate"])
+
+    if is_duplicate_caption(msg, strict=True):
+        return False
+
+    card = make_photo_card(f"🔥 DEBATE • {BRAND}", title, wrap_text(question, 40, 3))
+    key = f"debate_{today}_{title[:20].replace(' ', '_')}"
+    if publish_with_images(msg, [(card, "debate.png")], source_name=BRAND, enable_rumor_disclaimer=False):
+        posted.append(key)
+        return True
+    return False
+
+
+def main():
+    global last_index
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "")
+    print("THEGOALPOST v13 — Trending news + scorer/assist + short captions + global stars + Reels")
+    print("Event:", event_name)
+
+    check_token_expiry()
+
+    is_dispatch = event_name == "repository_dispatch"
+    matches = fetch_all_matches(live_only=is_dispatch)
+
+    # 1. Live match update (with scorer + assist)
+    if try_live_match(matches):
+        save_history()
+        print("Posted: LIVE match update")
+        return
+
+    # 2. Post-match summary + goals/assists + H2H
+    if try_post_match(matches):
+        save_history()
+        print("Posted: Post-match summary")
+        return
+
+    # 3. Pre-match only within 2h before kickoff
+    if try_pre_match(matches):
+        save_history()
+        print("Posted: Pre-match preview (within 2h)")
+        return
+
+    # 4. Sunday weekly roundup
+    if try_weekly_roundup():
+        save_history()
+        print("Posted: Weekly roundup")
+        return
+
+    # 4.5 Live match Reel (9:16 vertical)
+    if try_reel_live_match(matches):
+        save_history()
+        print("Posted: LIVE match Reel")
+        return
+
+    # 5. General football rotation
+    GENERAL_GAP = 7200
+    if not can_post(GENERAL_GAP):
+        print(f"General content throttled (gap {GENERAL_GAP}s). Next cron will retry.")
+        return
+
+    generators = [
+        ("breaking_news", try_breaking_news),
+        ("transfer_rumour", try_transfer_rumour),
+        ("interview_attitude", try_interview_attitude),
+        ("tactical_analysis", try_tactical_analysis),
+        ("player_spotlight", try_player_spotlight),
+        ("team_performance_xg", try_team_performance_xg),
+        ("standings", try_standings),
+        ("team_vibe", try_team_stadium_vibe),
+        ("crazy_football", try_crazy_football),
+        ("global_star", try_global_star_spotlight),
+        ("player_comparison", try_player_comparison),
+        ("debate", try_debate_post),
+    ]
+
+    n = len(generators)
+    for offset in range(n):
+        idx = (last_index + offset) % n
+        name, fn = generators[idx]
+        print(f"Trying pillar: {name}")
+        try:
+            if fn():
+                last_index = (idx + 1) % n
+                save_history()
+                print(f"Posted using pillar: {name}")
+                return
+        except Exception as e:
+            print(f"Pillar {name} failed:", e)
+            traceback.print_exc()
+
+    print("=== Fallback update ===")
+    try:
+        if try_generic_football_update():
+            save_history()
+            print("Posted: Fallback update")
+            return
+    except Exception as e:
+        print("Fallback failed:", e)
+
+    print("Nothing posted this run.")
+
+
+if __name__ == "__main__":
+    main()
