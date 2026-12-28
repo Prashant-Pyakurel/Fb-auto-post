@@ -2071,22 +2071,60 @@ def try_pre_match(matches):
 def try_breaking_news():
     if not can_post(1800):
         return False
-    fresh = filter_fresh_and_clustered(get_cached_rss())
-    if not fresh:
+
+    selected = select_top_trending_news()
+    if not selected:
+        print("No verified trending news eligible.")
         return False
-    fresh.sort(key=lambda c: (round(c.get("pub_ts", 0) / 1800), bool(c.get("image")), len(c.get("desc", ""))), reverse=True)
-    chosen = fresh[0]
-    fallback = f"📰 {chosen['title']}\n\n{chosen['desc'][:160]}"
-    prompt = short_caption_prompt("BREAKING FOOTBALL NEWS", chosen["source"], chosen["title"], chosen["desc"], max_words=60)
-    msg = ask_gemini(prompt, temperature=0.7, max_tokens=400, fallback_template=fallback)
-    msg = ensure_hashtags(msg)
+
+    chosen, cluster, max_tier, distinct_sources, score = selected
+    print(
+        f"TRENDING #1: {chosen['title']} | source={chosen['source']} "
+        f"| tier={max_tier} | sources={distinct_sources} | score={score:.1f}"
+    )
+
+    if not chosen.get("link") or not chosen.get("source"):
+        return False
+
+    extra_tags = news_extra_hashtags(chosen, max_tier, distinct_sources)
+    verification_note = (
+        f"Corroborated by {distinct_sources} source(s). "
+        f"Highest source tier: {max_tier}/5."
+    )
+
+    fallback = f"🚨 TRENDING: {chosen['title']}\n\n{chosen['desc'][:150]}"
+    prompt = short_caption_prompt(
+        "TRENDING FOOTBALL NEWS (VERIFIED)",
+        chosen["source"],
+        chosen["title"],
+        chosen["desc"],
+        extra_context=(
+            verification_note
+            + " Use ONLY facts from DETAILS above. Name the source. "
+              "If not confirmed, say 'Reports say' — do not claim official. "
+              "Max 55 words."
+        ),
+        max_words=55,
+    )
+    msg = ask_gemini(prompt, temperature=0.6, max_tokens=380, fallback_template=fallback)
+    msg = ensure_hashtags(msg, extra_tags)
+
     if is_duplicate_caption(msg, strict=True):
-        mark_story_used(chosen)
+        for c in cluster:
+            mark_story_used(c)
         return False
+
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
-    first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ {BRAND} — {BRAND_TAGLINE}"
+    first_comment = (
+        f"📰 Source: {chosen['source']}\n"
+        f"🔗 {chosen['link']}\n"
+        f"✅ Verified across {distinct_sources} source(s)\n"
+        f"⚽ {BRAND} — {BRAND_TAGLINE}"
+    )
+
     if publish_with_images(msg, images[:3], source_name=credit, first_comment=first_comment):
-        mark_story_used(chosen)
+        for c in cluster:
+            mark_story_used(c)
         return True
     return False
 
