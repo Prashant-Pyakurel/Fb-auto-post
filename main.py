@@ -1838,7 +1838,7 @@ def try_post_match(matches):
             continue
         dt = datetime.fromisoformat(d.replace("Z", "+00:00"))
         key = f"post_{m['id']}"
-        if now - timedelta(hours=8) <= dt <= now and key not in posted:
+        if now - timedelta(hours=14) <= dt <= now and key not in posted:
             finished.append((dt, m, key))
     if not finished:
         return False
