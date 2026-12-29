@@ -25,9 +25,12 @@
     "post_567394",
     "news_https://news.google.com/rss/articles/CBMingFBVV95cUxNRTZGb0lGc2djd3Nyd21qdWxsT0EwWVN1UWN0M1JKSW1mMDAwSkxLNGNQNks2UUhzcDdrT1hrM3U0aDdKTklaTU5pNURmd3g5TllsaEt1QXJxUGQxNjFaNWVuZHVzZERWQk9TTW5SbDAzNUJxdVJNNFB1aUVVeHhpaDlqb3VnV1FzVmVjTkJrZk9lM3dZdV9mZmc1WXZEdw",
     "title_5829208c8504",
-    "sig_644b05e314e6ba"
+    "sig_644b05e314e6ba",
+    "news_https://news.google.com/rss/articles/CBMiuAFBVV95cUxPdGJRaEJiVmtOWUNVMHBUdU80cW5lOG5EcXVzOF9qZDI5SEl0dzVQb1JheTZaWFBCTFZTRWZOUG1CVWxaYTM0amlubDRvbktwWFVOQ19CbGViSFVBc0RBMnI1Zmp2aFVwbUQ2TmVack1MeHlrS25sMFVuSk9LQlRTdmJqcFJWbUFvOVNJd3VNSERfbGNJYWtRc25FZXlFX2l6S2NjX2ZFbkRGV0xZX3RpREJjbFJ1dnM2",
+    "title_736b908476c6",
+    "sig_95e5fd37daf096"
   ],
-  "last_index": 2,
+  "last_index": 3,
   "recent_captions": [
     "Porto lead at the break! 🐉🔥\n\nIt's 2-1 in this thrilling Primeira Liga clash, though no fresh goals or assists have been added yet. Can Nacional pull off a comeback?\n\nYour thoughts? 👇\n\n#PrimeiraLiga #FCPorto #CDNacional #TheGoalPost #LiveFootball\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Porto leading! 🔵⚪\n\nIt's currently 2-1 in this Primeira Liga clash, with no new goals or assists just yet. Can Nacional find an equalizer?\n\nYour thoughts? 👇\n\n#PrimeiraLiga #FCPorto #CDNacional #Football #TheGoalPost\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -37,7 +40,8 @@
     "Major transfer race brewing! 👀🔥\n\nReports from BBC Football say Liverpool and\n\n#ManUtd #Chelsea #Liverpool #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Braga take all three points on the road! 🔴⚪\n\nSport\n\n#PrimeiraLiga #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Porto cruise past Nacional! 🐉⚽\n\nLeague leaders FC Porto strengthened their grip at the summit with a solid 3-1 victory against CD Nacional, who remain down in 11th place. Porto sits 1st with 43 points.\n\nPorto next faces Moreirense, while Nacional prepares to take on AVS.\n\nHow did you rate this display? 👇\n\n#PrimeiraLiga #PostMatch #FCPorto #CDNacional #Football\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "🚨 Transfer drama in college football!\n\nA standout USC Trojans freshman has officially declared his intention to enter the transfer portal after skipping the team's bowl game.\n\nShould his next program welcome him with open arms? Your thoughts? 👇\n\n#TransferNews #USCTrojans #TransferPortal #CollegeFootball #TheGoalPost\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "🚨 Transfer drama in college football!\n\nA standout USC Trojans freshman has officially declared his intention to enter the transfer portal after skipping the team's bowl game.\n\nShould his next program welcome him with open arms? Your thoughts? 👇\n\n#TransferNews #USCTrojans #TransferPortal #CollegeFootball #TheGoalPost\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Transfer portal chaos hits college football! 🔥\n\nBig shifts are underway as Darian Mensah weighs his next steps alongside crucial Fiesta Bowl updates and roster changes.\n\nCan Miami handle the pressure? Your thoughts? 👇\n\n#TheGoalPost #MiamiHurricanes #CollegeFootball #TransferPortal #Football\n\n📸 TheSportsDB / Wikimedia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -257,10 +261,39 @@
         "portal"
       ],
       "ts": 1798503000.0
+    },
+    {
+      "title": "Miami Hurricanes news: Transfer portal changes, Darian Mensah's future and Fiesta Bowl updates - Canes Warning",
+      "entities": [
+        "canes warning",
+        "fiesta bowl",
+        "canes warning miami hurricanes",
+        "miami hurricanes",
+        "darian mensah's",
+        "transfer"
+      ],
+      "tokens": [
+        "miami",
+        "bowl",
+        "canes",
+        "hurricanes",
+        "darian",
+        "updates",
+        "mensah",
+        "fiesta",
+        "warning",
+        "portal",
+        "future",
+        "changes",
+        "news",
+        "transfer",
+        "nbsp"
+      ],
+      "ts": 1798491601.0
     }
   ],
   "last_news_ts": 1798503000.0,
-  "last_post_ts": 1798505538.8431852,
+  "last_post_ts": 1798512994.4784412,
   "standings_snapshot": {},
   "last_token_check": "2026-12-29"
 }
