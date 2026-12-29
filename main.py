@@ -668,7 +668,7 @@ def publish_post(message, photo_ids=None):
     return publish_post_and_get_id(message, photo_ids) is not None
 
 
-def publish_with_images(message, images, source_name=None, first_comment=None, enable_rumor_disclaimer=True):
+def publish_with_images(message, images, source_name=None, first_comment=None, enable_rumor_disclaimer=False):
     photo_ids = []
     for img_bytes, fname in images:
         if not img_bytes:
