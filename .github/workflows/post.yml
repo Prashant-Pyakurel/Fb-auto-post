@@ -1,4 +1,4 @@
-name: Auto-fb-Post
+name: Auto-Post-Facebook
 
 on:
   schedule:
