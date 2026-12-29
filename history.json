@@ -53,74 +53,43 @@
   ],
   "recent_meta": [
     {
-      "title": "Man Utd transfer stance could open door to Amad exit",
+      "title": "Remembering the disaster of 1991/92, Bayern Munich’s worst season in modern history",
       "entities": [
-        "amad",
-        "manchester united",
-        "man utd",
-        "amad diallo",
-        "mauricio pochettino's"
+        "even",
+        "the",
+        "mention",
+        "remembering",
+        "these football times",
+        "bayern munich"
       ],
       "tokens": [
-        "generates",
-        "amad",
-        "mauricio",
-        "exit",
-        "selling",
-        "united",
-        "manchester",
-        "squad",
-        "pochettino",
-        "open",
-        "diallo",
-        "idea",
-        "door",
-        "bolster",
-        "funds",
-        "transfer",
-        "utd",
-        "month",
-        "man",
-        "stance"
+        "even",
+        "football",
+        "suffer",
+        "mediocrity",
+        "teams",
+        "defeats",
+        "disaster",
+        "minnow",
+        "fans",
+        "shudder",
+        "these",
+        "remembering",
+        "appeared",
+        "season",
+        "times",
+        "history",
+        "year",
+        "post",
+        "munich",
+        "bayern",
+        "greatest",
+        "worst",
+        "mention",
+        "modern",
+        "1991"
       ],
-      "ts": 1798478757.0
-    },
-    {
-      "title": "Liverpool & Chelsea eye Carreras - Tuesday's gossip",
-      "entities": [
-        "atletico madrid",
-        "manchester united",
-        "alvaro carreras",
-        "real madrid",
-        "carreras",
-        "amad diallo",
-        "tuesday's",
-        "ac milan"
-      ],
-      "tokens": [
-        "amad",
-        "united",
-        "plus",
-        "real",
-        "milan",
-        "manchester",
-        "tuesday",
-        "attention",
-        "madrid",
-        "alvaro",
-        "chelsea",
-        "liverpool",
-        "diallo",
-        "winger",
-        "gossip",
-        "eye",
-        "attracting",
-        "back",
-        "left",
-        "atletico",
-        "carreras"
-      ],
-      "ts": 1798488517.0
+      "ts": 1680749619.0
     },
     {
       "title": "How Rashford gave Man Utd something different in number nine role",
@@ -160,58 +129,6 @@
       "ts": 1798413665.0
     },
     {
-      "title": "Report Amad Diallo targeted by Milan after Manchester United snub",
-      "entities": [
-        "report amad diallo",
-        "manchester united",
-        "multiple",
-        "serie",
-        "amad diallo",
-        "italy"
-      ],
-      "tokens": [
-        "eager",
-        "amad",
-        "report",
-        "reports",
-        "bring",
-        "united",
-        "multiple",
-        "targeted",
-        "milan",
-        "manchester",
-        "serie",
-        "snub",
-        "italy",
-        "back",
-        "suggest",
-        "diallo"
-      ],
-      "ts": 1798480393.0
-    },
-    {
-      "title": "Man Utd transfer stance could open door to Amad exit - BBC",
-      "entities": [
-        "bbc",
-        "bbc man utd",
-        "amad",
-        "man utd"
-      ],
-      "tokens": [
-        "man",
-        "amad",
-        "exit",
-        "nbsp",
-        "door",
-        "stance",
-        "bbc",
-        "transfer",
-        "utd",
-        "open"
-      ],
-      "ts": 1798478757.0
-    },
-    {
       "title": "Amad Diallo exit? PSG, AC Milan and Atletico Madrid circling as Man Utd face major January transfer decision - Goal.com",
       "entities": [
         "psg",
@@ -245,30 +162,93 @@
       "ts": 1798458764.0
     },
     {
-      "title": "USC Trojans star freshman makes transfer portal wishes known after ditching bowl game - Yahoo Sports",
+      "title": "Man Utd transfer stance could open door to Amad exit - BBC",
       "entities": [
-        "usc trojans",
-        "yahoo sports usc trojans",
-        "yahoo sports"
+        "bbc",
+        "bbc man utd",
+        "amad",
+        "man utd"
       ],
       "tokens": [
-        "transfer",
-        "sports",
-        "known",
-        "game",
-        "yahoo",
-        "makes",
-        "freshman",
-        "wishes",
-        "star",
-        "usc",
-        "ditching",
-        "bowl",
-        "trojans",
+        "man",
+        "amad",
+        "exit",
         "nbsp",
-        "portal"
+        "door",
+        "stance",
+        "bbc",
+        "transfer",
+        "utd",
+        "open"
       ],
-      "ts": 1798503000.0
+      "ts": 1798478757.0
+    },
+    {
+      "title": "Report Amad Diallo targeted by Milan after Manchester United snub",
+      "entities": [
+        "report amad diallo",
+        "manchester united",
+        "multiple",
+        "serie",
+        "amad diallo",
+        "italy"
+      ],
+      "tokens": [
+        "eager",
+        "amad",
+        "report",
+        "reports",
+        "bring",
+        "united",
+        "multiple",
+        "targeted",
+        "milan",
+        "manchester",
+        "serie",
+        "snub",
+        "italy",
+        "back",
+        "suggest",
+        "diallo"
+      ],
+      "ts": 1798480393.0
+    },
+    {
+      "title": "Liverpool & Chelsea eye Carreras - Tuesday's gossip",
+      "entities": [
+        "atletico madrid",
+        "manchester united",
+        "alvaro carreras",
+        "real madrid",
+        "carreras",
+        "amad diallo",
+        "tuesday's",
+        "ac milan"
+      ],
+      "tokens": [
+        "amad",
+        "united",
+        "plus",
+        "real",
+        "milan",
+        "manchester",
+        "tuesday",
+        "attention",
+        "madrid",
+        "alvaro",
+        "chelsea",
+        "liverpool",
+        "diallo",
+        "winger",
+        "gossip",
+        "eye",
+        "attracting",
+        "back",
+        "left",
+        "atletico",
+        "carreras"
+      ],
+      "ts": 1798488517.0
     },
     {
       "title": "Miami Hurricanes news: Transfer portal changes, Darian Mensah's future and Fiesta Bowl updates - Canes Warning",
@@ -300,43 +280,30 @@
       "ts": 1798491601.0
     },
     {
-      "title": "Remembering the disaster of 1991/92, Bayern Munich’s worst season in modern history",
+      "title": "USC Trojans star freshman makes transfer portal wishes known after ditching bowl game - Yahoo Sports",
       "entities": [
-        "even",
-        "the",
-        "mention",
-        "remembering",
-        "these football times",
-        "bayern munich"
+        "usc trojans",
+        "yahoo sports usc trojans",
+        "yahoo sports"
       ],
       "tokens": [
-        "even",
-        "football",
-        "suffer",
-        "mediocrity",
-        "teams",
-        "defeats",
-        "disaster",
-        "minnow",
-        "fans",
-        "shudder",
-        "these",
-        "remembering",
-        "appeared",
-        "season",
-        "times",
-        "history",
-        "year",
-        "post",
-        "munich",
-        "bayern",
-        "greatest",
-        "worst",
-        "mention",
-        "modern",
-        "1991"
+        "transfer",
+        "sports",
+        "known",
+        "game",
+        "yahoo",
+        "makes",
+        "freshman",
+        "wishes",
+        "star",
+        "usc",
+        "ditching",
+        "bowl",
+        "trojans",
+        "nbsp",
+        "portal"
       ],
-      "ts": 1680749619.0
+      "ts": 1798503000.0
     }
   ],
   "last_news_ts": 1798503000.0,
