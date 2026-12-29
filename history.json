@@ -58,7 +58,8 @@
     "update_2026-12-29_1",
     "reel_news_a245e74f7a5f9a",
     "reel_star_lionel messi",
-    "reel_daily_2026-12-29_slot1"
+    "reel_daily_2026-12-29_slot1",
+    "reel_news_d4785c4846baa7"
   ],
   "last_index": 7,
   "recent_captions": [
@@ -470,7 +471,7 @@
     }
   ],
   "last_news_ts": 1798540493.0,
-  "last_post_ts": 1798541465.8808625,
+  "last_post_ts": 1798542150.3899503,
   "standings_snapshot": {
     "BL1": [
       "Bayer 04 Leverkusen",
