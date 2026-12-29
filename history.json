@@ -22,9 +22,12 @@
     "title_45dad241d8d2",
     "sig_49e00368aff21e",
     "post_567399",
-    "post_567394"
+    "post_567394",
+    "news_https://news.google.com/rss/articles/CBMingFBVV95cUxNRTZGb0lGc2djd3Nyd21qdWxsT0EwWVN1UWN0M1JKSW1mMDAwSkxLNGNQNks2UUhzcDdrT1hrM3U0aDdKTklaTU5pNURmd3g5TllsaEt1QXJxUGQxNjFaNWVuZHVzZERWQk9TTW5SbDAzNUJxdVJNNFB1aUVVeHhpaDlqb3VnV1FzVmVjTkJrZk9lM3dZdV9mZmc1WXZEdw",
+    "title_5829208c8504",
+    "sig_644b05e314e6ba"
   ],
-  "last_index": 1,
+  "last_index": 2,
   "recent_captions": [
     "Porto lead at the break! 🐉🔥\n\nIt's 2-1 in this thrilling Primeira Liga clash, though no fresh goals or assists have been added yet. Can Nacional pull off a comeback?\n\nYour thoughts? 👇\n\n#PrimeiraLiga #FCPorto #CDNacional #TheGoalPost #LiveFootball\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Porto leading! 🔵⚪\n\nIt's currently 2-1 in this Primeira Liga clash, with no new goals or assists just yet. Can Nacional find an equalizer?\n\nYour thoughts? 👇\n\n#PrimeiraLiga #FCPorto #CDNacional #Football #TheGoalPost\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -33,7 +36,8 @@
     "Porto firmly in control! 🐉\n\nPorto lead Nacional 3-1 as the match enters the closing stages in the Primeira Liga.\n\nCan the visitors mount a late comeback? 👇\n\n#PrimeiraLiga #FCPorto #CDNacional #Football #TheGoalPost\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Major transfer race brewing! 👀🔥\n\nReports from BBC Football say Liverpool and\n\n#ManUtd #Chelsea #Liverpool #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Braga take all three points on the road! 🔴⚪\n\nSport\n\n#PrimeiraLiga #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Porto cruise past Nacional! 🐉⚽\n\nLeague leaders FC Porto strengthened their grip at the summit with a solid 3-1 victory against CD Nacional, who remain down in 11th place. Porto sits 1st with 43 points.\n\nPorto next faces Moreirense, while Nacional prepares to take on AVS.\n\nHow did you rate this display? 👇\n\n#PrimeiraLiga #PostMatch #FCPorto #CDNacional #Football\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Porto cruise past Nacional! 🐉⚽\n\nLeague leaders FC Porto strengthened their grip at the summit with a solid 3-1 victory against CD Nacional, who remain down in 11th place. Porto sits 1st with 43 points.\n\nPorto next faces Moreirense, while Nacional prepares to take on AVS.\n\nHow did you rate this display? 👇\n\n#PrimeiraLiga #PostMatch #FCPorto #CDNacional #Football\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "🚨 Transfer drama in college football!\n\nA standout USC Trojans freshman has officially declared his intention to enter the transfer portal after skipping the team's bowl game.\n\nShould his next program welcome him with open arms? Your thoughts? 👇\n\n#TransferNews #USCTrojans #TransferPortal #CollegeFootball #TheGoalPost\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -227,10 +231,36 @@
         "face"
       ],
       "ts": 1798458764.0
+    },
+    {
+      "title": "USC Trojans star freshman makes transfer portal wishes known after ditching bowl game - Yahoo Sports",
+      "entities": [
+        "usc trojans",
+        "yahoo sports usc trojans",
+        "yahoo sports"
+      ],
+      "tokens": [
+        "transfer",
+        "sports",
+        "known",
+        "game",
+        "yahoo",
+        "makes",
+        "freshman",
+        "wishes",
+        "star",
+        "usc",
+        "ditching",
+        "bowl",
+        "trojans",
+        "nbsp",
+        "portal"
+      ],
+      "ts": 1798503000.0
     }
   ],
-  "last_news_ts": 1798488517.0,
-  "last_post_ts": 1798497996.1147447,
+  "last_news_ts": 1798503000.0,
+  "last_post_ts": 1798505538.8431852,
   "standings_snapshot": {},
-  "last_token_check": "2026-12-28"
+  "last_token_check": "2026-12-29"
 }
