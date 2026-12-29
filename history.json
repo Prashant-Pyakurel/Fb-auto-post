@@ -59,7 +59,23 @@
     "reel_news_a245e74f7a5f9a",
     "reel_star_lionel messi",
     "reel_daily_2026-12-29_slot1",
-    "reel_news_d4785c4846baa7"
+    "reel_news_d4785c4846baa7",
+    "news_https://www.bbc.co.uk/sport/football/articles/cq9vvm2yjp9yo",
+    "title_8286ca6b7340",
+    "sig_d4785c4846baa7",
+    "news_https://www.getfootballnewsfrance.com/2026/napoli-could-make-january-approach-for-marseilles-amine-gouiri",
+    "title_6f65ba6f5afb",
+    "sig_b2b27b0997b809",
+    "news_https://www.getfootballnewsfrance.com/2026/psg-to-offer-juventus-e100m-to-sign-kenan-yildiz",
+    "title_34ce02b1b1eb",
+    "sig_de2460dda92328",
+    "news_https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o",
+    "title_9672417b78e5",
+    "sig_6611f0e72f0fc3",
+    "news_https://thesefootballtimes.co/2023/02/26/brighton-and-crystal-palace-the-rise-of-the-poo-gate-rivalry",
+    "title_128a3664a904",
+    "sig_f13b1ee081e17c",
+    "player_PD_raphinha_24_4"
   ],
   "last_index": 7,
   "recent_captions": [
@@ -85,9 +101,49 @@
     "Who takes the crown in France? 👑\n\nEstade Rennais FC 1901's Esteban Lepaul has bagged 12 goals and 2 assists, while Olympique de Marseille's Amine Gouiri sits on 11 goals and 4 assists in Ligue 1.\n\nWho gets your nod upfront?\n\n#Ligue1 #TopScorer #Football #TheGoalPost #Soccer\n\n📸 TheSportsDB / Wikimedia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Yamal is pure magic on the wing, but Bellingham dominates the midfield and clutch moments. Both are generational, but who are you taking to build your team around?\n\n#Debate #Football #Yamal #Bellingham #LaLiga\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "I told my wife I’d help around the house after the game. That was three overtimes and two red cards ago. Tell my family I love them.\n\nWho’s ordering the victory pizza?\n\n#ViralFootball #SundayFunday #FootballLife #Gridiron #GameDay\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Title races are won in the trenches 🛡️\n\nSquad depth dictates who stays in the mixer when heavy fixtures pile up down the stretch.\n\nWhich contender drops points this weekend?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Title races are won in the trenches 🛡️\n\nSquad depth dictates who stays in the mixer when heavy fixtures pile up down the stretch.\n\nWhich contender drops points this weekend?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "January window loading! 🚨\n\nBBC Sport reports that potential striker signings could be available this winter to save a struggling club's season.\n\nWho needs to dip into the market?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "PSG are ready to break the bank! 💸\n\nParis Saint-Germain are reportedly preparing a massive €100m bid to Juventus for Kenan Yildiz, according to La Gazzetta dello Sport.\n\nSTATUS: Transfer Rumour 🔴\n\nWould this huge fee tempt Juventus to cash in?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n⚠️ Unofficial rumour — not yet confirmed by club.\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Out of the blocks! 💨\n\nIbrahima Konate insists his Liverpool exit was \"not what the fans think\" as he sets his sights on becoming the best centre-back in the world at Real Madrid.\n\nCan the defender reach the absolute summit?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Pure hostility when Brighton meet Crystal Palace! 🦅⚽\n\nThough separated by 39 miles, these sides lock into aggressive man-to-man pressing and intense mid-block shapes, turning every tactical duel into a proper battle beyond the ninety minutes.\n\nWill the Eagles claim bragging rights this time?\n\n#Tactics #Football #TheGoalPost #Soccer #FootballNews\n\n📸 These Football Times\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Unplayable numbers from the Brazilian! 🔥\n\nRaphinha has bagged 24 goals and 4 assists for FC Barcelona in La Liga so far.\n\nCan anyone stop him carrying them to the title?\n\n#LaLiga #TopScorer #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
+    {
+      "title": "Brighton and Crystal Palace: the rise of a rivalry separated by 39 miles",
+      "entities": [
+        "while",
+        "these football times",
+        "england the",
+        "crystal palace",
+        "brighton"
+      ],
+      "tokens": [
+        "represents",
+        "times",
+        "england",
+        "crystal",
+        "may",
+        "rise",
+        "status",
+        "bigger",
+        "rivalries",
+        "miles",
+        "brighton",
+        "post",
+        "while",
+        "not",
+        "these",
+        "football",
+        "appeared",
+        "separated",
+        "fiercest",
+        "derbies",
+        "rivalry",
+        "palace"
+      ],
+      "ts": 1677454602.0
+    },
     {
       "title": "Rio, 1989: Chilean skullduggery, hidden razor blades and Brazilian flares",
       "entities": [
@@ -407,6 +463,60 @@
       "ts": 1798527191.0
     },
     {
+      "title": "The potential striker signings that could save a club's season",
+      "entities": [
+        "january",
+        "the",
+        "bbc sport"
+      ],
+      "tokens": [
+        "available",
+        "potential",
+        "strikers",
+        "sport",
+        "save",
+        "season",
+        "bbc",
+        "some",
+        "who",
+        "signings",
+        "january",
+        "striker",
+        "looks",
+        "club"
+      ],
+      "ts": 1798532506.0
+    },
+    {
+      "title": "Konate on Liverpool exit and wanting to become best in the world",
+      "entities": [
+        "real madrid",
+        "ibrahima konate",
+        "konate"
+      ],
+      "tokens": [
+        "wanting",
+        "best",
+        "what",
+        "departure",
+        "fans",
+        "think",
+        "become",
+        "world",
+        "centre",
+        "ibrahima",
+        "exit",
+        "konate",
+        "back",
+        "not",
+        "real",
+        "madrid",
+        "aims",
+        "liverpool"
+      ],
+      "ts": 1798539099.0
+    },
+    {
       "title": "Report: Donnarumma ‘says yes’ to Inter but January deal remains unlikely",
       "entities": [
         "tuesday",
@@ -468,10 +578,78 @@
         "promising"
       ],
       "ts": 1798540493.0
+    },
+    {
+      "title": "Napoli could make January approach for Marseille’s Amine Gouiri",
+      "entities": [
+        "amine gouiri napoli",
+        "foot mercato",
+        "marseille",
+        "january",
+        "amine gouiri",
+        "the",
+        "olympique"
+      ],
+      "tokens": [
+        "gouiri",
+        "make",
+        "amine",
+        "during",
+        "transfer",
+        "forward",
+        "mercato",
+        "marseille",
+        "per",
+        "report",
+        "pressure",
+        "approach",
+        "window",
+        "napoli",
+        "january",
+        "foot",
+        "olympique"
+      ],
+      "ts": 1798540749.0
+    },
+    {
+      "title": "PSG to offer Juventus €100m to sign Kenan Yildiz",
+      "entities": [
+        "psg",
+        "kenan yildiz paris saint-germain",
+        "the",
+        "sport",
+        "kenan yildiz",
+        "la gazzetta"
+      ],
+      "tokens": [
+        "100m",
+        "kenan",
+        "saint",
+        "gazzetta",
+        "current",
+        "sign",
+        "reportedly",
+        "dello",
+        "bid",
+        "sport",
+        "juventus",
+        "offer",
+        "reports",
+        "player",
+        "psg",
+        "germain",
+        "submitting",
+        "verge",
+        "according",
+        "yildiz",
+        "paris",
+        "club"
+      ],
+      "ts": 1798541437.0
     }
   ],
-  "last_news_ts": 1798540493.0,
-  "last_post_ts": 1798542150.3899503,
+  "last_news_ts": 1798541437.0,
+  "last_post_ts": 1798542725.8083694,
   "standings_snapshot": {
     "BL1": [
       "Bayer 04 Leverkusen",
