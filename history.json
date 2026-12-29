@@ -105,7 +105,8 @@
     "sig_803bc8a53819fe",
     "news_https://www.skysports.com/football/live-blog/12040/12507208/football-latest-news-gossip",
     "title_e7871de8c9df",
-    "sig_bbe5ca47db845f"
+    "sig_bbe5ca47db845f",
+    "reel_news_d54b6ed3d5ac6c"
   ],
   "last_index": 7,
   "recent_captions": [
@@ -836,7 +837,7 @@
     }
   ],
   "last_news_ts": 1798553827.0,
-  "last_post_ts": 1798558348.2979689,
+  "last_post_ts": 1798558901.5564122,
   "standings_snapshot": {
     "BL1": [
       "Bayer 04 Leverkusen",
