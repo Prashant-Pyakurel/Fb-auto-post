@@ -93,7 +93,13 @@
     "reel_player_BL1_patrik schick_14",
     "reel_news_c743434c02be63",
     "reel_news_803bc8a53819fe",
-    "reel_news_2e00525a07a600"
+    "reel_news_2e00525a07a600",
+    "news_https://www.bbc.co.uk/sport/football/articles/c90kkgz05eg3o",
+    "title_6dccc8f951ab",
+    "sig_2e00525a07a600",
+    "news_https://www.skysports.com/football/news/12040/13628325/wesley-fofana-chelsea-defender-apologises-to-fans-and-the-club-and-admits-his-message-was-wrong-in-youtube-interview",
+    "title_2427f1017d85",
+    "sig_7a29385422bf49"
   ],
   "last_index": 7,
   "recent_captions": [
@@ -127,7 +133,8 @@
     "Unplayable numbers from the Brazilian! 🔥\n\nRaphinha has bagged 24 goals and 4 assists for FC Barcelona in La Liga so far.\n\nCan anyone stop him carrying them to the title?\n\n#LaLiga #TopScorer #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Enough is enough! 🗣️\n\nAccording to BBC Football, former Manchester United midfielder Paul Pogba has urged club legends to stop \"killing\" the current squad in the media amid ongoing struggles this season.\n\nAre former players crossing the line with their punditry?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Tactical masterstroke or parking the bus? 🚌\nMentality dictates the title race when pressure mounts in the box.\n\nWho lifts the trophy this May?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Injury dodged! 🔵\n\nSky Sports Football reports that Chelsea forward Joao Pedro has avoided a serious knee injury following recent scans.\n\nAre the Blues getting their season back on track?\n\n#Chelsea #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Injury dodged! 🔵\n\nSky Sports Football reports that Chelsea forward Joao Pedro has avoided a serious knee injury following recent scans.\n\nAre the Blues getting their season back on track?\n\n#Chelsea #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Time to clear the air! 🚨\n\nAccording to BBC Football, Chelsea defender Wesley Fofana has apologised to supporters, admitting it was a \"mistake to stay quiet\" following a controversial interview with a YouTuber last month.\n\nDid he bury the chance to fix this with the fans?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -716,10 +723,59 @@
         "injury"
       ],
       "ts": 1798546740.0
+    },
+    {
+      "title": "'My message was wrong': Fofana apologises to Chelsea fans over interview",
+      "entities": [
+        "fofana",
+        "youtuber",
+        "wesley fofana"
+      ],
+      "tokens": [
+        "message",
+        "wesley",
+        "controversial",
+        "apologises",
+        "apologised",
+        "fofana",
+        "interview",
+        "chelsea",
+        "fans",
+        "wrong",
+        "youtuber"
+      ],
+      "ts": 1798551000.0
+    },
+    {
+      "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
+      "entities": [
+        "fofana",
+        "youtuber",
+        "wesley fofana",
+        "mistake"
+      ],
+      "tokens": [
+        "defender",
+        "saying",
+        "wesley",
+        "quiet",
+        "stay",
+        "apologises",
+        "following",
+        "controversial",
+        "month",
+        "fofana",
+        "interview",
+        "mistake",
+        "chelsea",
+        "fans",
+        "youtuber"
+      ],
+      "ts": 1798553827.0
     }
   ],
-  "last_news_ts": 1798546740.0,
-  "last_post_ts": 1798554399.0479937,
+  "last_news_ts": 1798553827.0,
+  "last_post_ts": 1798556331.7579563,
   "standings_snapshot": {
     "BL1": [
       "Bayer 04 Leverkusen",
