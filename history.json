@@ -99,7 +99,13 @@
     "sig_2e00525a07a600",
     "news_https://www.skysports.com/football/news/12040/13628325/wesley-fofana-chelsea-defender-apologises-to-fans-and-the-club-and-admits-his-message-was-wrong-in-youtube-interview",
     "title_2427f1017d85",
-    "sig_7a29385422bf49"
+    "sig_7a29385422bf49",
+    "news_https://www.bbc.co.uk/sport/football/articles/c3dxx25428v0o",
+    "title_4d5e11cccadf",
+    "sig_803bc8a53819fe",
+    "news_https://www.skysports.com/football/live-blog/12040/12507208/football-latest-news-gossip",
+    "title_e7871de8c9df",
+    "sig_bbe5ca47db845f"
   ],
   "last_index": 7,
   "recent_captions": [
@@ -135,7 +141,8 @@
     "Tactical masterstroke or parking the bus? 🚌\nMentality dictates the title race when pressure mounts in the box.\n\nWho lifts the trophy this May?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Injury dodged! 🔵\n\nSky Sports Football reports that Chelsea forward Joao Pedro has avoided a serious knee injury following recent scans.\n\nAre the Blues getting their season back on track?\n\n#Chelsea #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Clearing the air! 🔵\n\nAccording to BBC Football, Chelsea defender Wesley Fofana has apologised to supporters, admitting it was a \"mistake to stay quiet\" after a controversial interview with a YouTuber last month.\n\nDid he bury the chance to make things right with the fanbase?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Time to clear the air! 🚨\n\nAccording to BBC Football, Chelsea defender Wesley Fofana has apologised to supporters, admitting it was a \"mistake to stay quiet\" following a controversial interview with a YouTuber last month.\n\nDid he bury the chance to fix this with the fans?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Time to clear the air! 🚨\n\nAccording to BBC Football, Chelsea defender Wesley Fofana has apologised to supporters, admitting it was a \"mistake to stay quiet\" following a controversial interview with a YouTuber last month.\n\nDid he bury the chance to fix this with the fans?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Costly drama! 🇺🇸\n\nBBC Football reports that Mauricio Pochettino claims the row over Folarin Balogun's World Cup ban being overturned heavily impacted the USA side's elimination.\n\nDid this saga cost them the match?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -748,6 +755,59 @@
       "ts": 1798551000.0
     },
     {
+      "title": "Balogun controversy had negative impact on USA's World Cup, admits Pochettino",
+      "entities": [
+        "balogun",
+        "usa's world cup",
+        "pochettino"
+      ],
+      "tokens": [
+        "impact",
+        "usa",
+        "balogun",
+        "negative",
+        "world",
+        "cup",
+        "controversy",
+        "admits",
+        "pochettino"
+      ],
+      "ts": 1798552800.0
+    },
+    {
+      "title": "Balogun World Cup ban row backfired on USA - Pochettino",
+      "entities": [
+        "folarin balogun's world cup",
+        "mauricio pochettino",
+        "usa",
+        "pochettino former usa",
+        "balogun world cup"
+      ],
+      "tokens": [
+        "side",
+        "usa",
+        "being",
+        "world",
+        "led",
+        "elimination",
+        "ban",
+        "folarin",
+        "competition",
+        "impact",
+        "balogun",
+        "coach",
+        "cup",
+        "row",
+        "former",
+        "mauricio",
+        "overturned",
+        "backfired",
+        "major",
+        "pochettino"
+      ],
+      "ts": 1798552833.0
+    },
+    {
       "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
       "entities": [
         "wesley fofana",
@@ -776,7 +836,7 @@
     }
   ],
   "last_news_ts": 1798553827.0,
-  "last_post_ts": 1798556394.4016805,
+  "last_post_ts": 1798558348.2979689,
   "standings_snapshot": {
     "BL1": [
       "Bayer 04 Leverkusen",
