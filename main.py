@@ -37,11 +37,18 @@ BRAND_TAGLINE = "Football, Beyond the 90 Minutes"
 BRAND_FOOTER = "THEGOALPOST • Football, Beyond the 90 Minutes"
 LOGO_PATH = "logo.png"
 
-# ================= MUSIC SETTINGS =================
+# ============== LIMITS & SCHEDULE ==============
+MAX_REELS_PER_DAY = 5
+REEL_MIN_GAP = 1800          # 30 min between reels
+NEWS_MIN_GAP = 6600          # ~110 min (with 30-min cron = every 2 hours)
+LIVE_MIN_GAP = 300           # 5 min between live updates
+LIVE_REEL_MIN_GAP = 1800
+
+# ============== MUSIC ==============
 MUSIC_DIR = "music"
-MUSIC_VOLUME_FRAMES = 0.65       # music-only reels (generated cards/frames)
-MUSIC_VOLUME_DUCKED = 0.22       # music mixed with clip audio / narration
-ORIGINAL_AUDIO_VOLUME = 0.85     # original clip crowd/commentary
+MUSIC_VOLUME_FRAMES = 0.65
+MUSIC_VOLUME_DUCKED = 0.22
+ORIGINAL_AUDIO_VOLUME = 0.85
 
 MUSIC_MAP = {
     "breaking": f"{MUSIC_DIR}/cinematic_dramatic.mp3",
@@ -54,15 +61,14 @@ MUSIC_MAP = {
 }
 
 AUDIO_PROFILE_TO_MUSIC = {
-    "match":    "matchday",
-    "star":     "star",
-    "goal":     "goal",
+    "match": "matchday",
+    "star": "star",
+    "goal": "goal",
     "breaking": "breaking",
     "transfer": "transfer",
     "analysis": "analysis",
-    "default":  "default",
+    "default": "default",
 }
-# ==================================================
 
 LEAGUE_CODES = ["CL", "EL", "PL", "PD", "BL1", "SA", "FL1", "DED", "PPL"]
 
@@ -216,7 +222,6 @@ _rss_cache = None
 _standings_cache = {}
 _coach_cache = {}
 
-
 def save_history():
     global posted, last_index, recent_captions, recent_meta, last_news_ts, last_post_ts, standings_snapshot, last_token_check
     seen = set()
@@ -225,7 +230,7 @@ def save_history():
         if item not in seen:
             seen.add(item)
             clean.append(item)
-    posted = clean[-700:]
+    posted = clean[-900:]
     recent_captions = recent_captions[-100:]
     recent_meta = recent_meta[-150:]
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
@@ -238,7 +243,6 @@ def save_history():
         }, f, indent=2, ensure_ascii=False)
     print(f"Saved history.json (posted={len(posted)})")
 
-
 def can_post(min_gap_seconds):
     if os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch":
         return True
@@ -250,6 +254,24 @@ def can_post(min_gap_seconds):
         return False
     return True
 
+def reels_posted_today():
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    prefix = f"reel_{today}_"
+    return sum(1 for x in posted if str(x).startswith(prefix))
+
+def can_post_reel(min_gap=REEL_MIN_GAP):
+    if reels_posted_today() >= MAX_REELS_PER_DAY:
+        print(f"Reel cap reached: {reels_posted_today()}/{MAX_REELS_PER_DAY} today.")
+        return False
+    if os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch":
+        return True
+    if not last_post_ts:
+        return True
+    elapsed = time.time() - float(last_post_ts)
+    if elapsed < min_gap:
+        print(f"Reel throttled: last post {int(elapsed)}s ago (need {min_gap}s).")
+        return False
+    return True
 
 def normalize_text(text):
     if not text:
@@ -259,7 +281,6 @@ def normalize_text(text):
     t = re.sub(r"#[a-z0-9_]+", " ", t)
     t = re.sub(r"[^a-z0-9\s]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
-
 
 def normalize_link(url):
     if not url:
@@ -271,11 +292,9 @@ def normalize_link(url):
     except Exception:
         return url.strip().lower()
 
-
 def token_set(text):
     words = re.findall(r"[a-z0-9]+", normalize_text(text))
     return {w for w in words if len(w) > 2 and w not in STOPWORDS}
-
 
 def extract_entities(text):
     if not text:
@@ -289,14 +308,12 @@ def extract_entities(text):
         ents.add(low)
     return ents
 
-
 def jaccard(a_set, b_set):
     if not a_set or not b_set:
         return 0.0
     inter = len(a_set & b_set)
     union = len(a_set | b_set)
     return inter / union if union else 0.0
-
 
 def is_similar_text(a, b, seq_threshold=0.78, jaccard_threshold=0.60):
     na = normalize_text(a)
@@ -318,18 +335,15 @@ def is_similar_text(a, b, seq_threshold=0.78, jaccard_threshold=0.60):
     ratio = difflib.SequenceMatcher(None, na[:600], nb[:600]).ratio()
     return ratio >= seq_threshold
 
-
 def story_signature(title, desc=""):
     tokens = sorted(token_set(title + " " + desc[:160]))
     sig = " ".join(tokens[:14])
     return hashlib.md5(sig.encode("utf-8")).hexdigest()[:14]
 
-
 def entity_pair_duplicate(entities_a, entities_b):
     common = entities_a & entities_b
     specific = {e for e in common if e not in GENERIC_ENTITIES}
     return len(specific) >= 2
-
 
 def ensure_hashtags(message, extra_tags=None, min_tags=2, max_tags=5):
     extra_tags = extra_tags or []
@@ -365,13 +379,11 @@ def ensure_hashtags(message, extra_tags=None, min_tags=2, max_tags=5):
             ordered.append(fallback)
     return clean.rstrip() + "\n\n" + " ".join(ordered)
 
-
 def add_rumor_disclaimer(message):
     if RUMOR_KW.search(message):
         if "unofficial" not in message.lower() and "not yet confirmed" not in message.lower():
             return message.rstrip() + "\n\n⚠️ Unofficial rumour — not yet confirmed by club."
     return message
-
 
 def telegram_notify(text):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -384,7 +396,6 @@ def telegram_notify(text):
         )
     except Exception as e:
         print("Telegram notify failed:", e)
-
 
 def check_token_expiry():
     global last_token_check
@@ -408,7 +419,6 @@ def check_token_expiry():
         print("Token check failed:", e)
     last_token_check = today
 
-
 def load_fonts():
     try:
         big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 62)
@@ -419,7 +429,6 @@ def load_fonts():
     except Exception:
         f = ImageFont.load_default()
         return f, f, f, f
-
 
 def _clean_caption(text):
     if not text:
@@ -433,9 +442,7 @@ def _clean_caption(text):
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 
-
 _models_cache = None
-
 
 def get_gemini_models():
     global _models_cache
@@ -461,7 +468,6 @@ def get_gemini_models():
     _models_cache = fallback
     return _models_cache
 
-
 def ask_groq(prompt, temperature=0.75, max_tokens=700):
     if not GROQ_API_KEY:
         return None
@@ -482,7 +488,6 @@ def ask_groq(prompt, temperature=0.75, max_tokens=700):
     except Exception as e:
         print("Groq failed:", e)
     return None
-
 
 def ask_gemini(prompt, temperature=0.75, max_tokens=700, fallback_template=None):
     last_error = None
@@ -533,7 +538,6 @@ def ask_gemini(prompt, temperature=0.75, max_tokens=700, fallback_template=None)
         return fallback_template
     raise RuntimeError(f"All AI failed: {last_error}")
 
-
 def get_recent_fb_posts(limit=40, force=False):
     global _fb_recent_cache
     if _fb_recent_cache is not None and not force:
@@ -552,7 +556,6 @@ def get_recent_fb_posts(limit=40, force=False):
         print("Recent FB fetch failed:", e)
     _fb_recent_cache = []
     return []
-
 
 def is_duplicate_caption(message, strict=True):
     if not message or len(normalize_text(message)) < 15:
@@ -574,7 +577,6 @@ def is_duplicate_caption(message, strict=True):
                 return True
     return False
 
-
 def upload_photo_bytes(img_bytes, filename="post.png"):
     ext = filename.lower()
     mime = "image/jpeg" if ext.endswith((".jpg", ".jpeg")) else "image/png"
@@ -590,7 +592,6 @@ def upload_photo_bytes(img_bytes, filename="post.png"):
     print(res.text[:300])
     return None
 
-
 def download_image_bytes(url):
     if not url:
         return None
@@ -602,7 +603,6 @@ def download_image_bytes(url):
         print("Image download failed:", e)
     return None
 
-
 def open_pil_raw(raw):
     if not raw:
         return None
@@ -613,7 +613,6 @@ def open_pil_raw(raw):
     except Exception as e:
         print("Open image failed:", e)
         return None
-
 
 def photo_to_jpeg_bytes(raw, min_width=1000, max_width=2048, quality=92):
     im = open_pil_raw(raw)
@@ -643,7 +642,6 @@ def photo_to_jpeg_bytes(raw, min_width=1000, max_width=2048, quality=92):
         print("HD JPEG convert failed:", e)
         return None
 
-
 def post_first_comment(post_id, comment_text):
     if not post_id or not comment_text:
         return False
@@ -657,7 +655,6 @@ def post_first_comment(post_id, comment_text):
     except Exception as e:
         print("First comment failed:", e)
         return False
-
 
 def publish_post_and_get_id(message, photo_ids=None):
     global _fb_recent_cache, last_post_ts
@@ -681,10 +678,8 @@ def publish_post_and_get_id(message, photo_ids=None):
         return post_id
     return None
 
-
 def publish_post(message, photo_ids=None):
     return publish_post_and_get_id(message, photo_ids) is not None
-
 
 def _enforce_word_cap(message, max_words=90):
     lines = message.split("\n")
@@ -706,7 +701,6 @@ def _enforce_word_cap(message, max_words=90):
     if hashtag_line:
         rebuilt += "\n\n" + hashtag_line
     return rebuilt
-
 
 def publish_with_images(message, images, source_name=None, first_comment=None, enable_rumor_disclaimer=False):
     message = _enforce_word_cap(message, max_words=90)
@@ -730,14 +724,12 @@ def publish_with_images(message, images, source_name=None, first_comment=None, e
         return True
     return False
 
-
 def sportsdb_hd(url):
     if not url or "thesportsdb.com" not in url:
         return url
     if re.search(r"/(tiny|small|medium|large)$", url):
         return re.sub(r"/(tiny|small|medium|large)$", "/large", url)
     return url.rstrip("/") + "/large"
-
 
 def fetch_og_image(article_url):
     if not article_url:
@@ -763,7 +755,6 @@ def fetch_og_image(article_url):
     except Exception as e:
         print("OG image failed:", e)
     return None
-
 
 def fetch_wikimedia_exact(query, limit=1):
     results = []
@@ -806,7 +797,6 @@ def fetch_wikimedia_exact(query, limit=1):
         print("Wikimedia exact fetch failed:", e)
     return results
 
-
 def get_real_player_photo(player_name):
     try:
         url = f"https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p={urllib.parse.quote(player_name)}"
@@ -828,7 +818,6 @@ def get_real_player_photo(player_name):
         print("TheSportsDB player photo failed:", e)
     return None, None
 
-
 def get_real_player_image_bytes(player_name):
     im, _ = get_real_player_photo(player_name)
     if im:
@@ -839,7 +828,6 @@ def get_real_player_image_bytes(player_name):
             return hd
     wm = fetch_wikimedia_exact(player_name, limit=1)
     return wm[0] if wm else None
-
 
 def get_real_team_images(team_name):
     urls = []
@@ -870,7 +858,6 @@ def get_real_team_images(team_name):
         images.extend(fetch_wikimedia_exact(f"{team_name} stadium", limit=1))
     return images, team_info
 
-
 def get_real_match_event_photo(home, away):
     try:
         q = urllib.parse.quote(f"{home} vs {away}")
@@ -888,7 +875,6 @@ def get_real_match_event_photo(home, away):
     except Exception as e:
         print("SportsDB event thumb failed:", e)
     return None
-
 
 def get_current_coach(team_name):
     if not team_name:
@@ -915,7 +901,6 @@ def get_current_coach(team_name):
     _coach_cache[norm_team] = ""
     return ""
 
-
 def fetch_match_detail(match_id):
     if not match_id:
         return {}
@@ -930,7 +915,6 @@ def fetch_match_detail(match_id):
     except Exception as e:
         print("Match detail failed:", e)
     return {}
-
 
 def extract_goals_with_assists(match_obj):
     goals_out = []
@@ -956,7 +940,6 @@ def extract_goals_with_assists(match_obj):
         })
     return goals_out
 
-
 def format_goals_line(goals, limit=4):
     if not goals:
         return ""
@@ -976,7 +959,6 @@ def format_goals_line(goals, limit=4):
             parts.append(f"⚽ {g['minute_str']} {sc}")
     return " | ".join(parts)
 
-
 def wrap_text(text, max_chars=34, max_lines=4):
     words = (text or "").split()
     lines, line = [], ""
@@ -992,19 +974,16 @@ def wrap_text(text, max_chars=34, max_lines=4):
         lines.append(line)
     return lines[:max_lines]
 
-
 def to_png_bytes(img):
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
-
 
 def draw_pitch_lines(draw, W, H):
     draw.rectangle([20, 20, W - 20, H - 20], outline=(26, 52, 84), width=2)
     draw.line([(W // 2, 20), (W // 2, H - 20)], fill=(26, 52, 84), width=2)
     r = min(W, H) // 8
     draw.ellipse([W // 2 - r, H // 2 - r, W // 2 + r, H // 2 + r], outline=(26, 52, 84), width=2)
-
 
 def make_match_graphic(league_name, home, away, score_line, status_label, home_crest, away_crest, subtitle="", goals=None, minute_text=""):
     W, H = 1200, 630
@@ -1046,7 +1025,6 @@ def make_match_graphic(league_name, home, away, score_line, status_label, home_c
     draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
-
 def make_goals_card(home, away, goals, league_name=""):
     W, H = 1200, 630
     img = Image.new("RGB", (W, H), NAVY)
@@ -1073,7 +1051,6 @@ def make_goals_card(home, away, goals, league_name=""):
         y += 52
     draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
-
 
 def make_photo_card(top_label, title, body_lines, bg_bytes=None):
     W, H = 1200, 630
@@ -1103,7 +1080,6 @@ def make_photo_card(top_label, title, body_lines, bg_bytes=None):
     draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
-
 def make_news_card(source_name, title, body_lines, bg_bytes=None, label="FOOTBALL NEWS"):
     W, H = 1200, 630
     if bg_bytes:
@@ -1131,7 +1107,6 @@ def make_news_card(source_name, title, body_lines, bg_bytes=None, label="FOOTBAL
         y += 44
     draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
-
 
 def make_table_graphic(league_name, rows, arrows=None):
     W, H = 1200, 680
@@ -1162,7 +1137,6 @@ def make_table_graphic(league_name, rows, arrows=None):
     draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
-
 def make_player_graphic(player_name, team_name, league_name, goals, assists, photo_img=None):
     W, H = 1200, 630
     img = Image.new("RGB", (W, H), NAVY)
@@ -1187,7 +1161,6 @@ def make_player_graphic(player_name, team_name, league_name, goals, assists, pho
     draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
-
 def make_h2h_graphic(home, away, h2h_list, league_name=""):
     W, H = 1200, 630
     img = Image.new("RGB", (W, H), NAVY)
@@ -1209,7 +1182,6 @@ def make_h2h_graphic(home, away, h2h_list, league_name=""):
     draw.text((W / 2, H - 18), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
     return to_png_bytes(img)
 
-
 def get_match_score(m):
     score = m.get("score", {}) or {}
     ft = score.get("fullTime") or {}
@@ -1224,7 +1196,6 @@ def get_match_score(m):
         hs = ht.get("home")
         as_ = ht.get("away")
     return hs, as_
-
 
 def get_h2h_matches(matches, team_a, team_b, limit=5):
     ta, tb = normalize_text(team_a), normalize_text(team_b)
@@ -1246,7 +1217,6 @@ def get_h2h_matches(matches, team_a, team_b, limit=5):
                 })
     h2h.sort(key=lambda x: x["date"], reverse=True)
     return h2h[:limit]
-
 
 def fetch_all_matches(live_only=False):
     headers = {"X-Auth-Token": FOOTBALL_API_KEY}
@@ -1288,13 +1258,11 @@ def fetch_all_matches(live_only=False):
             print(f"{code} match fetch failed:", e)
     return matches
 
-
 def match_status_label(status):
     return {
         "FINISHED": "FULL TIME", "IN_PLAY": "LIVE", "PAUSED": "HALF TIME",
         "SCHEDULED": "UPCOMING", "TIMED": "UPCOMING",
     }.get(status, status)
-
 
 def get_local_team_form(matches, team_name, code, limit=5):
     team_lower = normalize_text(team_name)
@@ -1331,7 +1299,6 @@ def get_local_team_form(matches, team_name, code, limit=5):
         results.append(res)
     return {"form": "".join(results) if results else "N/A", "gf": gf, "ga": ga, "details": details}
 
-
 def get_team_standing_info(code, team_name):
     if not code or not team_name:
         return ""
@@ -1358,7 +1325,6 @@ def get_team_standing_info(code, team_name):
             return f"#{idx + 1} ({row['points']} pts)"
     return ""
 
-
 def get_team_upcoming_fixtures(matches, team_name, code, limit=2):
     norm = normalize_text(team_name)
     now = datetime.now(timezone.utc)
@@ -1378,7 +1344,6 @@ def get_team_upcoming_fixtures(matches, team_name, code, limit=2):
             upcoming.append((dt, f"{m['homeTeam']['name']} vs {m['awayTeam']['name']} ({dt.strftime('%b %d')})"))
     upcoming.sort(key=lambda x: x[0])
     return "; ".join([x[1] for x in upcoming[:limit]])
-
 
 def get_understat_xg(league_code):
     ust_code = UNDERSTAT_CODES.get(league_code)
@@ -1413,7 +1378,6 @@ def get_understat_xg(league_code):
         print("Understat xG failed:", e)
         return {}
 
-
 def find_team_xg(xg_map, team_name):
     key = normalize_text(team_name)
     if not key or not xg_map:
@@ -1424,7 +1388,6 @@ def find_team_xg(xg_map, team_name):
         if key in k or k in key:
             return v
     return None
-
 
 def parse_feed_date(text):
     if not text:
@@ -1443,7 +1406,6 @@ def parse_feed_date(text):
         return dt.timestamp()
     except Exception:
         return 0.0
-
 
 def extract_image_from_item(item, desc_raw):
     image = None
@@ -1465,7 +1427,6 @@ def extract_image_from_item(item, desc_raw):
         if mm:
             image = mm.group(1)
     return image
-
 
 def fetch_rss_items(feeds):
     candidates = []
@@ -1522,13 +1483,11 @@ def fetch_rss_items(feeds):
             print(f"RSS failed ({source_name}):", e)
     return candidates
 
-
 def get_cached_rss():
     global _rss_cache
     if _rss_cache is None:
         _rss_cache = fetch_rss_items(NEWS_FEEDS)
     return _rss_cache
-
 
 def find_match_news_snippet(team_names, kw_pattern):
     items = get_cached_rss()
@@ -1546,7 +1505,6 @@ def find_match_news_snippet(team_names, kw_pattern):
         if kw_pattern.search(text):
             return f"{c['source']}: {c['title']} — {c['desc'][:260]}"
     return ""
-
 
 def is_used_story(candidate):
     if f"news_{candidate['norm_link']}" in posted:
@@ -1568,7 +1526,6 @@ def is_used_story(candidate):
             return True
     return False
 
-
 def filter_fresh_and_clustered(candidates):
     now = time.time()
     recent = [c for c in candidates if c.get("pub_ts", 0) and now - c["pub_ts"] <= 48 * 3600]
@@ -1589,7 +1546,6 @@ def filter_fresh_and_clustered(candidates):
             clustered.append(c)
     return clustered
 
-
 def mark_story_used(candidate):
     global last_news_ts
     posted.append(f"news_{candidate['norm_link']}")
@@ -1604,7 +1560,6 @@ def mark_story_used(candidate):
     if candidate.get("pub_ts", 0) > last_news_ts:
         last_news_ts = candidate["pub_ts"]
 
-
 def detect_league_code(text):
     t = (text or "").lower()
     mapping = {
@@ -1616,7 +1571,6 @@ def detect_league_code(text):
         if k in t:
             return v
     return None
-
 
 def news_extra_hashtags(rep, max_tier, distinct_sources):
     text = (rep.get("title", "") + " " + rep.get("desc", "")).lower()
@@ -1644,7 +1598,6 @@ def news_extra_hashtags(rep, max_tier, distinct_sources):
             clean.append(t)
     return clean[:5]
 
-
 def group_story_clusters(items):
     clusters = []
     for c in items:
@@ -1661,7 +1614,6 @@ def group_story_clusters(items):
             clusters.append([c])
     return clusters
 
-
 def get_unused_fresh_news(max_hours=24):
     now = time.time()
     items = get_cached_rss()
@@ -1669,7 +1621,6 @@ def get_unused_fresh_news(max_hours=24):
     if not recent:
         recent = [c for c in items if c.get("pub_ts", 0) and now - c["pub_ts"] <= 48 * 3600]
     return [c for c in recent if not is_used_story(c)]
-
 
 def select_top_trending_news():
     fresh = get_unused_fresh_news(24)
@@ -1698,7 +1649,6 @@ def select_top_trending_news():
     scored.sort(key=lambda x: x[0], reverse=True)
     return scored[0][1], scored[0][2], scored[0][3], scored[0][4], scored[0][0]
 
-
 def short_caption_prompt(kind, source, title, desc, extra_context="", league_code=None, max_words=55):
     extra_tags = LEAGUE_TAGS.get(league_code, []) if league_code else []
     tag_hint = ", ".join(extra_tags[:2] + ["#Football", "#TheGoalPost"])
@@ -1726,7 +1676,6 @@ HARD RULES — breaking any rule is a failure:
 8. Do not echo the labels TYPE/SOURCE/HEADLINE/DETAILS.
 9. Output ONLY the caption body — no preamble, no explanation."""
 
-
 def get_article_images(chosen, entity_queries=None):
     images = []
     credits = []
@@ -1750,7 +1699,6 @@ def get_article_images(chosen, entity_queries=None):
         credits.append(BRAND)
     return images, " / ".join(sorted(set(credits)))
 
-
 def try_live_match(matches):
     live = [m for m in matches if m.get("status") in ("IN_PLAY", "PAUSED", "LIVE")]
     if not live:
@@ -1761,12 +1709,11 @@ def try_live_match(matches):
         state_key = f"live_{m['id']}_{m['status']}_{hs}_{as_}"
         if state_key in posted:
             continue
-        if not can_post(60):
+        if not can_post(LIVE_MIN_GAP):
             return False
 
         detail = fetch_match_detail(m["id"])
         if not detail:
-            print(f"WARN: match detail fetch failed for {m['id']} (status={m.get('status')}). Retrying once...")
             time.sleep(2)
             detail = fetch_match_detail(m["id"])
 
@@ -1776,7 +1723,6 @@ def try_live_match(matches):
             if minute_text and not minute_text.endswith("'"):
                 minute_text += "'"
         else:
-            print(f"WARN: detail still empty for {m['id']} — live caption will lack scorer/minute")
             goals = []
             minute_text = str(m.get("minute") or "")
             if minute_text and not minute_text.endswith("'"):
@@ -1833,9 +1779,8 @@ def try_live_match(matches):
         return False
     return False
 
-
 def try_post_match(matches):
-    if not can_post(600):
+    if not can_post(NEWS_MIN_GAP):
         return False
     now = datetime.now(timezone.utc)
     finished = []
@@ -1920,9 +1865,8 @@ def try_post_match(matches):
         return True
     return False
 
-
 def try_pre_match(matches):
-    if not can_post(600):
+    if not can_post(NEWS_MIN_GAP):
         return False
     now = datetime.now(timezone.utc)
     upcoming = []
@@ -1992,9 +1936,8 @@ def try_pre_match(matches):
         return True
     return False
 
-
 def try_breaking_news():
-    if not can_post(1800):
+    if not can_post(NEWS_MIN_GAP):
         return False
     selected = select_top_trending_news()
     if not selected:
@@ -2031,9 +1974,8 @@ def try_breaking_news():
         return True
     return False
 
-
 def try_transfer_rumour():
-    if not can_post(1800):
+    if not can_post(NEWS_MIN_GAP):
         return False
     fresh = filter_fresh_and_clustered(get_cached_rss())
     if not fresh:
@@ -2061,9 +2003,8 @@ def try_transfer_rumour():
         return True
     return False
 
-
 def try_interview_attitude():
-    if not can_post(1800):
+    if not can_post(NEWS_MIN_GAP):
         return False
     fresh = filter_fresh_and_clustered(get_cached_rss())
     if not fresh:
@@ -2091,9 +2032,8 @@ def try_interview_attitude():
         return True
     return False
 
-
 def try_tactical_analysis():
-    if not can_post(1800):
+    if not can_post(NEWS_MIN_GAP):
         return False
     fresh = filter_fresh_and_clustered(fetch_rss_items(ANALYSIS_FEEDS))
     if not fresh:
@@ -2117,9 +2057,8 @@ def try_tactical_analysis():
         return True
     return False
 
-
 def try_player_spotlight():
-    if not can_post(1800):
+    if not can_post(NEWS_MIN_GAP):
         return False
     headers = {"X-Auth-Token": FOOTBALL_API_KEY}
     code = random.choice(["PL", "PD", "BL1", "SA", "FL1", "CL"])
@@ -2172,9 +2111,8 @@ def try_player_spotlight():
         print("Player spotlight failed:", e)
     return False
 
-
 def try_team_performance_xg():
-    if not can_post(1800):
+    if not can_post(NEWS_MIN_GAP):
         return False
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     key = f"teamperf_{today}"
@@ -2213,87 +2151,9 @@ def try_team_performance_xg():
         return True
     return False
 
-
 def try_standings():
     global standings_snapshot
-    if not can_post(1800):
+    if not can_post(NEWS_MIN_GAP):
         return False
     headers = {"X-Auth-Token": FOOTBALL_API_KEY}
-    standings_codes = ["CL", "PL", "PD", "BL1", "SA", "FL1", "DED", "PPL"]
-    code = standings_codes[datetime.now(timezone.utc).timetuple().tm_yday % len(standings_codes)]
-    table_key = f"table_{code}_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}"
-    if table_key in posted:
-        return False
-    try:
-        r = requests.get(f"https://api.football-data.org/v4/competitions/{code}/standings", headers=headers, timeout=20)
-        if r.status_code != 200:
-            return False
-        total = None
-        for st in r.json().get("standings", []):
-            if st.get("type") == "TOTAL":
-                total = st.get("table", [])
-                break
-        if not total:
-            return False
-        rows = [{
-            "team": row["team"]["name"],
-            "played": row["playedGames"],
-            "won": row["won"],
-            "draw": row["draw"],
-            "lost": row["lost"],
-            "gd": row["goalDifference"],
-            "pts": row["points"],
-        } for row in total[:6]]
-        league_name = LEAGUE_NAMES.get(code, code)
-        top_team = rows[0]["team"]
-        second = rows[1]["team"] if len(rows) > 1 else ""
-        old_order = standings_snapshot.get(code, [])
-        arrows = {}
-        if old_order:
-            old_pos = {t: i for i, t in enumerate(old_order)}
-            for i, r_item in enumerate(rows):
-                old_i = old_pos.get(r_item["team"])
-                if old_i is None:
-                    arrows[r_item["team"]] = "→"
-                elif i < old_i:
-                    arrows[r_item["team"]] = "↑"
-                elif i > old_i:
-                    arrows[r_item["team"]] = "↓"
-                else:
-                    arrows[r_item["team"]] = "→"
-        fallback = f"📊 {league_name} table\n🥇 {top_team}\n🥈 {second}\n\nCan they hold on? 👇"
-        prompt = short_caption_prompt(
-            "STANDINGS UPDATE", "Football Data",
-            f"{league_name} standings: {top_team} top",
-            f"Top 2: {top_team}, {second}.",
-            "Max 40 words.", code, max_words=40,
-        )
-        msg = ask_gemini(prompt, temperature=0.7, max_tokens=280, fallback_template=fallback)
-        msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#LeagueTable"])
-        if is_duplicate_caption(msg, strict=True):
-            posted.append(table_key)
-            return False
-        images = [(make_table_graphic(league_name, rows, arrows=arrows if arrows else None), "table.png")]
-        team_imgs, _ = get_real_team_images(top_team)
-        if team_imgs:
-            images.append((team_imgs[0], "table_team.jpg"))
-        if publish_with_images(msg, images[:3], source_name=BRAND, enable_rumor_disclaimer=False):
-            posted.append(table_key)
-            standings_snapshot[code] = [r_item["team"] for r_item in rows]
-            return True
-    except Exception as e:
-        print("Standings failed:", e)
-    return False
-
-
-def try_team_stadium_vibe():
-    if not can_post(1800):
-        return False
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    key = f"vibe_{today}"
-    if key in posted:
-        return False
-    teams = ["Real Madrid", "Barcelona", "Manchester City", "Arsenal", "Bayern Munich", "Liverpool", "Inter Milan", "Paris Saint-Germain"]
-    team_name = random.choice(teams)
-    team_images, team_info = get_real_team_images(team_name)
-    stadium = (team_info or {}
+    standings_codes = ["CL", "PL", "
