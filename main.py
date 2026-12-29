@@ -1,26 +1,7 @@
 # ============================================================================
-# THEGOALPOST — main.py (PATCHED)
+# THEGOALPOST — main.py 
 # ============================================================================
-# Patches applied:
-#   1. Scorer/minute fix    — fetch_match_detail logs failure; try_live_match
-#                             retries detail fetch; prompt no longer says
-#                             "no fresh goals" when goals exist
-#   2. Caption truncation   — ask_gemini joins all `parts[]` instead of [0]
-#                             + _clean_caption strips prompt artifacts
-#   3. Reels 4/day quota    — new try_daily_reel / _load_reel_sources /
-#                             count_reels_today; integrated in main()
-#   4. Watermark            — paste_watermark() pastes logo.png top-right
-#                             of both vertical frame builders
-#   5. Caption quality      — rewritten short_caption_prompt (banned phrases,
-#                             football idiom, hard word cap) + _enforce_word_cap
-#   6. Double-post fix      — try_global_star_spotlight skips image post
-#                             when reel already succeeded
-#
-# !! VERIFY BEFORE PUSHING !!
-# Sections marked [RECONSTRUCTED] were NOT in your paste — replace them
-# with your original code from the repo if they differ.
-# Sections marked [PATCHED] contain the fixes — safe to paste as-is.
-# ============================================================================
+
 
 import os
 import io
