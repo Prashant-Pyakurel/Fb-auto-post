@@ -134,6 +134,7 @@
     "Enough is enough! 🗣️\n\nAccording to BBC Football, former Manchester United midfielder Paul Pogba has urged club legends to stop \"killing\" the current squad in the media amid ongoing struggles this season.\n\nAre former players crossing the line with their punditry?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Tactical masterstroke or parking the bus? 🚌\nMentality dictates the title race when pressure mounts in the box.\n\nWho lifts the trophy this May?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Injury dodged! 🔵\n\nSky Sports Football reports that Chelsea forward Joao Pedro has avoided a serious knee injury following recent scans.\n\nAre the Blues getting their season back on track?\n\n#Chelsea #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Clearing the air! 🔵\n\nAccording to BBC Football, Chelsea defender Wesley Fofana has apologised to supporters, admitting it was a \"mistake to stay quiet\" after a controversial interview with a YouTuber last month.\n\nDid he bury the chance to make things right with the fanbase?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Time to clear the air! 🚨\n\nAccording to BBC Football, Chelsea defender Wesley Fofana has apologised to supporters, admitting it was a \"mistake to stay quiet\" following a controversial interview with a YouTuber last month.\n\nDid he bury the chance to fix this with the fans?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
@@ -727,55 +728,55 @@
     {
       "title": "'My message was wrong': Fofana apologises to Chelsea fans over interview",
       "entities": [
-        "fofana",
         "youtuber",
+        "fofana",
         "wesley fofana"
       ],
       "tokens": [
-        "message",
-        "wesley",
-        "controversial",
-        "apologises",
-        "apologised",
-        "fofana",
-        "interview",
-        "chelsea",
-        "fans",
         "wrong",
-        "youtuber"
+        "youtuber",
+        "apologised",
+        "fans",
+        "fofana",
+        "apologises",
+        "chelsea",
+        "interview",
+        "controversial",
+        "message",
+        "wesley"
       ],
       "ts": 1798551000.0
     },
     {
       "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
       "entities": [
-        "fofana",
-        "youtuber",
         "wesley fofana",
-        "mistake"
+        "youtuber",
+        "mistake",
+        "fofana"
       ],
       "tokens": [
-        "defender",
-        "saying",
-        "wesley",
+        "youtuber",
         "quiet",
-        "stay",
-        "apologises",
-        "following",
-        "controversial",
-        "month",
-        "fofana",
-        "interview",
-        "mistake",
-        "chelsea",
         "fans",
-        "youtuber"
+        "month",
+        "saying",
+        "fofana",
+        "apologises",
+        "chelsea",
+        "stay",
+        "interview",
+        "defender",
+        "controversial",
+        "mistake",
+        "following",
+        "wesley"
       ],
       "ts": 1798553827.0
     }
   ],
   "last_news_ts": 1798553827.0,
-  "last_post_ts": 1798556331.7579563,
+  "last_post_ts": 1798556394.4016805,
   "standings_snapshot": {
     "BL1": [
       "Bayer 04 Leverkusen",
