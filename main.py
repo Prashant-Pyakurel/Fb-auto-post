@@ -246,7 +246,10 @@ def save_history():
 def can_post(min_gap_seconds):
     if os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch":
         return True
-    ref_ts = last_news_post_ts if min_gap_seconds >= 3000 else last_post_ts
+    if min_gap_seconds >= 3000:
+        ref_ts = last_news_post_ts
+    else:
+        ref_ts = last_post_ts
     if not ref_ts:
         return True
     elapsed = time.time() - float(ref_ts)
@@ -2891,52 +2894,47 @@ def main():
     check_token_expiry()
     matches = fetch_all_matches(live_only=True)
     print(f"Matches fetched: {len(matches)}")
-    posted_any = False
 
+    # 1) LIVE MATCH UPDATES (throttled by LIVE_MIN_GAP)
     try:
         if try_live_match(matches):
-            posted_any = True
             print("Live match update posted.")
     except Exception as e:
         print("Live match error:", e)
 
+    # 2) REAL MATCH-MOMENT REELS ONLY (max 5/day)
     try:
-        if try_highlight_reel(matches):
-            posted_any = True
-            print("Highlight reel posted.")
-        elif try_reel_live_match(matches):
-            posted_any = True
-            print("Live reel posted.")
-        elif try_global_star_spotlight():
-            posted_any = True
-            print("Star reel posted.")
+        if try_real_moment_reel(matches):
+            print("Real match moment reel posted.")
     except Exception as e:
-        print("Reel error:", e)
+        print("Real reel error:", e)
 
+    # 3) NEWS / CAPTIONS every ~2 hours — independent of reels
     if can_post(NEWS_MIN_GAP):
         news_fns = (
-            try_breaking_news, try_transfer_rumour, try_post_match, try_pre_match,
-            try_interview_attitude, try_tactical_analysis, try_player_spotlight,
-            try_team_performance_xg, try_standings, try_team_stadium_vibe,
-            try_player_comparison, try_debate, try_weekly_roundup,
+            try_breaking_news,
+            try_transfer_rumour,
+            try_post_match,
+            try_pre_match,
+            try_interview_attitude,
+            try_tactical_analysis,
+            try_player_spotlight,
+            try_team_performance_xg,
+            try_standings,
+            try_team_stadium_vibe,
+            try_player_comparison,
+            try_debate,
+            try_weekly_roundup,
         )
         for fn in news_fns:
             try:
                 ok = fn(matches) if fn.__code__.co_argcount == 1 else fn()
                 if ok:
-                    posted_any = True
                     last_news_post_ts = time.time()
-                    print(f"News posted by {fn.__name__}")
+                    print(f"✅ News posted by {fn.__name__}")
                     break
             except Exception as e:
                 print(f"{fn.__name__} error:", e)
-
-    if not posted_any and can_post(NEWS_MIN_GAP):
-        try:
-            if try_generic_football_update():
-                last_news_post_ts = time.time()
-        except Exception as e:
-            print("Generic update error:", e)
 
     save_history()
     print("=== Done ===")
