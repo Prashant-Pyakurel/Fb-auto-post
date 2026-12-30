@@ -39,7 +39,7 @@ LOGO_PATH = "logo.png"
 
 MAX_REELS_PER_DAY = 5
 REEL_MIN_GAP = 1800
-NEWS_MIN_GAP = 6600
+NEWS_MIN_GAP = 1500
 LIVE_MIN_GAP = 300
 
 MUSIC_DIR = "music"
@@ -1705,20 +1705,37 @@ def get_unused_fresh_news(max_hours=24):
 def select_top_trending_news():
     fresh = get_unused_fresh_news(24) or get_unused_fresh_news(48)
     if not fresh:
+        fresh = [c for c in get_cached_rss() if not is_used_story(c)]
+    if not fresh:
         return None
+
     scored, now = [], time.time()
     for cl in group_story_clusters(fresh):
         distinct_sources = len({c["source"] for c in cl})
         max_tier = max(SOURCE_TIERS.get(c["source"], 2) for c in cl)
-        if max_tier < 3 and distinct_sources < 2:
-            continue
-        rep = max(cl, key=lambda c: (SOURCE_TIERS.get(c["source"], 2), c.get("pub_ts", 0), bool(c.get("image"))))
+        rep = max(
+            cl,
+            key=lambda c: (
+                SOURCE_TIERS.get(c["source"], 2),
+                c.get("pub_ts", 0),
+                bool(c.get("image")),
+            ),
+        )
         imp = len(IMPORTANCE_KW.findall(rep.get("title", "") + " " + rep.get("desc", "")))
-        recency = max(0.0, 10.0 - min(max(0.0, (now - float(rep.get("pub_ts") or now)) / 3600.0), 10.0))
-        score = max_tier * 10 + distinct_sources * 8 + min(imp, 5) * 2 + recency + (3 if rep.get("image") else 0)
+        age_h = max(0.0, (now - float(rep.get("pub_ts") or now)) / 3600.0)
+        recency = max(0.0, 10.0 - min(age_h, 10.0))
+        score = (
+            max_tier * 10
+            + distinct_sources * 8
+            + min(imp, 5) * 2
+            + recency
+            + (3 if rep.get("image") else 0)
+        )
         scored.append((score, rep, cl, max_tier, distinct_sources))
+
     if not scored:
         return None
+
     scored.sort(key=lambda x: x[0], reverse=True)
     return scored[0][1], scored[0][2], scored[0][3], scored[0][4], scored[0][0]
 
@@ -2318,7 +2335,7 @@ def try_breaking_news():
     )
     msg = ask_gemini(prompt, temperature=0.6, max_tokens=380, fallback_template=fallback)
     msg = ensure_hashtags(msg, extra_tags)
-    if is_duplicate_caption(msg, strict=True):
+    if is_duplicate_caption(msg, strict=False):
         return False
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
     first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ {BRAND} — {BRAND_TAGLINE}"
