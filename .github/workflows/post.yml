@@ -1,7 +1,6 @@
 name: Auto-Post-Facebook
 
 on:
-  
   workflow_dispatch:
 
 permissions:
