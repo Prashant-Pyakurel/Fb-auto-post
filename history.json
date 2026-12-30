@@ -49,7 +49,13 @@
     "sig_b7ea6c072296dd",
     "news_https://www.bbc.co.uk/sounds/play/p0pwp7q4",
     "title_d4b997b8aee3",
-    "sig_82a83ed7955b65"
+    "sig_82a83ed7955b65",
+    "news_https://www.skysports.com/darts/news/12040/13628595/world-darts-championship-gary-anderson-sweeps-to-victory-against-daryl-gurney-as-andrew-gilding-and-alan-soutar-win-thrillers",
+    "title_60563081ce7d",
+    "sig_cf01d98ffaf6b2",
+    "news_https://www.skysports.com/watch/video/13628664/world-darts-championship-gary-anderson-vs-daryl-gurney-highlights",
+    "title_597518a37db8",
+    "sig_8646c162d7a55a"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -60,7 +66,8 @@
     "Tragic news from Brazil 🕯️💔\n\nBrazilian club Santos have announced the death of goalkeeper Diogenes Vinicius da Silva following a boating accident.\n\nHow are you remembering the young goalkeeper today?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Premier League return on the cards? 🚨👀\n\nDougie Freedman has departed his role at Saudi Arabian side Diriyah amid swirling reports linking him with a comeback to the English top flight.\n\nIs he the right man to shake up your club's dugout?\n\n#PremierLeague #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Massive year ahead! 🚨🌍\n\nThe 2027 calendar features the Women's Football World Cup alongside the first-ever Women's British and Irish Lions tour.\n\nWhich historic event are you most excited to watch?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Reflecting on a massive year in the English Football League! 🎙️⚽\n\nThe latest episode of 72+: The EFL Podcast discusses the greatest EFL story of the year.\n\nWhat was your standout moment from the lower leagues this season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Reflecting on a massive year in the English Football League! 🎙️⚽\n\nThe latest episode of 72+: The EFL Podcast discusses the greatest EFL story of the year.\n\nWhat was your standout moment from the lower leagues this season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Still got it! 🎯\n\nGary Anderson powered into his 11th PDC World Darts Championship quarter-final with a dominant 4-0 victory over Daryl Gurney.\n\nCan the legend go all the way to the title?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -518,12 +525,77 @@
         "what"
       ],
       "ts": 1798646820.0
+    },
+    {
+      "title": "Anderson produces another vintage performance to reach last eight at Worlds",
+      "entities": [
+        "anderson",
+        "daryl gurney",
+        "wednesday",
+        "worlds gary anderson",
+        "pdc world darts championship"
+      ],
+      "tokens": [
+        "final",
+        "victory",
+        "produces",
+        "darts",
+        "performance",
+        "worlds",
+        "eight",
+        "quarter",
+        "gary",
+        "gurney",
+        "reach",
+        "stormed",
+        "11th",
+        "anderson",
+        "vintage",
+        "world",
+        "another",
+        "championship",
+        "wednesday",
+        "daryl",
+        "emphatic",
+        "pdc"
+      ],
+      "ts": 1798649100.0
+    },
+    {
+      "title": "Anderson thrashes Gurney to reach quarter-finals",
+      "entities": [
+        "anderson",
+        "gurney",
+        "gary anderson",
+        "daryl gurney",
+        "highlights",
+        "world darts championship"
+      ],
+      "tokens": [
+        "anderson",
+        "round",
+        "match",
+        "gurney",
+        "fourth",
+        "world",
+        "championship",
+        "finals",
+        "between",
+        "reach",
+        "thrashes",
+        "highlights",
+        "darts",
+        "quarter",
+        "gary",
+        "daryl"
+      ],
+      "ts": 1798648920.0
     }
   ],
-  "last_news_ts": 1798646820.0,
-  "last_post_ts": 1798648347.8770616,
+  "last_news_ts": 1798649100.0,
+  "last_post_ts": 1798650150.0586872,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798648348.3231463,
+  "last_news_post_ts": 1798650150.2881308,
   "standings_snapshot": {},
   "last_token_check": "2026-12-30"
 }
