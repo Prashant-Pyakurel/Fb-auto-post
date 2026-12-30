@@ -106,7 +106,15 @@
     "news_https://www.skysports.com/football/live-blog/12040/12507208/football-latest-news-gossip",
     "title_e7871de8c9df",
     "sig_bbe5ca47db845f",
-    "reel_news_d54b6ed3d5ac6c"
+    "reel_news_d54b6ed3d5ac6c",
+    "star_2026-12-30_robert_lewandowski",
+    "reel_2026-12-30_1798600161",
+    "news_https://www.skysports.com/football/news/12040/13628549/man-utd-and-everton-interested-in-bringing-john-stones-back-to-england-as-doubts-grow-over-lisandro-martinezs-united-future-paper-talk",
+    "title_0de2536a3e53",
+    "sig_82c7ee505a8842",
+    "news_https://news.google.com/rss/articles/CBMikAFBVV95cUxPcTFoTGFJdXVtTHJtQ1FqejdQUXdLWm12MjlWNTVCQjZKdC1ueHpkbXBHNWJsZFRhbFlXUDZpTzU1UThoNzc5ZjRnVnN6OVNyd2FRZlo2ZXlyd3A3X2hneWk0TFhwMkRLOG9McEFZRVJPR0VzY2xOdWxkY1pOekZ2bnZBc0JkQzZfU0w4OVpoQ2E",
+    "title_2ae7089484d7",
+    "sig_89f5eb01dc1aa4"
   ],
   "last_index": 7,
   "recent_captions": [
@@ -143,7 +151,8 @@
     "Injury dodged! 🔵\n\nSky Sports Football reports that Chelsea forward Joao Pedro has avoided a serious knee injury following recent scans.\n\nAre the Blues getting their season back on track?\n\n#Chelsea #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Clearing the air! 🔵\n\nAccording to BBC Football, Chelsea defender Wesley Fofana has apologised to supporters, admitting it was a \"mistake to stay quiet\" after a controversial interview with a YouTuber last month.\n\nDid he bury the chance to make things right with the fanbase?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Time to clear the air! 🚨\n\nAccording to BBC Football, Chelsea defender Wesley Fofana has apologised to supporters, admitting it was a \"mistake to stay quiet\" following a controversial interview with a YouTuber last month.\n\nDid he bury the chance to fix this with the fans?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Costly drama! 🇺🇸\n\nBBC Football reports that Mauricio Pochettino claims the row over Folarin Balogun's World Cup ban being overturned heavily impacted the USA side's elimination.\n\nDid this saga cost them the match?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Costly drama! 🇺🇸\n\nBBC Football reports that Mauricio Pochettino claims the row over Folarin Balogun's World Cup ban being overturned heavily impacted the USA side's elimination.\n\nDid this saga cost them the match?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Transfer talk heating up! 🚨\n\nAccording to Wednesday's newspapers, both Everton and Manchester United are showing keen interest in John Stones.\n\nWould he be a solid signing for your club?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -834,12 +843,63 @@
         "wesley"
       ],
       "ts": 1798553827.0
+    },
+    {
+      "title": "Papers: Everton and Man Utd keen on Stones",
+      "entities": [
+        "wednesday's",
+        "stones the",
+        "papers",
+        "man utd",
+        "everton"
+      ],
+      "tokens": [
+        "transfer",
+        "newspapers",
+        "stories",
+        "stones",
+        "rumours",
+        "utd",
+        "keen",
+        "papers",
+        "wednesday",
+        "man",
+        "top",
+        "everton"
+      ],
+      "ts": 1798587540.0
+    },
+    {
+      "title": "Romano reveals chance of Arsenal, Man Utd hijacking Everton deal for Fernandez - Football365",
+      "entities": [
+        "football365",
+        "football365 romano",
+        "romano",
+        "man utd",
+        "fernandez",
+        "everton"
+      ],
+      "tokens": [
+        "football365",
+        "hijacking",
+        "deal",
+        "arsenal",
+        "utd",
+        "chance",
+        "nbsp",
+        "romano",
+        "reveals",
+        "fernandez",
+        "man",
+        "everton"
+      ],
+      "ts": 1798533790.0
     }
   ],
-  "last_news_ts": 1798553827.0,
-  "last_post_ts": 1798558901.5564122,
-  "last_reel_ts": 0,
-  "last_news_post_ts": 0,
+  "last_news_ts": 1798587540.0,
+  "last_post_ts": 1798600191.0595875,
+  "last_reel_ts": 1798600161.2849746,
+  "last_news_post_ts": 1798600191.4223654,
   "standings_snapshot": {
     "BL1": [
       "Bayer 04 Leverkusen",
