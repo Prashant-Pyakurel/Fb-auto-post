@@ -2552,4 +2552,221 @@ def try_crazy_football():
 def try_weekly_roundup():
     if datetime.now(timezone.utc).weekday() != 6:
         return False
-    week_key = f"weekly_{datetime.now(timezone.utc).strftime('%Y-W
+    week_key = f"weekly_{datetime.now(timezone.utc).strftime('%Y-W%W')}"
+    if week_key in posted or not can_post(NEWS_MIN_GAP):
+        return False
+    titles_text = "; ".join(
+        [m.get("title", "") for m in recent_meta[-10:] if m.get("title")][-8:]
+    ) or "Top league clashes and transfers."
+    prompt = (
+        f"Write a SHORT Sunday WEEK IN REVIEW caption (max 75 words). "
+        f"Topics: {titles_text}. Hook + highlights + question + hashtags. Output ONLY caption."
+    )
+    fallback = (
+        "🗓️ WEEK IN REVIEW\n\nBig league battles, transfer buzz, title races heating up. ⚽🔥"
+        "\n\nYour highlight of the week? 👇"
+    )
+    msg = ask_gemini(prompt, temperature=0.8, max_tokens=450, fallback_template=fallback)
+    msg = ensure_hashtags(msg, ["#WeeklyRoundup", "#TheGoalPost", "#Football"])
+    if is_duplicate_caption(msg, strict=True):
+        posted.append(week_key)
+        return False
+    card = make_photo_card(
+        "THEGOALPOST • WEEK IN REVIEW",
+        "Weekly Football Recap",
+        wrap_text(msg, 55, 3),
+    )
+    if publish_with_images(msg, [(card, "weekly_roundup.png")], source_name=BRAND):
+        posted.append(week_key)
+        return True
+    return False
+
+
+def try_generic_football_update():
+    now = datetime.now(timezone.utc)
+    key = f"update_{now.strftime('%Y-%m-%d')}_{now.hour // 6}"
+    if key in posted:
+        return False
+    fallback = (
+        "⚽ Tactics + mentality win big matches. High press, tempo control, calm under pressure = champions. 🏆"
+        "\n\nFavourite tactical trend? 👇"
+    )
+    prompt = short_caption_prompt(
+        "DAILY FOOTBALL INSIGHT",
+        BRAND,
+        "Daily Football Tactical Insight",
+        "Short insight on tactics/mentality.",
+        "Max 40 words.",
+        max_words=40,
+    )
+    msg = ask_gemini(prompt, temperature=0.8, max_tokens=280, fallback_template=fallback)
+    msg = ensure_hashtags(msg)
+    if is_duplicate_caption(msg, strict=True):
+        posted.append(key)
+        return False
+    card = make_photo_card(
+        "THEGOALPOST • DAILY INSIGHT",
+        "Football Tactical Insight",
+        wrap_text(msg, 55, 3),
+    )
+    if publish_with_images(msg, [(card, "daily_insight.png")], source_name=BRAND):
+        posted.append(key)
+        return True
+    return False
+
+
+def make_comparison_card(n1, t1, g1, a1, img1, n2, t2, g2, a2, img2, league_name):
+    W, H = 1200, 675
+    img = Image.new("RGB", (W, H), NAVY)
+    draw = ImageDraw.Draw(img)
+    big, med, small, tiny = load_fonts()
+    draw.rectangle([0, 0, W, 14], fill=GREEN)
+    draw.text((W / 2, 60), f"{league_name.upper()} • VS"[:45], fill=GREEN, font=small, anchor="mm")
+    draw.text((W - 40, 60), BRAND, fill=WHITE, font=small, anchor="rm")
+    draw.line([(W // 2, 100), (W // 2, H - 100)], fill=(40, 68, 100), width=3)
+    for pimg, pos in ((img1, (80, 110)), (img2, (W - 360, 110))):
+        if not pimg:
+            continue
+        try:
+            p = Image.open(io.BytesIO(pimg)).convert("RGBA")
+            p.thumbnail((280, 280))
+            img.paste(p, pos, p)
+        except Exception:
+            pass
+    draw.text((W // 4, 420), n1[:16], fill=WHITE, font=med, anchor="mm")
+    draw.text((3 * W // 4, 420), n2[:16], fill=WHITE, font=med, anchor="mm")
+    draw.text((W // 4, 470), t1[:18], fill=MUTED, font=tiny, anchor="mm")
+    draw.text((3 * W // 4, 470), t2[:18], fill=MUTED, font=tiny, anchor="mm")
+    draw.text((W // 4, 530), f"⚽ {g1}  🎯 {a1}", fill=GREEN, font=small, anchor="mm")
+    draw.text((3 * W // 4, 530), f"⚽ {g2}  🎯 {a2}", fill=GREEN, font=small, anchor="mm")
+    draw.text((W / 2, H - 30), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
+    return to_png_bytes(img)
+
+
+def try_player_comparison():
+    if not can_post(NEWS_MIN_GAP):
+        return False
+    key = f"compare_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}"
+    if key in posted:
+        return False
+    code = random.choice(["PL", "PD", "BL1", "SA", "FL1"])
+    try:
+        r = requests.get(
+            f"https://api.football-data.org/v4/competitions/{code}/scorers?limit=10",
+            headers={"X-Auth-Token": FOOTBALL_API_KEY},
+            timeout=20,
+        )
+        if r.status_code != 200:
+            return False
+        scorers = r.json().get("scorers", [])
+        if len(scorers) < 2:
+            return False
+        s1, s2 = scorers[0], scorers[1]
+        n1, t1, g1, a1 = s1["player"]["name"], s1["team"]["name"], s1.get("goals", 0), s1.get("assists", 0)
+        n2, t2, g2, a2 = s2["player"]["name"], s2["team"]["name"], s2.get("goals", 0), s2.get("assists", 0)
+        league_name = LEAGUE_NAMES.get(code, code)
+        fallback = f"⚔️ {n1} vs {n2}\n\n{n1}: {g1}G {a1}A\n{n2}: {g2}G {a2}A\n\nWho's ahead? 👇"
+        prompt = short_caption_prompt(
+            "PLAYER COMPARISON",
+            "Football Data",
+            f"{n1} vs {n2}",
+            f"{n1} ({t1}): {g1}G {a1}A. {n2} ({t2}): {g2}G {a2}A in {league_name}.",
+            "Max 50 words.",
+            code,
+            max_words=50,
+        )
+        msg = ask_gemini(prompt, temperature=0.7, max_tokens=350, fallback_template=fallback)
+        msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#TopScorer"])
+        if is_duplicate_caption(msg, strict=True):
+            posted.append(key)
+            return False
+        card = make_comparison_card(
+            n1, t1, g1, a1, get_real_player_image_bytes(n1),
+            n2, t2, g2, a2, get_real_player_image_bytes(n2),
+            league_name,
+        )
+        if publish_with_images(msg, [(card, "compare.png")], source_name="TheSportsDB / Wikimedia"):
+            posted.append(key)
+            return True
+    except Exception as e:
+        print("Player comparison failed:", e)
+    return False
+
+
+def try_debate():
+    if not can_post(NEWS_MIN_GAP):
+        return False
+    key = f"debate_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}"
+    if key in posted:
+        return False
+    topic, question = random.choice(DEBATE_TOPICS)
+    fallback = f"🗣️ {topic}\n{question}\n\nDrop your pick below 👇"
+    prompt = short_caption_prompt(
+        "FAN DEBATE", BRAND, topic, question, "Short debate hook, max 40 words.", max_words=40
+    )
+    msg = ask_gemini(prompt, temperature=0.85, max_tokens=280, fallback_template=fallback)
+    msg = ensure_hashtags(msg, ["#FootballDebate"])
+    if is_duplicate_caption(msg, strict=True):
+        posted.append(key)
+        return False
+    card = make_photo_card("THEGOALPOST • DEBATE", topic, wrap_text(msg, 55, 3))
+    if publish_with_images(msg, [(card, "debate.png")], source_name=BRAND):
+        posted.append(key)
+        return True
+    return False
+
+
+def main():
+    global last_news_post_ts
+    print("=== THEGOALPOST bot starting ===")
+    check_token_expiry()
+    matches = fetch_all_matches(live_only=True)
+    print(f"Matches fetched: {len(matches)}")
+
+    # 1) LIVE MATCH UPDATES
+    try:
+        if try_live_match(matches):
+            print("Live match update posted.")
+    except Exception as e:
+        print("Live match error:", e)
+
+    # 2) REAL MATCH-MOMENT REELS ONLY (max 5/day)
+    try:
+        if try_real_moment_reel(matches):
+            print("Real match moment reel posted.")
+    except Exception as e:
+        print("Real reel error:", e)
+
+    # 3) NEWS / CAPTIONS every ~2 hours
+    if can_post(NEWS_MIN_GAP):
+        news_fns = (
+            try_breaking_news,
+            try_transfer_rumour,
+            try_post_match,
+            try_pre_match,
+            try_interview_attitude,
+            try_tactical_analysis,
+            try_player_spotlight,
+            try_team_performance_xg,
+            try_standings,
+            try_team_stadium_vibe,
+            try_player_comparison,
+            try_debate,
+            try_weekly_roundup,
+        )
+        for fn in news_fns:
+            try:
+                ok = fn(matches) if fn.__code__.co_argcount == 1 else fn()
+                if ok:
+                    last_news_post_ts = time.time()
+                    print(f"✅ News posted by {fn.__name__}")
+                    break
+            except Exception as e:
+                print(f"{fn.__name__} error:", e)
+
+    save_history()
+    print("=== Done ===")
+
+
+if __name__ == "__main__":
+    main()
