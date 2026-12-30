@@ -46,9 +46,9 @@ LIVE_REEL_MIN_GAP = 1800
 
 # ============== MUSIC ==============
 MUSIC_DIR = "music"
-MUSIC_VOLUME_FRAMES = 0.65
-MUSIC_VOLUME_DUCKED = 0.22
-ORIGINAL_AUDIO_VOLUME = 0.85
+MUSIC_VOLUME_FRAMES = 0.90       # music-only reels (clearly audible)
+MUSIC_VOLUME_DUCKED = 0.35       # music mixed with clip audio
+ORIGINAL_AUDIO_VOLUME = 0.75     # original clip crowd/commentary
 
 MUSIC_MAP = {
     "breaking": f"{MUSIC_DIR}/cinematic_dramatic.mp3",
@@ -186,8 +186,9 @@ DEBATE_TOPICS = [
 
 DEFAULT_STATE = {
     "posted": [], "last_index": 0, "recent_captions": [], "recent_meta": [],
-    "last_news_ts": 0, "last_post_ts": 0, "standings_snapshot": {},
-    "last_token_check": "",
+    "last_news_ts": 0, "last_post_ts": 0,
+    "last_reel_ts": 0, "last_news_post_ts": 0,
+    "standings_snapshot": {}, "last_token_check": "",
 }
 
 if os.path.exists(HISTORY_FILE):
@@ -216,6 +217,8 @@ last_news_ts = state.get("last_news_ts", 0)
 last_post_ts = state.get("last_post_ts", 0)
 standings_snapshot = state.get("standings_snapshot", {})
 last_token_check = state.get("last_token_check", "")
+last_reel_ts = state.get("last_reel_ts", 0)
+last_news_post_ts = state.get("last_news_post_ts", 0)
 
 _fb_recent_cache = None
 _rss_cache = None
@@ -223,7 +226,8 @@ _standings_cache = {}
 _coach_cache = {}
 
 def save_history():
-    global posted, last_index, recent_captions, recent_meta, last_news_ts, last_post_ts, standings_snapshot, last_token_check
+    global posted, last_index, recent_captions, recent_meta, last_news_ts, last_post_ts
+    global standings_snapshot, last_token_check, last_reel_ts, last_news_post_ts
     seen = set()
     clean = []
     for item in posted:
@@ -238,6 +242,8 @@ def save_history():
             "posted": posted, "last_index": last_index,
             "recent_captions": recent_captions, "recent_meta": recent_meta,
             "last_news_ts": last_news_ts, "last_post_ts": last_post_ts,
+            "last_reel_ts": last_reel_ts,
+            "last_news_post_ts": last_news_post_ts,
             "standings_snapshot": standings_snapshot,
             "last_token_check": last_token_check,
         }, f, indent=2, ensure_ascii=False)
@@ -246,18 +252,21 @@ def save_history():
 def can_post(min_gap_seconds):
     if os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch":
         return True
-    if not last_post_ts:
+    ref_ts = last_news_post_ts if min_gap_seconds >= 3000 else last_post_ts
+    if not ref_ts:
         return True
-    elapsed = time.time() - float(last_post_ts)
+    elapsed = time.time() - float(ref_ts)
     if elapsed < min_gap_seconds:
-        print(f"Throttled: last post {int(elapsed)}s ago (need {min_gap_seconds}s).")
+        print(f"Throttled: last matching post {int(elapsed)}s ago (need {min_gap_seconds}s).")
         return False
     return True
+
 
 def reels_posted_today():
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     prefix = f"reel_{today}_"
     return sum(1 for x in posted if str(x).startswith(prefix))
+
 
 def can_post_reel(min_gap=REEL_MIN_GAP):
     if reels_posted_today() >= MAX_REELS_PER_DAY:
@@ -265,11 +274,11 @@ def can_post_reel(min_gap=REEL_MIN_GAP):
         return False
     if os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch":
         return True
-    if not last_post_ts:
+    if not last_reel_ts:
         return True
-    elapsed = time.time() - float(last_post_ts)
+    elapsed = time.time() - float(last_reel_ts)
     if elapsed < min_gap:
-        print(f"Reel throttled: last post {int(elapsed)}s ago (need {min_gap}s).")
+        print(f"Reel throttled: last reel {int(elapsed)}s ago (need {min_gap}s).")
         return False
     return True
 
