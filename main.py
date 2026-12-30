@@ -794,11 +794,17 @@ def _enforce_word_cap(message, max_words=90):
 
 
 def publish_with_images(message, images, source_name=None, first_comment=None, enable_rumor_disclaimer=False):
+    global last_post_ts
     message = _enforce_word_cap(message, max_words=90)
     photo_ids = []
+    first_image_bytes = None
+    first_image_name = None
     for img_bytes, fname in images:
         if not img_bytes:
             continue
+        if first_image_bytes is None:
+            first_image_bytes = img_bytes
+            first_image_name = fname
         pid = upload_photo_bytes(img_bytes, fname)
         if pid:
             photo_ids.append(pid)
@@ -807,7 +813,33 @@ def publish_with_images(message, images, source_name=None, first_comment=None, e
     if source_name and "📸" not in message:
         message = message.rstrip() + f"\n\n📸 {source_name}"
     message = message.rstrip() + f"\n⚽ {BRAND} — {BRAND_TAGLINE}"
+
     post_id = publish_post_and_get_id(message, photo_ids if photo_ids else None)
+
+    if not post_id and first_image_bytes:
+        # Fallback: publish directly as a photo post
+        print("Feed publish failed — trying direct /photos fallback...")
+        mime = "image/jpeg" if (first_image_name or "").lower().endswith((".jpg", ".jpeg")) else "image/png"
+        with io.BytesIO(first_image_bytes) as f:
+            res = requests.post(
+                f"https://graph.facebook.com/v21.0/{PAGE_ID}/photos",
+                data={"message": message, "access_token": TOKEN},
+                files={"source": (first_image_name or "post.jpg", f, mime)},
+                timeout=60,
+            )
+        print("Direct photo publish:", res.status_code, res.text[:300])
+        if res.status_code == 200:
+            post_id = res.json().get("id") or res.json().get("post_id")
+            if post_id:
+                recent_captions.append(message)
+                last_post_ts = time.time()
+                _fb_recent_cache = None
+                print("FB post URL: https://facebook.com/" + str(post_id))
+                if first_comment and post_id:
+                    post_first_comment(post_id, first_comment)
+                telegram_notify(f"✅ <b>Posted (photo fallback)</b>\n{message[:250]}")
+                return True
+
     if post_id:
         if first_comment:
             post_first_comment(post_id, first_comment)
