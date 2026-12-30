@@ -675,16 +675,21 @@ def publish_post_and_get_id(message, photo_ids=None):
             payload[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
     res = requests.post(f"https://graph.facebook.com/v21.0/{PAGE_ID}/feed", data=payload, timeout=30)
     print("Publish status:", res.status_code)
-    print("Publish response:", res.text[:300])
+    print("Publish response:", res.text[:500])
     if res.status_code == 200:
         try:
             post_id = res.json().get("id")
         except Exception:
             post_id = None
-        recent_captions.append(message)
-        last_post_ts = time.time()
-        _fb_recent_cache = None
-        return post_id
+        if post_id:
+            recent_captions.append(message)
+            last_post_ts = time.time()
+            _fb_recent_cache = None
+            print("FB post URL: https://facebook.com/" + str(post_id))
+            return post_id
+    err = f"❌ FB publish failed {res.status_code}: {res.text[:300]}"
+    print(err)
+    telegram_notify(err)
     return None
 
 def publish_post(message, photo_ids=None):
