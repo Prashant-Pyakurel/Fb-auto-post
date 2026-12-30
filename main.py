@@ -244,7 +244,7 @@ def save_history():
 
 
 def can_post(min_gap_seconds):
-        if os.environ.get("FORCE_POST", "") == "1":
+    if os.environ.get("FORCE_POST", "") == "1":
         return True
     if min_gap_seconds >= 3000:
         ref_ts = last_news_post_ts
