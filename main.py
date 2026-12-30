@@ -2186,39 +2186,57 @@ def try_live_match(matches):
     live = [m for m in matches if m.get("status") in ("IN_PLAY", "PAUSED", "LIVE")]
     if not live:
         return False
+
+    # European competitions first, then newest
     live.sort(key=lambda m: (m.get("_league_code") in EUROPEAN_CODES, m.get("utcDate", "")), reverse=True)
+
     for m in live:
         hs, as_ = get_match_score(m)
+
+        # Posts ONLY when match status or score changes (goal, HT, 2nd half, etc.)
         state_key = f"live_{m['id']}_{m['status']}_{hs}_{as_}"
-        if state_key in posted or not can_post(LIVE_MIN_GAP):
+        if state_key in posted:
             continue
+
+        # 60s minimum only to prevent accidental double-run in same minute.
+        # News throttle does NOT block live updates.
+        if not can_post(60):
+            continue
+
         detail = fetch_match_detail(m["id"]) or m
         goals = extract_goals_with_assists(detail)
         minute_text = str(detail.get("minute") or m.get("minute") or "")
         if minute_text and not minute_text.endswith("'"):
             minute_text += "'"
+
         home, away = m["homeTeam"]["name"], m["awayTeam"]["name"]
         score_line = f"{hs} - {as_}" if hs is not None and as_ is not None else "LIVE"
         status_label = match_status_label(m["status"])
         comp, code = m.get("_league_name", "Football"), m.get("_league_code")
         goals_line = format_goals_line(goals)
+
         fallback = f"🔴 LIVE: {home} {score_line} {away} ({status_label})\n{goals_line}\n\nWho will win this one? 👇"
         prompt = short_caption_prompt(
             "LIVE MATCH UPDATE", "Football Data",
             f"LIVE: {home} {score_line} {away} | {comp}",
             f"Status: {status_label}. Minute: {minute_text or 'live'}. Score: {score_line}. Goals: {goals_line}.",
-            "Mention exact scorers/assists shown above. Max 40 words.", code, max_words=40,
+            "Mention exact scorers/assists shown above. Max 40 words.",
+            code, max_words=40,
         )
         msg = ask_gemini(prompt, temperature=0.65, max_tokens=350, fallback_template=fallback)
         msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []))
         if is_duplicate_caption(msg, strict=False):
             posted.append(state_key)
             continue
-        images = [(make_match_graphic(comp, home, away, score_line, status_label,
-                                      m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
-                                      "LIVE MATCH UPDATE", goals=goals, minute_text=minute_text), "live_score.png")]
+
+        images = [(make_match_graphic(
+            comp, home, away, score_line, status_label,
+            m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
+            "LIVE MATCH UPDATE", goals=goals, minute_text=minute_text
+        ), "live_score.png")]
         if goals:
             images.append((make_goals_card(home, away, goals, comp), "live_goals.png"))
+
         if publish_with_images(msg, images[:4], source_name=BRAND):
             posted.append(state_key)
             return True
@@ -2227,8 +2245,10 @@ def try_live_match(matches):
 
 
 def try_post_match(matches):
-    if not can_post(NEWS_MIN_GAP):
+    # Prevent double-post in same minute, but do NOT let news gap block post-match summary
+    if not can_post(60):
         return False
+
     now = datetime.now(timezone.utc)
     finished = []
     for m in matches:
@@ -2236,42 +2256,57 @@ def try_post_match(matches):
             continue
         dt = datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00"))
         key = f"post_{m['id']}"
-        if now - timedelta(hours=14) <= dt <= now and key not in posted:
+        # Catch matches finished within last 18 hours
+        if now - timedelta(hours=18) <= dt <= now and key not in posted:
             finished.append((dt, m, key))
+
     if not finished:
         return False
+
     finished.sort(key=lambda x: (x[1].get("_league_code") in EUROPEAN_CODES, x[0].timestamp()), reverse=True)
     _, m, key = finished[0]
+
     detail = fetch_match_detail(m["id"]) or m
     goals = extract_goals_with_assists(detail)
     home, away = m["homeTeam"]["name"], m["awayTeam"]["name"]
     hs, as_ = get_match_score(detail)
     if hs is None or as_ is None:
         return False
+
     code, comp = m.get("_league_code", ""), m.get("_league_name", "League")
     score_line, goals_line = f"{hs} - {as_}", format_goals_line(goals, limit=6)
+
     extra = (
-        f"Goals: {goals_line or 'None'}. Form: {home} {get_local_team_form(matches, home, code)['form']} | "
+        f"Goals: {goals_line or 'None'}. "
+        f"Form: {home} {get_local_team_form(matches, home, code)['form']} | "
         f"{away} {get_local_team_form(matches, away, code)['form']}."
     )
     fallback = f"🏁 FT: {home} {score_line} {away}\n{goals_line}\n\nWhat did you make of the match? 👇"
     prompt = short_caption_prompt(
         "POST-MATCH SUMMARY", "Football Data",
         f"FT: {home} {score_line} {away} | {comp}",
-        f"Full time. Scorers/Assists: {goals_line or 'None'}.", extra + " Max 75 words.", code, max_words=75,
+        f"Full time. Scorers/Assists: {goals_line or 'None'}.",
+        extra + " Max 75 words.", code, max_words=75,
     )
     msg = ask_gemini(prompt, temperature=0.7, max_tokens=500, fallback_template=fallback)
     msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#PostMatch"])
+
     if is_duplicate_caption(msg, strict=True):
+        posted.append(key)
         return False
-    images = [(make_match_graphic(comp, home, away, score_line, "FULL TIME",
-                                  m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
-                                  "Post-Match Summary", goals=goals), "post_score.png")]
+
+    images = [(make_match_graphic(
+        comp, home, away, score_line, "FULL TIME",
+        m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
+        "Post-Match Summary", goals=goals
+    ), "post_score.png")]
     if goals:
         images.append((make_goals_card(home, away, goals, comp), "post_goals.png"))
+
     h2h = get_h2h_matches(matches, home, away, limit=5)
     if h2h:
         images.append((make_h2h_graphic(home, away, h2h, comp), "post_h2h.png"))
+
     if publish_with_images(msg, images[:4], source_name=BRAND):
         posted.append(key)
         return True
@@ -2279,39 +2314,60 @@ def try_post_match(matches):
 
 
 def try_pre_match(matches):
-    if not can_post(NEWS_MIN_GAP):
+    # Prevent double-post in same minute, but do NOT let news gap block pre-match preview
+    if not can_post(60):
         return False
+
     now = datetime.now(timezone.utc)
     upcoming = []
+
     for m in matches:
         if m.get("status") not in ("SCHEDULED", "TIMED") or not m.get("utcDate"):
             continue
         dt = datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00"))
         key = f"pre_{m['id']}"
+        # Preview window: from 2 hours before kickoff until kickoff
         if now <= dt <= now + timedelta(hours=2) and key not in posted:
             upcoming.append((dt, m, key))
+
     if not upcoming:
         return False
+
     upcoming.sort(key=lambda x: (x[1].get("_league_code") in EUROPEAN_CODES, -x[0].timestamp()), reverse=True)
     _, m, key = upcoming[0]
+
     home, away = m["homeTeam"]["name"], m["awayTeam"]["name"]
     code, comp = m.get("_league_code", ""), m.get("_league_name", "League")
+
+    extra = (
+        f"Kickoff UTC: {m.get('utcDate', '')}. "
+        f"Form: {home} {get_local_team_form(matches, home, code)['form']} | "
+        f"{away} {get_local_team_form(matches, away, code)['form']}."
+    )
     fallback = f"⚽ PREVIEW: {home} vs {away}\n\nYour prediction? 👇"
     prompt = short_caption_prompt(
         "PRE-MATCH PREVIEW", "Football Data",
         f"PREVIEW: {home} vs {away} | {comp}",
-        "Kickoff soon. Match upcoming.", "Add 1 bold score prediction. Max 65 words.", code, max_words=65,
+        f"Kickoff in less than 2 hours. Last form: {home} {get_local_team_form(matches, home, code)['form']}, {away} {get_local_team_form(matches, away, code)['form']}.",
+        extra + " Add 1 bold score prediction. Max 65 words.", code, max_words=65,
     )
     msg = ask_gemini(prompt, temperature=0.7, max_tokens=450, fallback_template=fallback)
     msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#MatchPreview"])
+
     if is_duplicate_caption(msg, strict=True):
+        posted.append(key)
         return False
-    images = [(make_match_graphic(comp, home, away, "VS", "PRE-MATCH PREVIEW",
-                                  m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
-                                  "Preview, Prediction & Form"), "pre_match.png")]
+
+    images = [(make_match_graphic(
+        comp, home, away, "VS", "PRE-MATCH PREVIEW",
+        m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
+        "Preview, Prediction & Form"
+    ), "pre_match.png")]
+
     h2h = get_h2h_matches(matches, home, away, limit=5)
     if h2h:
         images.append((make_h2h_graphic(home, away, h2h, comp), "pre_h2h.png"))
+
     if publish_with_images(msg, images[:4], source_name=BRAND):
         posted.append(key)
         return True
@@ -2782,27 +2838,49 @@ def main():
     matches = fetch_all_matches(live_only=True)
     print(f"Matches fetched: {len(matches)}")
 
-    # 1) LIVE MATCH UPDATES
+    match_posted = False
+
+    # 1) LIVE MATCH UPDATE — only on status/score change
     try:
         if try_live_match(matches):
             print("Live match update posted.")
+            match_posted = True
     except Exception as e:
         print("Live match error:", e)
 
-    # 2) REAL MATCH-MOMENT REELS ONLY (max 5/day)
-    try:
-        if try_real_moment_reel(matches):
-            print("Real match moment reel posted.")
-    except Exception as e:
-        print("Real reel error:", e)
+    # 2) POST-MATCH SUMMARY (when FT)
+    if not match_posted:
+        try:
+            if try_post_match(matches):
+                print("Post-match summary posted.")
+                match_posted = True
+                last_news_post_ts = time.time()
+        except Exception as e:
+            print("Post-match error:", e)
 
-    # 3) NEWS / CAPTIONS every ~2 hours
-    if can_post(NEWS_MIN_GAP):
+    # 3) PRE-MATCH PREVIEW (within 2h of kickoff)
+    if not match_posted:
+        try:
+            if try_pre_match(matches):
+                print("Pre-match preview posted.")
+                match_posted = True
+                last_news_post_ts = time.time()
+        except Exception as e:
+            print("Pre-match error:", e)
+
+    # 4) REAL MATCH-MOMENT REEL (max 5/day)
+    if not match_posted:
+        try:
+            if try_real_moment_reel(matches):
+                print("Real match moment reel posted.")
+        except Exception as e:
+            print("Real reel error:", e)
+
+    # 5) TRENDING NEWS every ~25-30 minutes
+    if not match_posted and can_post(NEWS_MIN_GAP):
         news_fns = (
             try_breaking_news,
             try_transfer_rumour,
-            try_post_match,
-            try_pre_match,
             try_interview_attitude,
             try_tactical_analysis,
             try_player_spotlight,
@@ -2815,8 +2893,7 @@ def main():
         )
         for fn in news_fns:
             try:
-                ok = fn(matches) if fn.__code__.co_argcount == 1 else fn()
-                if ok:
+                if fn():
                     last_news_post_ts = time.time()
                     print(f"✅ News posted by {fn.__name__}")
                     break
