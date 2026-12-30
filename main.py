@@ -244,7 +244,7 @@ def save_history():
 
 
 def can_post(min_gap_seconds):
-    if os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch":
+        if os.environ.get("FORCE_POST", "") == "1":
         return True
     if min_gap_seconds >= 3000:
         ref_ts = last_news_post_ts
@@ -269,7 +269,7 @@ def can_post_reel(min_gap=REEL_MIN_GAP):
     if reels_posted_today() >= MAX_REELS_PER_DAY:
         print(f"Reel cap reached: {reels_posted_today()}/{MAX_REELS_PER_DAY} today.")
         return False
-    if os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch":
+        if os.environ.get("FORCE_POST", "") == "1":
         return True
     if not last_reel_ts:
         return True
