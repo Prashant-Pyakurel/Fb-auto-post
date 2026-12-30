@@ -684,7 +684,7 @@ def wrap_text(text, max_chars=34, max_lines=4):
     return lines[:max_lines]
 
 
-def add_bottom_caption_to_image(img_bytes, caption_text, out_width=1920, out_height=1080):
+def add_bottom_caption_to_image(img_bytes, caption_text, out_width=1080, out_height=1350):
     if not img_bytes:
         return img_bytes
     try:
@@ -705,7 +705,7 @@ def add_bottom_caption_to_image(img_bytes, caption_text, out_width=1920, out_hei
             im = im.convert("RGB")
 
         draw = ImageDraw.Draw(im, "RGBA")
-        bar_h = 200
+        bar_h = 230
         draw.rectangle([0, out_height - bar_h, out_width, out_height], fill=(4, 10, 24, 205))
         draw.rectangle([0, out_height - bar_h, 18, out_height], fill=GREEN + (255,))
         try:
@@ -715,7 +715,7 @@ def add_bottom_caption_to_image(img_bytes, caption_text, out_width=1920, out_hei
 
         clean = re.sub(r"\s+", " ", (caption_text or "")).strip()[:110]
         lines = wrap_text(clean, 46, 2)
-        line_h = 62
+        line_h = 56
         total_h = len(lines) * line_h
         cy_start = out_height - bar_h + (bar_h - total_h) // 2 + line_h // 2
         for i, ln in enumerate(lines):
