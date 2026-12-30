@@ -1,12 +1,136 @@
 {
-  "posted": [],
+  "posted": [
+    "news_https://www.bbc.co.uk/sport/football/articles/cw800ygnnkzlo",
+    "title_eacf41962e66",
+    "sig_6197bbf95ba2b7",
+    "news_https://www.bbc.co.uk/sport/football/articles/c90kkgz05eg3o",
+    "title_6dccc8f951ab",
+    "sig_2e00525a07a600",
+    "news_https://www.skysports.com/football/news/12040/13628549/man-utd-and-everton-interested-in-bringing-john-stones-back-to-england-as-doubts-grow-over-lisandro-martinezs-united-future-paper-talk",
+    "title_0de2536a3e53",
+    "sig_82c7ee505a8842",
+    "news_https://news.google.com/rss/articles/CBMimAFBVV95cUxPRGhIbkNGbjdYWTc5bndTdVE3a0xJemtOSngyeDVteHJGYnB2cXJSQ2tGUnRvd1FWMTBuQnN6SlZTd1pEcWJjSmtBNk5vckhQSlNQSzFudlpFUHpCS1ppV2pMM0VfY3g0emFQQTZtQjZlVTZYbnBteG1WamVjSjNua1JOOE9HT1FBWWh2dmhZbVlqbkVjWTFrMg",
+    "title_5cc19a589216",
+    "sig_7e44c59cf6215f"
+  ],
   "last_index": 0,
-  "recent_captions": [],
-  "recent_meta": [],
-  "last_news_ts": 0,
-  "last_post_ts": 0,
+  "recent_captions": [
+    "Transfer rumble! 🚨\n\nEverton and Manchester United are reportedly keen on signing John Stones, according to Wednesday's papers.\n\nWould he improve your defense?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+  ],
+  "recent_meta": [
+    {
+      "title": "Chelsea open to selling Fofana - Wednesday's gossip",
+      "entities": [
+        "everton",
+        "wesley fofana",
+        "wednesday's",
+        "fofana",
+        "manchester united's amad diallo",
+        "espanyol",
+        "roberto fernandez"
+      ],
+      "tokens": [
+        "everton",
+        "fernandez",
+        "sign",
+        "selling",
+        "diallo",
+        "chelsea",
+        "race",
+        "wednesday",
+        "striker",
+        "demand",
+        "amad",
+        "open",
+        "manchester",
+        "united",
+        "wesley",
+        "gossip",
+        "lead",
+        "roberto",
+        "fofana",
+        "espanyol"
+      ],
+      "ts": 1798583574.0
+    },
+    {
+      "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
+      "entities": [
+        "mistake",
+        "youtuber",
+        "wesley fofana",
+        "fofana"
+      ],
+      "tokens": [
+        "chelsea",
+        "mistake",
+        "interview",
+        "month",
+        "defender",
+        "fans",
+        "saying",
+        "fofana",
+        "wesley",
+        "apologises",
+        "controversial",
+        "quiet",
+        "following",
+        "youtuber",
+        "stay"
+      ],
+      "ts": 1798553827.0
+    },
+    {
+      "title": "Papers: Everton and Man Utd keen on Stones",
+      "entities": [
+        "everton",
+        "man utd",
+        "wednesday's",
+        "stones the",
+        "papers"
+      ],
+      "tokens": [
+        "everton",
+        "man",
+        "keen",
+        "wednesday",
+        "stories",
+        "rumours",
+        "newspapers",
+        "top",
+        "transfer",
+        "stones",
+        "utd",
+        "papers"
+      ],
+      "ts": 1798587540.0
+    },
+    {
+      "title": "Chelsea open to selling Fofana - Wednesday's gossip • BCE Football News - b-c-e.us",
+      "entities": [
+        "wednesday's",
+        "fofana",
+        "bce football news"
+      ],
+      "tokens": [
+        "chelsea",
+        "wednesday",
+        "selling",
+        "fofana",
+        "football",
+        "news",
+        "nbsp",
+        "open",
+        "gossip",
+        "bce"
+      ],
+      "ts": 1798572060.0
+    }
+  ],
+  "last_news_ts": 1798587540.0,
+  "last_post_ts": 1798601882.5306368,
   "last_reel_ts": 0,
-  "last_news_post_ts": 0,
+  "last_news_post_ts": 1798601882.9626384,
   "standings_snapshot": {},
-  "last_token_check": ""
+  "last_token_check": "2026-12-30"
 }
