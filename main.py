@@ -472,20 +472,25 @@ def get_gemini_models():
     global _models_cache
     if _models_cache:
         return _models_cache
-    fallback = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash"]
+    fallback = ["gemini-flash-lite-latest", "gemini-2.0-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"]
     try:
         r = requests.get(f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_KEY}", timeout=20)
         if r.status_code == 200:
-            names = [
-                m["name"].split("/")[-1] for m in r.json().get("models", [])
-                if "generateContent" in m.get("supportedGenerationMethods", [])
-                and "gemini" in m["name"]
-                and ("flash" in m["name"] or "pro" in m["name"])
-            ]
-            flash = [n for n in names if "flash" in n]
-            ordered = flash + [n for n in names if n not in flash]
+            names = []
+            for m in r.json().get("models", []):
+                name = m["name"].split("/")[-1]
+                if "generateContent" not in m.get("supportedGenerationMethods", []):
+                    continue
+                if any(bad in name for bad in ("tts", "embedding", "image", "audio", "vision")):
+                    continue
+                if "gemini" in name and ("flash" in name or "pro" in name):
+                    names.append(name)
+            lite = [n for n in names if "lite" in n]
+            flash = [n for n in names if "flash" in n and n not in lite]
+            pro = [n for n in names if "pro" in n]
+            ordered = lite + flash + pro
             if ordered:
-                _models_cache = ordered[:5]
+                _models_cache = ordered[:6]
                 return _models_cache
     except Exception as e:
         print("Model list fetch failed:", e)
