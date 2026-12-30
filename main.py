@@ -1943,6 +1943,103 @@ def get_highlight_video_url(date_str):
     return None
 
 
+def get_scorebat_highlights():
+    try:
+        r = requests.get("https://www.scorebat.com/video-api/v3/", headers={"User-Agent": "Mozilla/5.0"}, timeout=25)
+        if r.status_code != 200:
+            return []
+        data = r.json().get("response") or []
+        out = []
+        for item in data:
+            title = item.get("title", "")
+            date = item.get("date", "")
+            for v in (item.get("videos") or []):
+                embed = v.get("embed", "")
+                mp4_m = re.search(r'https?://[^"\'\s<>]+\.mp4[^"\'\s<>]*', embed)
+                src_m = re.search(r'src=["\']([^"\']+)["\']', embed)
+                out.append({
+                    "title": title,
+                    "date": date,
+                    "competition": item.get("competition", ""),
+                    "mp4": mp4_m.group(0) if mp4_m else None,
+                    "src": src_m.group(1) if src_m else None,
+                    "embed": embed,
+                })
+        return out
+    except Exception as e:
+        print("ScoreBat fetch failed:", e)
+        return []
+
+
+def download_direct_mp4(url, out_path):
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=60, stream=True)
+        if r.status_code != 200:
+            return None
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        with open(out_path, "wb") as f:
+            for chunk in r.iter_content(chunk_size=65536):
+                if chunk:
+                    f.write(chunk)
+        if os.path.exists(out_path) and os.path.getsize(out_path) > 50000:
+            return out_path
+    except Exception as e:
+        print("Direct mp4 download failed:", e)
+    return None
+
+
+def extract_mp4_from_embed_page(url):
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25)
+        if r.status_code != 200:
+            return None
+        m = re.search(r'https?://[^"\'\s<>]+\.mp4[^"\'\s<>]*', r.text)
+        if m:
+            return m.group(0)
+        m2 = re.search(r'["\'](https?://[^"\']+?\.m3u8[^"\']*)["\']', r.text)
+        if m2:
+            return m2.group(1)
+    except Exception as e:
+        print("Embed extract failed:", e)
+    return None
+
+
+def get_thesportsdb_recent_highlight():
+    for days_back in range(0, 5):
+        d = (datetime.now(timezone.utc) - timedelta(days=days_back)).strftime("%Y-%m-%d")
+        hl = get_highlight_video_url(d)
+        if hl:
+            hl["date"] = d
+            return hl
+    return None
+
+
+def download_youtube_clip_robust(url, out_path, max_seconds=15):
+    clients = ["android_vr,web_safari,ios", "android,web", "tv"]
+    for client in clients:
+        try:
+            cmd = [
+                "yt-dlp",
+                "-f", "best[height<=1080][ext=mp4]/best[height<=1080]/best",
+                "--download-sections", "*10-25",
+                "--force-keyframes-at-cuts",
+                "--no-playlist",
+                "--extractor-args", f"youtube:player_client={client}",
+                "--user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+                "-o", out_path,
+                url,
+            ]
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+            if res.returncode == 0:
+                base, folder = os.path.splitext(os.path.basename(out_path))[0], os.path.dirname(out_path)
+                for f in os.listdir(folder):
+                    if f.startswith(base) and f.endswith(".mp4"):
+                        return os.path.join(folder, f)
+        except Exception as e:
+            print("yt-dlp client failed:", client, e)
+    return None
+
+
 def download_youtube_clip(url, out_path, max_seconds=15):
     try:
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
@@ -2105,35 +2202,74 @@ def try_reel_live_match(matches):
     return False
 
 
-def try_highlight_reel(matches=None):
+def try_real_moment_reel(matches=None):
     if not can_post_reel(REEL_MIN_GAP):
         return False
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    yesterday = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
-    hl = get_highlight_video_url(today) or get_highlight_video_url(yesterday)
-    if not hl:
-        print("No highlight video available right now.")
-        return False
-    key = f"hl_{normalize_text(hl['title'])[:50]}_{today}"
-    if key in posted:
-        return False
-    got = download_youtube_clip(hl["url"], "/tmp/hl_clip.mp4", max_seconds=15)
+
+    clip_path = "/tmp/real_clip.mp4"
+    got = None
+    title = "Football Highlights"
+    home = ""
+    away = ""
+    score = ""
+
+    # 1) Try ScoreBat latest real clips
+    sb = get_scorebat_highlights()
+    for item in sb[:10]:
+        if item.get("mp4"):
+            got = download_direct_mp4(item["mp4"], clip_path)
+            if got:
+                title = item.get("title") or title
+                break
+        if item.get("src"):
+            mp4_url = extract_mp4_from_embed_page(item["src"])
+            if mp4_url:
+                got = download_direct_mp4(mp4_url, clip_path)
+                if got:
+                    title = item.get("title") or title
+                    break
+            got = download_youtube_clip_robust(item["src"], clip_path, 15)
+            if got:
+                title = item.get("title") or title
+                break
+
+    # 2) Try TheSportsDB last 5 days YouTube highlights
     if not got:
+        hl = get_thesportsdb_recent_highlight()
+        if hl:
+            title = hl.get("title", title)
+            home = hl.get("home", "")
+            away = hl.get("away", "")
+            score = hl.get("score", "")
+            got = download_youtube_clip_robust(hl["url"], clip_path, 15)
+
+    if not got:
+        print("No real match clip available — skipping reel (no fake text reel).")
         return False
-    low = hl["title"].lower()
+
+    key = f"realreel_{normalize_text(title)[:60]}_{datetime.now(timezone.utc).strftime('%Y-%m-%d_%H')}"
+    if key in posted:
+        print("Real reel already posted for this title this hour.")
+        return False
+
+    low = title.lower()
     music = MUSIC_MAP.get("goal") if ("goal" in low or "highlights" in low) else MUSIC_MAP.get("matchday")
-    out_path = "/tmp/reel_highlight.mp4"
+    out_path = "/tmp/reel_real_moment.mp4"
     if not make_vertical_clip_reel(got, out_path, music_path=music, max_seconds=12):
         return False
-    desc = f"🔥 {hl['title']}\n{hl['home']} {hl['score']} {hl['away']}\n\nWhat was the moment of the match? 👇"
+
+    desc = f"🔥 {title}\n"
+    if home and away:
+        desc += f"{home} {score} {away}\n"
+    desc += "\nWhat was the moment of the match? 👇"
     desc = ensure_hashtags(desc, ["#Highlights", "#Football"]) + f"\n{BRAND} — {BRAND_TAGLINE}"
+
     if upload_reel_to_facebook(out_path, desc):
         posted.append(key)
         register_reel_post()
-        telegram_notify(f"🎬 <b>Highlight Reel posted</b>\n{hl['title']}")
+        telegram_notify(f"🎬 <b>Real Match Reel posted</b>\n{title}")
         return True
     return False
-
 
 def try_global_star_spotlight():
     if not can_post_reel(REEL_MIN_GAP):
