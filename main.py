@@ -57,16 +57,6 @@ MUSIC_MAP = {
     "default":  f"{MUSIC_DIR}/football_energetic.mp3",
 }
 
-AUDIO_PROFILE_TO_MUSIC = {
-    "match": "matchday",
-    "star": "star",
-    "goal": "goal",
-    "breaking": "breaking",
-    "transfer": "transfer",
-    "analysis": "analysis",
-    "default": "default",
-}
-
 LEAGUE_CODES = ["CL", "EL", "PL", "PD", "BL1", "SA", "FL1", "DED", "PPL"]
 
 LEAGUE_NAMES = {
@@ -91,7 +81,6 @@ EUROPEAN_CODES = {"CL", "EL"}
 NEWS_FEEDS = [
     ("BBC Football", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports Football", "https://www.skysports.com/rss/12040"),
-    ("ESPN Soccer", "https://www.espn.com/espn/rss/soccer/news"),
     ("Football Italia", "https://www.football-italia.net/feed"),
     ("Football España", "https://www.football-espana.net/feed"),
     ("Google News Transfers", "https://news.google.com/rss/search?q=football+transfer+news+when:2d&hl=en-US&gl=US&ceid=US:en"),
@@ -104,10 +93,10 @@ ANALYSIS_FEEDS = [
 ]
 
 SOURCE_TIERS = {
-    "BBC Football": 5, "Sky Sports Football": 5, "The Guardian Football": 5,
-    "ESPN Soccer": 4, "Premier League Official": 5, "Bundesliga Official": 5,
-    "Football Italia": 3, "Football España": 3, "Get French Football News": 3,
+    "BBC Football": 5, "Sky Sports Football": 5,
+    "Football Italia": 3, "Football España": 3,
     "Google News Transfers": 1, "Google News Fabrizio Romano": 2,
+    "Google News Football": 2,
 }
 
 TOP_CLUB_TAGS = {
@@ -158,12 +147,6 @@ BANNED_PHRASES = (
     "it's worth noting", "without a doubt", "picture this",
     "in a stunning turn", "the beautiful game", "unbelievable scenes",
 )
-
-GLOBAL_STARS = [
-    "Lionel Messi", "Cristiano Ronaldo", "Kylian Mbappe", "Erling Haaland",
-    "Mohamed Salah", "Vinicius Junior", "Jude Bellingham", "Lamine Yamal",
-    "Neymar", "Harry Kane", "Robert Lewandowski", "Victor Osimhen",
-]
 
 DEBATE_TOPICS = [
     ("Who is the GOAT?", "Lionel Messi or Cristiano Ronaldo? 🐐"),
@@ -216,6 +199,7 @@ _fb_recent_cache = None
 _rss_cache = None
 _standings_cache = {}
 _coach_cache = {}
+_models_cache = None
 
 
 def save_history():
@@ -269,7 +253,7 @@ def can_post_reel(min_gap=REEL_MIN_GAP):
     if reels_posted_today() >= MAX_REELS_PER_DAY:
         print(f"Reel cap reached: {reels_posted_today()}/{MAX_REELS_PER_DAY} today.")
         return False
-        if os.environ.get("FORCE_POST", "") == "1":
+    if os.environ.get("FORCE_POST", "") == "1":
         return True
     if not last_reel_ts:
         return True
@@ -461,9 +445,6 @@ def _clean_caption(text):
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
-
-
-_models_cache = None
 
 
 def get_gemini_models():
@@ -820,7 +801,6 @@ def publish_with_images(message, images, source_name=None, first_comment=None, e
     post_id = publish_post_and_get_id(message, photo_ids if photo_ids else None)
 
     if not post_id and first_image_bytes:
-        # Fallback: publish directly as a photo post
         print("Feed publish failed — trying direct /photos fallback...")
         mime = "image/jpeg" if (first_image_name or "").lower().endswith((".jpg", ".jpeg")) else "image/png"
         with io.BytesIO(first_image_bytes) as f:
@@ -850,33 +830,6 @@ def publish_with_images(message, images, source_name=None, first_comment=None, e
         return True
     return False
 
-
-def get_article_images(chosen, entity_queries=None):
-    images = []
-    credits = []
-    caption_line = (chosen.get("title") or "").strip()[:90]
-    raw_article = download_image_bytes(chosen.get("image"))
-    if not raw_article and chosen.get("link"):
-        og = fetch_og_image(chosen["link"])
-        raw_article = download_image_bytes(og)
-    hd_article = photo_to_jpeg_bytes(raw_article)
-    if hd_article:
-        hd_article = add_bottom_caption_to_image(hd_article, caption_line)
-        images.append((hd_article, "article_photo.jpg"))
-        credits.append(chosen.get("source", "RSS"))
-    if not images and entity_queries:
-        for q in entity_queries[:2]:
-            pimg = get_real_player_image_bytes(q)
-            if pimg:
-                pimg = add_bottom_caption_to_image(pimg, caption_line)
-                images.append((pimg, "entity_player.jpg"))
-                credits.append("TheSportsDB / Wikimedia")
-    if not images:
-        card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 2), label="FOOTBALL NEWS")
-        images.append((card, "news_card.png"))
-        credits.append(BRAND)
-    return images, " / ".join(sorted(set(credits)))
-    # ================= PART 2: HELPERS, GRAPHICS, REELS, POSTS, MAIN =================
 
 def sportsdb_hd(url):
     if not url or "thesportsdb.com" not in url:
@@ -1769,149 +1722,34 @@ HARD RULES:
 7. Output ONLY the caption body."""
 
 
-# ---------------- REELS ----------------
-
-def paste_watermark(img, max_size=180, margin=30):
-    if not os.path.exists(LOGO_PATH):
-        return img
-    try:
-        logo = Image.open(LOGO_PATH).convert("RGBA")
-        logo.thumbnail((max_size, max_size), Image.Resampling.LANCZOS)
-        img.paste(logo, (img.size[0] - logo.width - margin, margin), logo)
-    except Exception as e:
-        print("Watermark failed:", e)
-    return img
-
-
-def make_vertical_frame(photo_bytes, title, subtitle, accent=None):
-    W, H = 1080, 1920
-    img = Image.new("RGB", (W, H), NAVY)
-    if photo_bytes:
-        try:
-            bg = ImageOps.fit(Image.open(io.BytesIO(photo_bytes)).convert("RGB"), (W, H), method=Image.Resampling.LANCZOS)
-            img = Image.alpha_composite(bg.convert("RGBA"), Image.new("RGBA", (W, H), (4, 10, 24, 175))).convert("RGB")
-        except Exception:
-            pass
-    draw = ImageDraw.Draw(img)
-    try:
-        big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 96)
-        med = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 62)
-        small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 42)
-    except Exception:
-        f = ImageFont.load_default()
-        big = med = small = f
-    draw.rectangle([0, 0, W, 30], fill=GREEN)
-    draw.text((W / 2, 90), BRAND, fill=WHITE, font=med, anchor="mm")
-    draw.text((W / 2, 150), BRAND_TAGLINE, fill=GREEN, font=small, anchor="mm")
-    y = H // 2 - 120
-    for ln in wrap_text(title, 22, 4):
-        draw.text((W / 2, y), ln, fill=WHITE, font=big, anchor="mm")
-        y += 110
-    y += 40
-    for ln in wrap_text(subtitle, 34, 3):
-        draw.text((W / 2, y), ln, fill=accent or GREEN, font=med, anchor="mm")
-        y += 80
-    draw.rectangle([0, H - 30, W, H], fill=GREEN)
-    draw.text((W / 2, H - 90), "⚽ Follow for more", fill=WHITE, font=small, anchor="mm")
-    draw.text((W / 2, H - 160), BRAND_FOOTER, fill=MUTED, font=small, anchor="mm")
-    return to_png_bytes(paste_watermark(img))
+def get_article_images(chosen, entity_queries=None):
+    images = []
+    credits = []
+    caption_line = (chosen.get("title") or "").strip()[:90]
+    raw_article = download_image_bytes(chosen.get("image"))
+    if not raw_article and chosen.get("link"):
+        og = fetch_og_image(chosen["link"])
+        raw_article = download_image_bytes(og)
+    hd_article = photo_to_jpeg_bytes(raw_article)
+    if hd_article:
+        hd_article = add_bottom_caption_to_image(hd_article, caption_line)
+        images.append((hd_article, "article_photo.jpg"))
+        credits.append(chosen.get("source", "RSS"))
+    if not images and entity_queries:
+        for q in entity_queries[:2]:
+            pimg = get_real_player_image_bytes(q)
+            if pimg:
+                pimg = add_bottom_caption_to_image(pimg, caption_line)
+                images.append((pimg, "entity_player.jpg"))
+                credits.append("TheSportsDB / Wikimedia")
+    if not images:
+        card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 2), label="FOOTBALL NEWS")
+        images.append((card, "news_card.png"))
+        credits.append(BRAND)
+    return images, " / ".join(sorted(set(credits)))
 
 
-def make_vertical_match_frame(comp, home, away, score_line, status_label, home_crest, away_crest, goals=None):
-    W, H = 1080, 1920
-    img = Image.new("RGB", (W, H), NAVY)
-    draw = ImageDraw.Draw(img)
-    draw_pitch_lines(draw, W, H)
-    try:
-        big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 130)
-        med = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 68)
-        small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 48)
-        tiny = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
-    except Exception:
-        f = ImageFont.load_default()
-        big = med = small = tiny = f
-    draw.rectangle([0, 0, W, 30], fill=GREEN)
-    draw.text((W / 2, 100), BRAND, fill=WHITE, font=med, anchor="mm")
-    draw.text((W / 2, 170), comp.upper()[:40], fill=GREEN, font=small, anchor="mm")
-    draw.text((W / 2, 640), score_line, fill=WHITE, font=big, anchor="mm")
-    draw.text((W / 2, 760), status_label, fill=GREEN, font=med, anchor="mm")
-    draw.text((270, 980), home[:14], fill=WHITE, font=small, anchor="mm")
-    draw.text((W - 270, 980), away[:14], fill=WHITE, font=small, anchor="mm")
-    for url, pos in ((home_crest, (180, 700)), (away_crest, (W - 360, 700))):
-        if not url:
-            continue
-        try:
-            r = requests.get(url, timeout=15)
-            r.raise_for_status()
-            c = Image.open(io.BytesIO(r.content)).convert("RGBA")
-            c.thumbnail((180, 180))
-            img.paste(c, pos, c)
-        except Exception:
-            pass
-    gl = format_goals_line(goals or [], limit=3)
-    if gl:
-        for i, ln in enumerate(wrap_text(gl, 36, 3)):
-            draw.text((W / 2, 1180 + i * 55), ln, fill=WHITE, font=tiny, anchor="mm")
-    draw.rectangle([0, H - 30, W, H], fill=GREEN)
-    draw.text((W / 2, H - 90), "⚽ Follow for more", fill=WHITE, font=small, anchor="mm")
-    draw.text((W / 2, H - 160), BRAND_FOOTER, fill=MUTED, font=small, anchor="mm")
-    return to_png_bytes(paste_watermark(img))
-
-
-def build_reel_video(frame_bytes_list, out_path, per_frame_sec=3, audio_profile="match", music_path=None):
-    try:
-        tmp_dir = "/tmp/reel_frames"
-        os.makedirs(tmp_dir, exist_ok=True)
-        frame_files = []
-        for i, fb in enumerate(frame_bytes_list):
-            p = os.path.join(tmp_dir, f"f{i}.png")
-            with open(p, "wb") as f:
-                f.write(fb)
-            frame_files.append(p)
-        if not frame_files:
-            return False
-        n = len(frame_files)
-        total_dur = n * per_frame_sec
-        if music_path is None:
-            music_path = MUSIC_MAP.get(AUDIO_PROFILE_TO_MUSIC.get(audio_profile, "default"))
-        use_music = bool(music_path) and os.path.exists(music_path)
-        print(f"Reel audio: {'music -> ' + music_path if use_music else 'synthetic fallback'}")
-        cmd = ["ffmpeg", "-y"]
-        for p in frame_files:
-            cmd += ["-loop", "1", "-t", str(per_frame_sec), "-i", p]
-        if use_music:
-            cmd += ["-stream_loop", "-1", "-i", music_path]
-        else:
-            cmd += ["-f", "lavfi", "-i", f"anoisesrc=color=pink:amplitude=0.05:duration={total_dur}"]
-            cmd += ["-f", "lavfi", "-i", f"sine=frequency=90:duration={total_dur}"]
-            cmd += ["-f", "lavfi", "-i", f"sine=frequency=180:duration={total_dur}"]
-        concat_inputs = "".join([f"[{i}:v]" for i in range(n)])
-        fade_out_start = max(0.0, total_dur - 0.8)
-        if use_music:
-            filter_complex = (
-                f"{concat_inputs}concat=n={n}:v=1:a=0,fps=30,format=yuv420p[v];"
-                f"[{n}:a]volume={MUSIC_VOLUME_FRAMES},afade=t=in:st=0:d=0.5,"
-                f"afade=t=out:st={fade_out_start}:d=0.8[aout]"
-            )
-        else:
-            filter_complex = (
-                f"{concat_inputs}concat=n={n}:v=1:a=0,fps=30,format=yuv420p[v];"
-                f"[{n}:a]volume=0.4[n1];[{n+1}:a]volume=0.16[a1];[{n+2}:a]volume=0.08[a2];"
-                f"[n1][a1][a2]amix=inputs=3:duration=longest,lowpass=f=1200,"
-                f"afade=t=in:st=0:d=0.5,afade=t=out:st={fade_out_start}:d=0.8[aout]"
-            )
-        cmd += ["-filter_complex", filter_complex, "-map", "[v]", "-map", "[aout]"]
-        cmd += ["-c:v", "libx264", "-preset", "fast", "-crf", "22", "-r", "30"]
-        cmd += ["-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-shortest", "-movflags", "+faststart", out_path]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
-        if res.returncode != 0:
-            print("ffmpeg failed:", res.stderr[-500:])
-            return False
-        return os.path.exists(out_path) and os.path.getsize(out_path) > 10000
-    except Exception as e:
-        print("Reel build failed:", e)
-        return False
-
+# ---------------- REELS (REAL MATCH MOMENTS ONLY) ----------------
 
 def has_audio_stream(path):
     try:
@@ -1948,10 +1786,20 @@ def get_highlight_video_url(date_str):
 
 def get_scorebat_highlights():
     try:
-        r = requests.get("https://www.scorebat.com/video-api/v3/", headers={"User-Agent": "Mozilla/5.0"}, timeout=25)
+        r = requests.get(
+            "https://www.scorebat.com/video-api/v3/",
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122.0 Safari/537.36",
+                "Accept": "application/json",
+                "Referer": "https://www.scorebat.com/",
+            },
+            timeout=25,
+        )
+        print("ScoreBat status:", r.status_code)
         if r.status_code != 200:
             return []
         data = r.json().get("response") or []
+        print("ScoreBat items:", len(data))
         out = []
         for item in data:
             title = item.get("title", "")
@@ -1959,12 +1807,13 @@ def get_scorebat_highlights():
             for v in (item.get("videos") or []):
                 embed = v.get("embed", "")
                 mp4_m = re.search(r'https?://[^"\'\s<>]+\.mp4[^"\'\s<>]*', embed)
+                m3u8_m = re.search(r'https?://[^"\'\s<>]+\.m3u8[^"\'\s<>]*', embed)
                 src_m = re.search(r'src=["\']([^"\']+)["\']', embed)
                 out.append({
                     "title": title,
                     "date": date,
                     "competition": item.get("competition", ""),
-                    "mp4": mp4_m.group(0) if mp4_m else None,
+                    "mp4": mp4_m.group(0) if mp4_m else (m3u8_m.group(0) if m3u8_m else None),
                     "src": src_m.group(1) if src_m else None,
                     "embed": embed,
                 })
@@ -1976,16 +1825,29 @@ def get_scorebat_highlights():
 
 def download_direct_mp4(url, out_path):
     try:
-        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=60, stream=True)
-        if r.status_code != 200:
-            return None
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122.0 Safari/537.36",
+            "Referer": "https://www.scorebat.com/",
+        }
+        if ".m3u8" in url:
+            cmd = ["ffmpeg", "-y", "-headers", "Referer: https://www.scorebat.com/\r\n", "-i", url, "-t", "15", "-c", "copy", out_path]
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            if res.returncode == 0 and os.path.exists(out_path) and os.path.getsize(out_path) > 50000:
+                return out_path
+            print("m3u8 failed:", res.stderr[-300:])
+            return None
+        r = requests.get(url, headers=headers, timeout=60, stream=True)
+        if r.status_code != 200:
+            print("Direct mp4 status:", r.status_code)
+            return None
         with open(out_path, "wb") as f:
             for chunk in r.iter_content(chunk_size=65536):
                 if chunk:
                     f.write(chunk)
         if os.path.exists(out_path) and os.path.getsize(out_path) > 50000:
             return out_path
+        print("Direct mp4 too small")
     except Exception as e:
         print("Direct mp4 download failed:", e)
     return None
@@ -1993,15 +1855,25 @@ def download_direct_mp4(url, out_path):
 
 def extract_mp4_from_embed_page(url):
     try:
-        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25)
+        if url.startswith("//"):
+            url = "https:" + url
+        r = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.scorebat.com/"},
+            timeout=25,
+        )
         if r.status_code != 200:
             return None
-        m = re.search(r'https?://[^"\'\s<>]+\.mp4[^"\'\s<>]*', r.text)
+        html = r.text
+        m = re.search(r'https?://[^"\'\s<>]+\.mp4[^"\'\s<>]*', html)
         if m:
             return m.group(0)
-        m2 = re.search(r'["\'](https?://[^"\']+?\.m3u8[^"\']*)["\']', r.text)
+        m2 = re.search(r'["\'](https?://[^"\']+?\.m3u8[^"\']*)["\']', html)
         if m2:
             return m2.group(1)
+        m3 = re.search(r'<video[^>]+src=["\']([^"\']+)["\']', html, re.I)
+        if m3:
+            return m3.group(1)
     except Exception as e:
         print("Embed extract failed:", e)
     return None
@@ -2017,6 +1889,43 @@ def get_thesportsdb_recent_highlight():
     return None
 
 
+def get_youtube_video_id(url):
+    m = re.search(r'(?:v=|youtu\.be/|embed/|shorts/)([A-Za-z0-9_-]{11})', url or "")
+    return m.group(1) if m else None
+
+
+def download_from_piped(video_id, out_path):
+    instances = [
+        "https://pipedapi.kavin.rocks",
+        "https://pipedapi.adminforge.de",
+        "https://pipedapi.leptons.xyz",
+    ]
+    headers = {"User-Agent": "Mozilla/5.0"}
+    for base in instances:
+        try:
+            r = requests.get(f"{base}/streams/{video_id}", headers=headers, timeout=25)
+            if r.status_code != 200:
+                continue
+            data = r.json()
+            streams = data.get("videoStreams") or []
+            candidates = [s for s in streams if "video/mp4" in (s.get("mimeType") or "") and (s.get("height") or 0) <= 1080]
+            if not candidates:
+                candidates = streams
+            if not candidates:
+                continue
+            candidates.sort(key=lambda s: (s.get("videoOnly") is False, s.get("height") or 0), reverse=True)
+            url = candidates[0].get("url")
+            if not url:
+                continue
+            got = download_direct_mp4(url, out_path)
+            if got:
+                print("Downloaded via Piped:", base)
+                return got
+        except Exception as e:
+            print("Piped failed:", base, e)
+    return None
+
+
 def download_youtube_clip_robust(url, out_path, max_seconds=15):
     clients = ["android_vr,web_safari,ios", "android,web", "tv"]
     for client in clients:
@@ -2028,7 +1937,7 @@ def download_youtube_clip_robust(url, out_path, max_seconds=15):
                 "--force-keyframes-at-cuts",
                 "--no-playlist",
                 "--extractor-args", f"youtube:player_client={client}",
-                "--user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+                "--user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122.0 Safari/537.36",
                 "-o", out_path,
                 url,
             ]
@@ -2039,36 +1948,13 @@ def download_youtube_clip_robust(url, out_path, max_seconds=15):
                     if f.startswith(base) and f.endswith(".mp4"):
                         return os.path.join(folder, f)
         except Exception as e:
-            print("yt-dlp client failed:", client, e)
+            print("yt-dlp failed:", client, e)
+
+    vid = get_youtube_video_id(url)
+    if vid:
+        print("Trying Piped fallback for", vid)
+        return download_from_piped(vid, out_path)
     return None
-
-
-def download_youtube_clip(url, out_path, max_seconds=15):
-    try:
-        os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        cmd = [
-            "yt-dlp",
-            "-f", "best[height<=1080][ext=mp4]/best[height<=1080]/best",
-            "--download-sections", "*8-23",
-            "--force-keyframes-at-cuts",
-            "--no-playlist",
-            "--extractor-args", "youtube:player_client=android,web_safari",
-            "--user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-            "-o", out_path,
-            url,
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
-        if res.returncode != 0:
-            print("yt-dlp failed:", res.stderr[-400:])
-            return None
-        base, folder = os.path.splitext(os.path.basename(out_path))[0], os.path.dirname(out_path)
-        for f in os.listdir(folder):
-            if f.startswith(base) and f.endswith(".mp4"):
-                return os.path.join(folder, f)
-        return out_path if os.path.exists(out_path) else None
-    except Exception as e:
-        print("YouTube clip failed:", e)
-        return None
 
 
 def make_vertical_clip_reel(clip_path, out_path, music_path=None, max_seconds=12):
@@ -2167,44 +2053,6 @@ def register_reel_post():
     last_reel_ts = last_post_ts
 
 
-def try_reel_live_match(matches):
-    if not can_post_reel(REEL_MIN_GAP):
-        return False
-    live = [m for m in matches if m.get("status") in ("IN_PLAY", "PAUSED", "LIVE")]
-    if not live:
-        return False
-    live.sort(key=lambda m: (m.get("_league_code") in EUROPEAN_CODES, m.get("utcDate", "")), reverse=True)
-    m = live[0]
-    hs, as_ = get_match_score(m)
-    key = f"reel_live_{m['id']}_{m['status']}_{hs}_{as_}"
-    if key in posted:
-        return False
-    detail = fetch_match_detail(m["id"])
-    goals = extract_goals_with_assists(detail if detail else m)
-    home, away = m["homeTeam"]["name"], m["awayTeam"]["name"]
-    score_line = f"{hs} - {as_}" if hs is not None and as_ is not None else "LIVE"
-    comp, status_label = m.get("_league_name", "Football"), match_status_label(m["status"])
-    code, goal_text = m.get("_league_code"), format_goals_line(goals, limit=3)
-    reel_desc = f"🔴 LIVE: {home} {score_line} {away}\n{goal_text}\nFollow {BRAND} for live football! ⚽"
-    reel_desc = ensure_hashtags(reel_desc, LEAGUE_TAGS.get(code, [])) + f"\n{BRAND} — {BRAND_TAGLINE}"
-    frames = [
-        make_vertical_match_frame(comp, home, away, score_line, status_label,
-                                  m["homeTeam"].get("crest"), m["awayTeam"].get("crest"), goals)
-    ]
-    if goals:
-        frames.append(make_vertical_frame(None, "⚽ GOALS", goal_text or "", accent=GREEN))
-    frames.append(make_vertical_frame(None, "Who wins this one?", f"{home} vs {away}", accent=YELLOW))
-    out = "/tmp/reel_live.mp4"
-    if not build_reel_video(frames, out, per_frame_sec=3, audio_profile="match"):
-        return False
-    if upload_reel_to_facebook(out, reel_desc):
-        posted.append(key)
-        register_reel_post()
-        telegram_notify(f"🎬 <b>Live Reel posted</b>\n{home} {score_line} {away}")
-        return True
-    return False
-
-
 def try_real_moment_reel(matches=None):
     if not can_post_reel(REEL_MIN_GAP):
         return False
@@ -2216,7 +2064,6 @@ def try_real_moment_reel(matches=None):
     away = ""
     score = ""
 
-    # 1) Try ScoreBat latest real clips
     sb = get_scorebat_highlights()
     for item in sb[:10]:
         if item.get("mp4"):
@@ -2236,7 +2083,6 @@ def try_real_moment_reel(matches=None):
                 title = item.get("title") or title
                 break
 
-    # 2) Try TheSportsDB last 5 days YouTube highlights
     if not got:
         hl = get_thesportsdb_recent_highlight()
         if hl:
@@ -2271,51 +2117,6 @@ def try_real_moment_reel(matches=None):
         posted.append(key)
         register_reel_post()
         telegram_notify(f"🎬 <b>Real Match Reel posted</b>\n{title}")
-        return True
-    return False
-
-def try_global_star_spotlight():
-    if not can_post_reel(REEL_MIN_GAP):
-        return False
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    if sum(1 for k in posted[-80:] if k.startswith(f"star_{today}")) >= 1:
-        return False
-    star = random.choice(GLOBAL_STARS)
-    photo = get_real_player_image_bytes(star)
-    club_hint = ""
-    try:
-        _, pinfo = get_real_player_photo(star)
-        if pinfo:
-            club_hint = (pinfo.get("strTeam") or "").strip()
-    except Exception:
-        pass
-    fallback = f"⭐ {star}\n\n{club_hint or 'Football star'}\n\nStill the best? 👇"
-    prompt = short_caption_prompt(
-        "GLOBAL STAR SPOTLIGHT", BRAND,
-        star + (f" — {club_hint}" if club_hint else ""),
-        f"Global star spotlight on {star}. " + (f"Current club: {club_hint}." if club_hint else ""),
-        "Global hook. Ask the world fan base a question. Max 35 words.", max_words=35,
-    )
-    msg = ask_gemini(prompt, temperature=0.75, max_tokens=250, fallback_template=fallback)
-    msg = ensure_hashtags(msg, ["#Football", "#" + star.replace(" ", "")])
-    if is_duplicate_caption(msg, strict=True):
-        return False
-    key = f"star_{today}_{normalize_text(star).replace(' ', '_')}"
-    frames = [
-        make_vertical_frame(photo, star, club_hint or "Football star", accent=GREEN),
-        make_vertical_frame(None, "Still the best?", "Your thoughts 👇", accent=YELLOW),
-    ]
-    out = "/tmp/reel_star.mp4"
-    if build_reel_video(frames, out, per_frame_sec=3, audio_profile="star"):
-        if upload_reel_to_facebook(out, msg + f"\n{BRAND} — {BRAND_TAGLINE}"):
-            posted.append(key)
-            register_reel_post()
-            telegram_notify(f"🎬 <b>Star Reel posted</b>\n{star}")
-            return True
-    images = [(photo, "star_photo.jpg"),
-              (make_photo_card(f"⭐ {star}", "Global Star Spotlight", wrap_text(msg, 40, 3), bg_bytes=photo), "star_card.png")]
-    if publish_with_images(msg, [x for x in images if x[0]][:2], source_name=BRAND):
-        posted.append(key)
         return True
     return False
 
@@ -2403,7 +2204,6 @@ def try_post_match(matches):
     msg = ask_gemini(prompt, temperature=0.7, max_tokens=500, fallback_template=fallback)
     msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#PostMatch"])
     if is_duplicate_caption(msg, strict=True):
-        posted.append(key)
         return False
     images = [(make_match_graphic(comp, home, away, score_line, "FULL TIME",
                                   m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
@@ -2441,12 +2241,11 @@ def try_pre_match(matches):
     prompt = short_caption_prompt(
         "PRE-MATCH PREVIEW", "Football Data",
         f"PREVIEW: {home} vs {away} | {comp}",
-        f"Kickoff soon. Match upcoming.", "Add 1 bold score prediction. Max 65 words.", code, max_words=65,
+        "Kickoff soon. Match upcoming.", "Add 1 bold score prediction. Max 65 words.", code, max_words=65,
     )
     msg = ask_gemini(prompt, temperature=0.7, max_tokens=450, fallback_template=fallback)
     msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#MatchPreview"])
     if is_duplicate_caption(msg, strict=True):
-        posted.append(key)
         return False
     images = [(make_match_graphic(comp, home, away, "VS", "PRE-MATCH PREVIEW",
                                   m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
@@ -2478,8 +2277,6 @@ def try_breaking_news():
     msg = ask_gemini(prompt, temperature=0.6, max_tokens=380, fallback_template=fallback)
     msg = ensure_hashtags(msg, extra_tags)
     if is_duplicate_caption(msg, strict=True):
-        for c in cluster:
-            mark_story_used(c)
         return False
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
     first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ {BRAND} — {BRAND_TAGLINE}"
@@ -2510,7 +2307,6 @@ def try_transfer_rumour():
     msg = ask_gemini(prompt, temperature=0.7, max_tokens=400, fallback_template=fallback)
     msg = ensure_hashtags(msg, ["#TransferNews"])
     if is_duplicate_caption(msg, strict=True):
-        mark_story_used(chosen)
         return False
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
     first_comment = f"📰 Source: {chosen['source']}\n🔗 {chosen['link']}\n⚽ {BRAND} — {BRAND_TAGLINE}"
@@ -2540,7 +2336,6 @@ def try_interview_attitude():
     msg = ask_gemini(prompt, temperature=0.7, max_tokens=400, fallback_template=fallback)
     msg = ensure_hashtags(msg)
     if is_duplicate_caption(msg, strict=True):
-        mark_story_used(chosen)
         return False
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
     if publish_with_images(msg, images[:3], source_name=credit):
@@ -2565,7 +2360,6 @@ def try_tactical_analysis():
     msg = ask_gemini(prompt, temperature=0.7, max_tokens=400, fallback_template=fallback)
     msg = ensure_hashtags(msg, ["#Tactics"])
     if is_duplicate_caption(msg, strict=True):
-        mark_story_used(chosen)
         return False
     images, credit = get_article_images(chosen, list(chosen["entities"])[:2])
     if publish_with_images(msg, images[:3], source_name=credit):
@@ -2758,187 +2552,4 @@ def try_crazy_football():
 def try_weekly_roundup():
     if datetime.now(timezone.utc).weekday() != 6:
         return False
-    week_key = f"weekly_{datetime.now(timezone.utc).strftime('%Y-W%W')}"
-    if week_key in posted or not can_post(NEWS_MIN_GAP):
-        return False
-    titles_text = "; ".join([m.get("title", "") for m in recent_meta[-10:] if m.get("title")][-8:]) or "Top league clashes and transfers."
-    prompt = f"Write a SHORT Sunday WEEK IN REVIEW caption (max 75 words). Topics: {titles_text}. Hook + highlights + question + hashtags. Output ONLY caption."
-    fallback = "🗓️ WEEK IN REVIEW\n\nBig league battles, transfer buzz, title races heating up. ⚽🔥\n\nYour highlight of the week? 👇"
-    msg = ask_gemini(prompt, temperature=0.8, max_tokens=450, fallback_template=fallback)
-    msg = ensure_hashtags(msg, ["#WeeklyRoundup", "#TheGoalPost", "#Football"])
-    if is_duplicate_caption(msg, strict=True):
-        posted.append(week_key)
-        return False
-    card = make_photo_card("THEGOALPOST • WEEK IN REVIEW", "Weekly Football Recap", wrap_text(msg, 55, 3))
-    if publish_with_images(msg, [(card, "weekly_roundup.png")], source_name=BRAND):
-        posted.append(week_key)
-        return True
-    return False
-
-
-def try_generic_football_update():
-    now = datetime.now(timezone.utc)
-    key = f"update_{now.strftime('%Y-%m-%d')}_{now.hour // 6}"
-    if key in posted:
-        return False
-    fallback = "⚽ Tactics + mentality win big matches. High press, tempo control, calm under pressure = champions. 🏆\n\nFavourite tactical trend? 👇"
-    prompt = short_caption_prompt("DAILY FOOTBALL INSIGHT", BRAND, "Daily Football Tactical Insight", "Short insight on tactics/mentality.", "Max 40 words.", max_words=40)
-    msg = ask_gemini(prompt, temperature=0.8, max_tokens=280, fallback_template=fallback)
-    msg = ensure_hashtags(msg)
-    if is_duplicate_caption(msg, strict=True):
-        posted.append(key)
-        return False
-    card = make_photo_card("THEGOALPOST • DAILY INSIGHT", "Football Tactical Insight", wrap_text(msg, 55, 3))
-    if publish_with_images(msg, [(card, "daily_insight.png")], source_name=BRAND):
-        posted.append(key)
-        return True
-    return False
-
-
-def make_comparison_card(n1, t1, g1, a1, img1, n2, t2, g2, a2, img2, league_name):
-    W, H = 1200, 675
-    img = Image.new("RGB", (W, H), NAVY)
-    draw = ImageDraw.Draw(img)
-    big, med, small, tiny = load_fonts()
-    draw.rectangle([0, 0, W, 14], fill=GREEN)
-    draw.text((W / 2, 60), f"{league_name.upper()} • VS"[:45], fill=GREEN, font=small, anchor="mm")
-    draw.text((W - 40, 60), BRAND, fill=WHITE, font=small, anchor="rm")
-    draw.line([(W // 2, 100), (W // 2, H - 100)], fill=(40, 68, 100), width=3)
-    for pimg, pos in ((img1, (80, 110)), (img2, (W - 360, 110))):
-        if not pimg:
-            continue
-        try:
-            p = Image.open(io.BytesIO(pimg)).convert("RGBA")
-            p.thumbnail((280, 280))
-            img.paste(p, pos, p)
-        except Exception:
-            pass
-    draw.text((W // 4, 420), n1[:16], fill=WHITE, font=med, anchor="mm")
-    draw.text((3 * W // 4, 420), n2[:16], fill=WHITE, font=med, anchor="mm")
-    draw.text((W // 4, 470), t1[:18], fill=MUTED, font=tiny, anchor="mm")
-    draw.text((3 * W // 4, 470), t2[:18], fill=MUTED, font=tiny, anchor="mm")
-    draw.text((W // 4, 530), f"⚽ {g1}  🎯 {a1}", fill=GREEN, font=small, anchor="mm")
-    draw.text((3 * W // 4, 530), f"⚽ {g2}  🎯 {a2}", fill=GREEN, font=small, anchor="mm")
-    draw.text((W / 2, H - 30), BRAND_FOOTER, fill=MUTED, font=tiny, anchor="mm")
-    return to_png_bytes(img)
-
-
-def try_player_comparison():
-    if not can_post(NEWS_MIN_GAP):
-        return False
-    key = f"compare_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}"
-    if key in posted:
-        return False
-    code = random.choice(["PL", "PD", "BL1", "SA", "FL1"])
-    try:
-        r = requests.get(
-            f"https://api.football-data.org/v4/competitions/{code}/scorers?limit=10",
-            headers={"X-Auth-Token": FOOTBALL_API_KEY}, timeout=20,
-        )
-        if r.status_code != 200:
-            return False
-        scorers = r.json().get("scorers", [])
-        if len(scorers) < 2:
-            return False
-        s1, s2 = scorers[0], scorers[1]
-        n1, t1, g1, a1 = s1["player"]["name"], s1["team"]["name"], s1.get("goals", 0), s1.get("assists", 0)
-        n2, t2, g2, a2 = s2["player"]["name"], s2["team"]["name"], s2.get("goals", 0), s2.get("assists", 0)
-        league_name = LEAGUE_NAMES.get(code, code)
-        fallback = f"⚔️ {n1} vs {n2}\n\n{n1}: {g1}G {a1}A\n{n2}: {g2}G {a2}A\n\nWho's ahead? 👇"
-        prompt = short_caption_prompt(
-            "PLAYER COMPARISON", "Football Data", f"{n1} vs {n2}",
-            f"{n1} ({t1}): {g1}G {a1}A. {n2} ({t2}): {g2}G {a2}A in {league_name}.",
-            "Max 50 words.", code, max_words=50,
-        )
-        msg = ask_gemini(prompt, temperature=0.7, max_tokens=350, fallback_template=fallback)
-        msg = ensure_hashtags(msg, LEAGUE_TAGS.get(code, []) + ["#TopScorer"])
-        if is_duplicate_caption(msg, strict=True):
-            posted.append(key)
-            return False
-        card = make_comparison_card(
-            n1, t1, g1, a1, get_real_player_image_bytes(n1),
-            n2, t2, g2, a2, get_real_player_image_bytes(n2), league_name,
-        )
-        if publish_with_images(msg, [(card, "compare.png")], source_name="TheSportsDB / Wikimedia"):
-            posted.append(key)
-            return True
-    except Exception as e:
-        print("Player comparison failed:", e)
-    return False
-
-
-def try_debate():
-    if not can_post(NEWS_MIN_GAP):
-        return False
-    key = f"debate_{datetime.now(timezone.utc).strftime('%Y-%m-%d')}"
-    if key in posted:
-        return False
-    topic, question = random.choice(DEBATE_TOPICS)
-    fallback = f"🗣️ {topic}\n{question}\n\nDrop your pick below 👇"
-    prompt = short_caption_prompt("FAN DEBATE", BRAND, topic, question, "Short debate hook, max 40 words.", max_words=40)
-    msg = ask_gemini(prompt, temperature=0.85, max_tokens=280, fallback_template=fallback)
-    msg = ensure_hashtags(msg, ["#FootballDebate"])
-    if is_duplicate_caption(msg, strict=True):
-        posted.append(key)
-        return False
-    card = make_photo_card("THEGOALPOST • DEBATE", topic, wrap_text(msg, 55, 3))
-    if publish_with_images(msg, [(card, "debate.png")], source_name=BRAND):
-        posted.append(key)
-        return True
-    return False
-
-
-def main():
-    global last_news_post_ts
-    print("=== THEGOALPOST bot starting ===")
-    check_token_expiry()
-    matches = fetch_all_matches(live_only=True)
-    print(f"Matches fetched: {len(matches)}")
-
-    # 1) LIVE MATCH UPDATES (throttled by LIVE_MIN_GAP)
-    try:
-        if try_live_match(matches):
-            print("Live match update posted.")
-    except Exception as e:
-        print("Live match error:", e)
-
-    # 2) REAL MATCH-MOMENT REELS ONLY (max 5/day)
-    try:
-        if try_real_moment_reel(matches):
-            print("Real match moment reel posted.")
-    except Exception as e:
-        print("Real reel error:", e)
-
-    # 3) NEWS / CAPTIONS every ~2 hours — independent of reels
-    if can_post(NEWS_MIN_GAP):
-        news_fns = (
-            try_breaking_news,
-            try_transfer_rumour,
-            try_post_match,
-            try_pre_match,
-            try_interview_attitude,
-            try_tactical_analysis,
-            try_player_spotlight,
-            try_team_performance_xg,
-            try_standings,
-            try_team_stadium_vibe,
-            try_player_comparison,
-            try_debate,
-            try_weekly_roundup,
-        )
-        for fn in news_fns:
-            try:
-                ok = fn(matches) if fn.__code__.co_argcount == 1 else fn()
-                if ok:
-                    last_news_post_ts = time.time()
-                    print(f"✅ News posted by {fn.__name__}")
-                    break
-            except Exception as e:
-                print(f"{fn.__name__} error:", e)
-
-    save_history()
-    print("=== Done ===")
-
-
-if __name__ == "__main__":
-    main()
+    week_key = f"weekly_{datetime.now(timezone.utc).strftime('%Y-W
