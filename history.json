@@ -838,6 +838,8 @@
   ],
   "last_news_ts": 1798553827.0,
   "last_post_ts": 1798558901.5564122,
+  "last_reel_ts": 0,
+  "last_news_post_ts": 0,
   "standings_snapshot": {
     "BL1": [
       "Bayer 04 Leverkusen",
@@ -848,5 +850,5 @@
       "FC Augsburg"
     ]
   },
-  "last_token_check": "2026-12-29"
+  "last_token_check": "2026-12-30"
 }
