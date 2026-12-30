@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timedelta, timezone
 import requests
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 
 PAGE_ID = os.environ["FB_PAGE_ID"]
 TOKEN = os.environ["FB_PAGE_ACCESS_TOKEN"]
@@ -612,8 +612,15 @@ def download_image_bytes(url):
     if not url:
         return None
     try:
-        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 (compatible; GoalPostBot/1.0)"}, timeout=30)
-        if r.status_code == 200 and len(r.content) > 3000:
+        r = requests.get(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+                "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+            },
+            timeout=30,
+        )
+        if r.status_code == 200 and len(r.content) > 5000:
             return r.content
     except Exception as e:
         print("Image download failed:", e)
@@ -632,7 +639,7 @@ def open_pil_raw(raw):
         return None
 
 
-def photo_to_jpeg_bytes(raw, min_width=1200, max_width=2400, quality=95):
+def photo_to_jpeg_bytes(raw, min_width=1080, max_width=2560, quality=98):
     im = open_pil_raw(raw)
     if not im:
         return None
@@ -650,11 +657,11 @@ def photo_to_jpeg_bytes(raw, min_width=1200, max_width=2400, quality=95):
             im = im.resize((max_width, max(1, int(h * ratio))), Image.Resampling.LANCZOS)
         elif w < min_width:
             ratio = min_width / float(w)
-            if ratio > 2.5:
-                ratio = 2.5
+            if ratio > 1.25:
+                ratio = 1.25
             im = im.resize((int(w * ratio), max(1, int(h * ratio))), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
-        im.save(buf, format="JPEG", quality=quality, optimize=True)
+        im.save(buf, format="JPEG", quality=quality, optimize=True, subsampling=0)
         return buf.getvalue()
     except Exception as e:
         print("HD JPEG convert failed:", e)
@@ -677,31 +684,47 @@ def wrap_text(text, max_chars=34, max_lines=4):
     return lines[:max_lines]
 
 
-def add_bottom_caption_to_image(img_bytes, caption_text, out_width=1200, out_height=675):
+def add_bottom_caption_to_image(img_bytes, caption_text, out_width=1920, out_height=1080):
     if not img_bytes:
         return img_bytes
     try:
-        im = Image.open(io.BytesIO(img_bytes)).convert("RGB")
-        im = ImageOps.fit(im, (out_width, out_height), method=Image.Resampling.LANCZOS)
+        src = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+        sw, sh = src.size
+        target_ratio = out_width / float(out_height)
+        src_ratio = sw / float(sh)
+
+        if abs(src_ratio - target_ratio) < 0.18:
+            im = ImageOps.fit(src, (out_width, out_height), method=Image.Resampling.LANCZOS)
+        else:
+            bg = ImageOps.fit(src, (out_width, out_height), method=Image.Resampling.LANCZOS)
+            bg = bg.filter(ImageFilter.GaussianBlur(radius=28))
+            bg = Image.eval(bg, lambda x: int(x * 0.45))
+            fg = ImageOps.contain(src, (out_width, out_height), method=Image.Resampling.LANCZOS)
+            im = bg
+            im.paste(fg, ((out_width - fg.width) // 2, (out_height - fg.height) // 2))
+            im = im.convert("RGB")
+
         draw = ImageDraw.Draw(im, "RGBA")
-        bar_h = 156
-        draw.rectangle([0, out_height - bar_h, out_width, out_height], fill=(4, 10, 24, 195))
-        draw.rectangle([0, out_height - bar_h, 14, out_height], fill=GREEN + (255,))
+        bar_h = 200
+        draw.rectangle([0, out_height - bar_h, out_width, out_height], fill=(4, 10, 24, 205))
+        draw.rectangle([0, out_height - bar_h, 18, out_height], fill=GREEN + (255,))
         try:
-            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+            font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 52)
         except Exception:
             font = ImageFont.load_default()
-        clean = re.sub(r"\s+", " ", (caption_text or "")).strip()[:92]
-        lines = wrap_text(clean, 44, 2)
-        line_h = 44
+
+        clean = re.sub(r"\s+", " ", (caption_text or "")).strip()[:110]
+        lines = wrap_text(clean, 46, 2)
+        line_h = 62
         total_h = len(lines) * line_h
         cy_start = out_height - bar_h + (bar_h - total_h) // 2 + line_h // 2
         for i, ln in enumerate(lines):
             cy = cy_start + i * line_h
-            draw.text((out_width // 2 + 2, cy + 2), ln, fill=(0, 0, 0, 210), font=font, anchor="mm")
+            draw.text((out_width // 2 + 3, cy + 3), ln, fill=(0, 0, 0, 220), font=font, anchor="mm")
             draw.text((out_width // 2, cy), ln, fill=WHITE, font=font, anchor="mm")
+
         buf = io.BytesIO()
-        im.save(buf, format="JPEG", quality=95, optimize=True)
+        im.save(buf, format="JPEG", quality=98, optimize=True, subsampling=0)
         return buf.getvalue()
     except Exception as e:
         print("Bottom caption overlay failed:", e)
@@ -846,17 +869,21 @@ def fetch_og_image(article_url):
         r = requests.get(article_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
         if r.status_code != 200:
             return None
-        html = r.text[:250000]
+        html = r.text[:350000]
+        candidates = []
         patterns = [
-            r'property=["\']og:image(?::url|:secure_url)?["\']\s+content=["\']([^"\']+)["\']',
+            r'property=["\']og:image:secure_url["\']\s+content=["\']([^"\']+)["\']',
+            r'property=["\']og:image(?::url)?["\']\s+content=["\']([^"\']+)["\']',
             r'content=["\']([^"\']+)["\']\s+property=["\']og:image(?::url|:secure_url)?["\']',
             r'name=["\']twitter:image(?::src)?["\']\s+content=["\']([^"\']+)["\']',
             r'content=["\']([^"\']+)["\']\s+name=["\']twitter:image(?::src)?["\']',
         ]
         for pat in patterns:
-            m = re.search(pat, html, re.I)
-            if m:
-                return m.group(1).strip()
+            for m in re.finditer(pat, html, re.I):
+                u = m.group(1).strip().replace("&amp;", "&")
+                if u and u.startswith("http") and u not in candidates:
+                    candidates.append(u)
+        return candidates[0] if candidates else None
     except Exception as e:
         print("OG image failed:", e)
     return None
@@ -1722,19 +1749,32 @@ HARD RULES:
 7. Output ONLY the caption body."""
 
 
+def _image_width(raw):
+    im = open_pil_raw(raw)
+    if not im:
+        return 0
+    return im.size[0] if im.size else 0
+
+
 def get_article_images(chosen, entity_queries=None):
     images = []
     credits = []
     caption_line = (chosen.get("title") or "").strip()[:90]
-    raw_article = download_image_bytes(chosen.get("image"))
-    if not raw_article and chosen.get("link"):
-        og = fetch_og_image(chosen["link"])
-        raw_article = download_image_bytes(og)
+
+    rss_raw = download_image_bytes(chosen.get("image"))
+    og_url = fetch_og_image(chosen.get("link")) if chosen.get("link") else None
+    og_raw = download_image_bytes(og_url) if og_url else None
+
+    raw_article = rss_raw
+    if og_raw and _image_width(og_raw) > _image_width(rss_raw):
+        raw_article = og_raw
+
     hd_article = photo_to_jpeg_bytes(raw_article)
     if hd_article:
         hd_article = add_bottom_caption_to_image(hd_article, caption_line)
         images.append((hd_article, "article_photo.jpg"))
         credits.append(chosen.get("source", "RSS"))
+
     if not images and entity_queries:
         for q in entity_queries[:2]:
             pimg = get_real_player_image_bytes(q)
@@ -1742,10 +1782,12 @@ def get_article_images(chosen, entity_queries=None):
                 pimg = add_bottom_caption_to_image(pimg, caption_line)
                 images.append((pimg, "entity_player.jpg"))
                 credits.append("TheSportsDB / Wikimedia")
+
     if not images:
         card = make_news_card(chosen["source"], chosen["title"], wrap_text(chosen["desc"], 56, 2), label="FOOTBALL NEWS")
         images.append((card, "news_card.png"))
         credits.append(BRAND)
+
     return images, " / ".join(sorted(set(credits)))
 
 
