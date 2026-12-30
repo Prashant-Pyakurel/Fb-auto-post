@@ -91,20 +91,15 @@ EUROPEAN_CODES = {"CL", "EL"}
 NEWS_FEEDS = [
     ("BBC Football", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports Football", "https://www.skysports.com/rss/12040"),
-    ("The Guardian Football", "https://www.theguardian.com/football/rss"),
     ("ESPN Soccer", "https://www.espn.com/espn/rss/soccer/news"),
     ("Football Italia", "https://www.football-italia.net/feed"),
     ("Football España", "https://www.football-espana.net/feed"),
-    ("Get French Football News", "https://www.getfootballnewsfrance.com/feed"),
     ("Google News Transfers", "https://news.google.com/rss/search?q=football+transfer+news+when:2d&hl=en-US&gl=US&ceid=US:en"),
     ("Google News Fabrizio Romano", "https://news.google.com/rss/search?q=Fabrizio+Romano+transfer&hl=en-US&gl=US&ceid=US:en"),
-    ("Bundesliga Official", "https://www.bundesliga.com/en/bundesliga/news/rss"),
-    ("Premier League Official", "https://www.premierleague.com/news/rss"),
+    ("Google News Football", "https://news.google.com/rss/search?q=football+news+when:1d&hl=en-US&gl=US&ceid=US:en"),
 ]
 
 ANALYSIS_FEEDS = [
-    ("Total Football Analysis", "https://totalfootballanalysis.com/feed"),
-    ("Coaches' Voice", "https://www.coachesvoice.com/feed/"),
     ("These Football Times", "https://thesefootballtimes.co/feed/"),
 ]
 
