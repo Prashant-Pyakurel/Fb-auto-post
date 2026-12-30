@@ -31,14 +31,21 @@
     "sig_5fb7f03cadec7a",
     "news_https://news.google.com/rss/articles/CBMisAFBVV95cUxPNXBIVmgzcFZteXZoX2lYRjJQNVhoc2ozMzN0Tnl3ZnpxTElERERMYld1SVk0TnVWMl9nU1g4ZGh6WWxPcVVURGRXYVJESWRJeXl5QUlJdDVlWlZjcE9fMUJFaklhbEZGcHVIRGRIQTlXSEtxVWQxRG9vQlFiYnVvNzZoR3lCUXpiTzdCQ2JsYkZBLW5tQnBUTGFKRWVSSjl3M3E0enRmMHZIcDhpczFrZw",
     "title_8e1623936985",
-    "sig_8642a50c53f092"
+    "sig_8642a50c53f092",
+    "news_https://www.bbc.co.uk/sport/football/articles/cvn004j7yxego",
+    "title_9843d36d4d01",
+    "sig_ffe8299d9addbe",
+    "news_https://www.skysports.com/football/news/12040/13628638/santos-goalkeeper-diogenes-vinicius-da-silva-dies-following-boating-accident-in-brazil",
+    "title_15c06a031777",
+    "sig_506ae2da4c94f7"
   ],
   "last_index": 0,
   "recent_captions": [
     "Premier League giants circling? 🌟⚽\n\nJack Moylan declares he is \"living the dream\" at Cardiff City amid growing transfer interest from top-flight clubs.\n\nWould you cash in or keep him?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Derby dominance secured! 🦅🦁\n\nSport Lisboa e Benfica claim a 3-1 victory over Sporting Clube de Portugal in the Primeira Liga.\n\nHow far can Benfica go this season?\n\n#PrimeiraLiga #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Stalemate at Goodison Park! 🔵⚽\n\nEverton FC and Manchester City FC share the points after a scoreless Premier League draw.\n\nWere City robbed of the title momentum, or did the Toffees earn a massive defensive point?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Frustration on Merseyside! 🧤⚽\n\nManchester City goalkeeper Geronimo Rulli kept a clean sheet on his Premier League debut, frustrating Everton as the match at the Hill Dickinson Stadium ended goalless after missed chances.\n\nDid the Toffees throw away two vital points?\n\n#PremierLeague #ManCity #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Frustration on Merseyside! 🧤⚽\n\nManchester City goalkeeper Geronimo Rulli kept a clean sheet on his Premier League debut, frustrating Everton as the match at the Hill Dickinson Stadium ended goalless after missed chances.\n\nDid the Toffees throw away two vital points?\n\n#PremierLeague #ManCity #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Tragic news from Brazil 🕯️💔\n\nBrazilian club Santos have announced the death of goalkeeper Diogenes Vinicius da Silva following a boating accident.\n\nHow are you remembering the young goalkeeper today?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -336,12 +343,69 @@
         "move"
       ],
       "ts": 1798574292.0
+    },
+    {
+      "title": "Santos goalkeeper and baby son die in speedboat accident",
+      "entities": [
+        "diogenes vinicius",
+        "santos",
+        "rio",
+        "janeiro",
+        "silva"
+      ],
+      "tokens": [
+        "among",
+        "santos",
+        "son",
+        "old",
+        "accident",
+        "died",
+        "rio",
+        "month",
+        "four",
+        "die",
+        "people",
+        "baby",
+        "goalkeeper",
+        "janeiro",
+        "vinicius",
+        "diogenes",
+        "speedboat",
+        "east",
+        "silva"
+      ],
+      "ts": 1798618989.0
+    },
+    {
+      "title": "Santos goalkeeper dies after boating accident",
+      "entities": [
+        "silva",
+        "diogenes vinicius",
+        "brazilian",
+        "santos"
+      ],
+      "tokens": [
+        "following",
+        "santos",
+        "diogenes",
+        "dies",
+        "announced",
+        "boating",
+        "goalkeeper",
+        "death",
+        "vinicius",
+        "silva",
+        "brazilian",
+        "accident",
+        "club"
+      ],
+      "ts": 1798639380.0
     }
   ],
-  "last_news_ts": 1798631982.0,
-  "last_post_ts": 1798641169.4878976,
+  "last_news_ts": 1798639380.0,
+  "last_post_ts": 1798642970.7005258,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798641169.793942,
+  "last_news_post_ts": 1798642970.9225013,
   "standings_snapshot": {},
   "last_token_check": "2026-12-30"
 }
