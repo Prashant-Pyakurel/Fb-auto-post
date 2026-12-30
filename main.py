@@ -230,9 +230,11 @@ def save_history():
 def can_post(min_gap_seconds):
     if os.environ.get("FORCE_POST", "") == "1":
         return True
-    if min_gap_seconds >= 3000:
+    if min_gap_seconds >= 1400:      # news / post-match / pre-match (25 min+)
         ref_ts = last_news_post_ts
-    else:
+    elif min_gap_seconds >= 600:     # reels / 30+ min checks
+        ref_ts = last_reel_ts
+    else:                            # live updates / short checks
         ref_ts = last_post_ts
     if not ref_ts:
         return True
