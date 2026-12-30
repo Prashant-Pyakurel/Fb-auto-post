@@ -7,13 +7,38 @@
     "title_09e2a5c98638",
     "sig_f84fbbec17fb5d",
     "post_567397",
-    "post_560720"
+    "post_560720",
+    "news_https://www.bbc.co.uk/sport/football/articles/cw2334r01velo",
+    "title_7a70f35ae649",
+    "sig_37f600f282315e",
+    "news_https://www.bbc.co.uk/sport/football/videos/cmx28rrryqqeo",
+    "title_d7e4f594a867",
+    "sig_4af1857c1fd19d",
+    "news_https://www.bbc.co.uk/sport/football/articles/crq55zy47x8do",
+    "title_15dc9fecc201",
+    "sig_d99bc68c5d9fbb",
+    "news_https://www.skysports.com/watch/video/13628520/everton-0-0-man-city-premier-league-highlights",
+    "title_09452777b95e",
+    "sig_14e41df6554b9f",
+    "news_https://football-italia.net/donnarumma-man-city-benching-fuels-inter-links",
+    "title_886df010764b",
+    "sig_799971c520dc24",
+    "news_https://football-italia.net/maresca-donnarumma-professional-man-city-bench",
+    "title_f09ac7d0f71a",
+    "sig_67febe0b03cbe0",
+    "news_https://football-italia.net/italy-captain-donnarumma-drop-manchester-city",
+    "title_3c3e2e20d564",
+    "sig_5fb7f03cadec7a",
+    "news_https://news.google.com/rss/articles/CBMisAFBVV95cUxPNXBIVmgzcFZteXZoX2lYRjJQNVhoc2ozMzN0Tnl3ZnpxTElERERMYld1SVk0TnVWMl9nU1g4ZGh6WWxPcVVURGRXYVJESWRJeXl5QUlJdDVlWlZjcE9fMUJFaklhbEZGcHVIRGRIQTlXSEtxVWQxRG9vQlFiYnVvNzZoR3lCUXpiTzdCQ2JsYkZBLW5tQnBUTGFKRWVSSjl3M3E0enRmMHZIcDhpczFrZw",
+    "title_8e1623936985",
+    "sig_8642a50c53f092"
   ],
   "last_index": 0,
   "recent_captions": [
     "Premier League giants circling? 🌟⚽\n\nJack Moylan declares he is \"living the dream\" at Cardiff City amid growing transfer interest from top-flight clubs.\n\nWould you cash in or keep him?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Derby dominance secured! 🦅🦁\n\nSport Lisboa e Benfica claim a 3-1 victory over Sporting Clube de Portugal in the Primeira Liga.\n\nHow far can Benfica go this season?\n\n#PrimeiraLiga #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Stalemate at Goodison Park! 🔵⚽\n\nEverton FC and Manchester City FC share the points after a scoreless Premier League draw.\n\nWere City robbed of the title momentum, or did the Toffees earn a massive defensive point?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Stalemate at Goodison Park! 🔵⚽\n\nEverton FC and Manchester City FC share the points after a scoreless Premier League draw.\n\nWere City robbed of the title momentum, or did the Toffees earn a massive defensive point?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Frustration on Merseyside! 🧤⚽\n\nManchester City goalkeeper Geronimo Rulli kept a clean sheet on his Premier League debut, frustrating Everton as the match at the Hill Dickinson Stadium ended goalless after missed chances.\n\nDid the Toffees throw away two vital points?\n\n#PremierLeague #ManCity #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -62,12 +87,261 @@
         "transfer"
       ],
       "ts": 1798629313.0
+    },
+    {
+      "title": "Rulli justifies Donnarumma call but Man City fail to put pressure on Arsenal",
+      "entities": [
+        "enzo maresca's",
+        "man city",
+        "everton",
+        "tuesday's",
+        "arsenal geronimo rulli",
+        "gianluigi donnarumma",
+        "rulli",
+        "donnarumma",
+        "manchester city"
+      ],
+      "tokens": [
+        "justified",
+        "goalless",
+        "man",
+        "maresca",
+        "number",
+        "rulli",
+        "manager",
+        "decision",
+        "keeping",
+        "fail",
+        "call",
+        "justifies",
+        "arsenal",
+        "donnarumma",
+        "pressure",
+        "geronimo",
+        "put",
+        "drop",
+        "city",
+        "tuesday",
+        "clean",
+        "draw",
+        "enzo",
+        "everton",
+        "gianluigi",
+        "sheet",
+        "manchester"
+      ],
+      "ts": 1798574414.0
+    },
+    {
+      "title": "Everton left to rue missed chances in goalless draw against Man City",
+      "entities": [
+        "man city geronimo rulli",
+        "hill dickinson stadium",
+        "everton",
+        "manchester city"
+      ],
+      "tokens": [
+        "goalless",
+        "man",
+        "frustrates",
+        "premier",
+        "chances",
+        "goalkeeper",
+        "rulli",
+        "between",
+        "dickinson",
+        "sides",
+        "left",
+        "stadium",
+        "match",
+        "geronimo",
+        "rue",
+        "city",
+        "missed",
+        "clean",
+        "draw",
+        "debut",
+        "everton",
+        "finishes",
+        "enjoys",
+        "league",
+        "sheet",
+        "against",
+        "manchester",
+        "hill"
+      ],
+      "ts": 1798585110.0
+    },
+    {
+      "title": "'Class act' Garner, Cherki struggles - player ratings for Everton v Man City",
+      "entities": [
+        "class",
+        "everton",
+        "cherki",
+        "garner",
+        "man city how everton",
+        "man city"
+      ],
+      "tokens": [
+        "rated",
+        "class",
+        "players",
+        "everton",
+        "league",
+        "player",
+        "cherki",
+        "man",
+        "garner",
+        "struggles",
+        "city",
+        "how",
+        "premier",
+        "ratings",
+        "act",
+        "match"
+      ],
+      "ts": 1798582359.0
+    },
+    {
+      "title": "Everton earn deserved point as Rulli saves Man City",
+      "entities": [
+        "everton",
+        "highlights",
+        "rulli",
+        "man city free to watch",
+        "manchester city"
+      ],
+      "tokens": [
+        "saves",
+        "free",
+        "everton",
+        "earn",
+        "league",
+        "man",
+        "watch",
+        "city",
+        "highlights",
+        "against",
+        "manchester",
+        "premier",
+        "point",
+        "rulli",
+        "match",
+        "deserved"
+      ],
+      "ts": 1798582980.0
+    },
+    {
+      "title": "Donnarumma’s Man City benching fuels Inter transfer speculation in Italy",
+      "entities": [
+        "man city",
+        "gianluigi donnarumma",
+        "italy",
+        "january",
+        "donnarumma",
+        "manchester city"
+      ],
+      "tokens": [
+        "speculation",
+        "yet",
+        "gianluigi",
+        "fuels",
+        "not",
+        "man",
+        "cards",
+        "city",
+        "benching",
+        "manchester",
+        "italy",
+        "inter",
+        "january",
+        "donnarumma",
+        "transfer",
+        "deal"
+      ],
+      "ts": 1798631982.0
+    },
+    {
+      "title": "Maresca: Donnarumma ‘very professional’ after Man City benching",
+      "entities": [
+        "donnarumma",
+        "gianluigi donnarumma",
+        "maresca",
+        "enzo maresca",
+        "man city",
+        "manchester city"
+      ],
+      "tokens": [
+        "enzo",
+        "professional",
+        "gianluigi",
+        "man",
+        "city",
+        "coach",
+        "benching",
+        "tried",
+        "manchester",
+        "maresca",
+        "donnarumma",
+        "help"
+      ],
+      "ts": 1798626137.0
+    },
+    {
+      "title": "Italy captain Donnarumma dropped by Manchester City after howlers",
+      "entities": [
+        "enzo",
+        "gianluigi donnarumma",
+        "italy",
+        "donnarumma",
+        "manchester city"
+      ],
+      "tokens": [
+        "enzo",
+        "bench",
+        "gianluigi",
+        "captain",
+        "city",
+        "coach",
+        "manchester",
+        "italy",
+        "howlers",
+        "dropped",
+        "donnarumma"
+      ],
+      "ts": 1798571022.0
+    },
+    {
+      "title": "Gianluigi Donnarumma reaches verdict on leaving Man City as Romano reveals potential next move - Football365",
+      "entities": [
+        "football365 gianluigi donnarumma",
+        "romano",
+        "gianluigi donnarumma",
+        "football365",
+        "man city"
+      ],
+      "tokens": [
+        "reaches",
+        "potential",
+        "gianluigi",
+        "leaving",
+        "man",
+        "romano",
+        "city",
+        "reveals",
+        "football365",
+        "nbsp",
+        "verdict",
+        "donnarumma",
+        "move"
+      ],
+      "ts": 1798574292.0
     }
   ],
-  "last_news_ts": 1798629313.0,
-  "last_post_ts": 1798638972.5072415,
+  "last_news_ts": 1798631982.0,
+  "last_post_ts": 1798641169.4878976,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798638972.5079634,
+  "last_news_post_ts": 1798641169.793942,
   "standings_snapshot": {},
   "last_token_check": "2026-12-30"
 }
