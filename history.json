@@ -226,7 +226,19 @@
     "sig_5c6769e9f41516",
     "news_https://news.google.com/rss/articles/CBMiaEFVX3lxTE9uaWpSbW8xZDNGTFVsR3BySTloRVY3MGc4YjVXaXFXNEdIQUJVUEtmMmlZMzk2V2JtaU00M1pzX1FwOEx2WWFtTHdJSm5SYzJGT3R3RDVsaGYtbnJjUlJrczFidERHTmlY",
     "title_482badbefda2",
-    "sig_050943ae0b8bf8"
+    "sig_050943ae0b8bf8",
+    "news_https://www.bbc.co.uk/sport/football/articles/cjy566g6ggvro",
+    "title_12c4cfcd3764",
+    "sig_0be75a77950621",
+    "news_https://news.google.com/rss/articles/CBMi4AFBVV95cUxOOEhfMFhrUGJKaFdVbmVDcDRfenlTblVIZnY1djZrOTUya1hHZEk0eHJ0RUtXVE10cFdZZVh0ZkJ2aDNwYjRGWHFqZE4xYTc5TmdaQzVqUm8wZEtGcnkzRGV5WHpNb2hOYVZ6MlRwNllXOGNqbXpNdURYUHo4Y3VpSTFPbW1aZDF4dW1pZHFFSWhCOXIyRWFpcUtaUldrcVkwQi1NV1p1TzV0VHA5d09tRDYxNFVHcW1kTnF2V212TzAxdmxJbThtVXA2RFhJbE5lYlc2b0NhS3BYOV9GTkcwcQ",
+    "title_b495870379be",
+    "sig_8db0631170bc82",
+    "news_https://news.google.com/rss/articles/CBMia0FVX3lxTFBPLVpIQVd2SXF0MFZzZXpXamhmYUhOMEx5R1pOMzZlT0pLdlJaVWJDajZkWktSNlVMd2c0M2xCRFYxeW5yTWVuTU1QTUxFOTJnQnkyUElNNzIzZ0I5cWE5WVJfMjZZUHNsTWZR",
+    "title_a6e8c5bd3c3f",
+    "sig_ea1c353a6ff819",
+    "news_https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeXpCc1hVUU9GY09RUDZBcUdxdWo0MWFXNHNhdGE5M0FDY1ozeHh2N2VieW96OXU1OWhNQlV4cDRQTy1SX25JN0tKUGZwNVFtdU1HaFZiM1dJdklxN25meURucHRMZlk1ejM1Tzlqa2wwczk2Rk5VQ0o5dVNoSUdabGVlTlRQSGlyR1JVbkdzN3lXOWVpZUtHRExxa1RfVnFDczczSjhhTF9CNXJqS2o3RkhsZVBqWTZx",
+    "title_da1b4fb572ad",
+    "sig_3c564f6f0b9215"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -296,7 +308,8 @@
     "Long-term vision secured! 📝⚽\n\nLeeds manager Daniel Farke has signed a new deal with the club until the summer of 2029, as reported by Sky Sports Football.\n\nIs he the man to take Leeds all the way back to the top?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Early business on the horizon? 🚨⚽\n\nSky Sports reports that David Moyes is keen to get Everton's January deals done early.\n\nWould you back this approach for the Toffees?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "New year, new EFL action! ⚽🔥\n\nBBC Sport highlights five key things to watch in the first round of fixtures for 2027.\n\nWho are you backing to start the year strong?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Can Chris Sutton beat a Spurs artist? 🎙️⚽\n\nBBC expert Chris Sutton faces singer-songwriter Nippa alongside BBC readers and AI for the midweek Premier League predictions.\n\nWho comes out on top in this round?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Can Chris Sutton beat a Spurs artist? 🎙️⚽\n\nBBC expert Chris Sutton faces singer-songwriter Nippa alongside BBC readers and AI for the midweek Premier League predictions.\n\nWho comes out on top in this round?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "🚨 Madrid capture United talent!\n\nReal Madrid have agreed a deal to sign highly rated Manchester United striker JJ Gabriel on a three-year contract.\n\nWill he be a success in Spain?\n\n#ManUtd #RealMadrid #TransferNews #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2255,12 +2268,140 @@
         "premier"
       ],
       "ts": 1798731165.0
+    },
+    {
+      "title": "Real Madrid agree to sign Gabriel on three-year deal",
+      "entities": [
+        "real madrid",
+        "manchester united's",
+        "gabriel",
+        "jj gabriel"
+      ],
+      "tokens": [
+        "striker",
+        "sign",
+        "deal",
+        "gabriel",
+        "year",
+        "rated",
+        "contract",
+        "agree",
+        "united",
+        "madrid",
+        "real",
+        "highly",
+        "manchester"
+      ],
+      "ts": 1798734482.0
+    },
+    {
+      "title": "JJ Gabriel transfer news: Real Madrid agree deal with Manchester United to sign 16-year-old starlet - Sky Sports",
+      "entities": [
+        "sky sports",
+        "sky sports jj gabriel",
+        "jj gabriel",
+        "real madrid",
+        "manchester united"
+      ],
+      "tokens": [
+        "sky",
+        "sports",
+        "nbsp",
+        "sign",
+        "deal",
+        "gabriel",
+        "year",
+        "starlet",
+        "agree",
+        "transfer",
+        "old",
+        "united",
+        "news",
+        "madrid",
+        "real",
+        "manchester"
+      ],
+      "ts": 1798733837.0
+    },
+    {
+      "title": "JJ Gabriel transfer: Real Madrid agree deal to sign 16-year-old from Manchester United - BBC",
+      "entities": [
+        "jj gabriel",
+        "bbc",
+        "bbc jj gabriel",
+        "real madrid",
+        "manchester united"
+      ],
+      "tokens": [
+        "nbsp",
+        "sign",
+        "deal",
+        "gabriel",
+        "year",
+        "agree",
+        "transfer",
+        "old",
+        "bbc",
+        "united",
+        "madrid",
+        "real",
+        "manchester"
+      ],
+      "ts": 1798734482.0
+    },
+    {
+      "title": "Real Madrid complete JJ Gabriel transfer deal - KarloBag.eu",
+      "entities": [
+        "karlobag",
+        "real madrid",
+        "jj gabriel"
+      ],
+      "tokens": [
+        "karlobag",
+        "deal",
+        "gabriel",
+        "transfer",
+        "complete",
+        "nbsp",
+        "madrid",
+        "real"
+      ],
+      "ts": 1798732762.0
+    },
+    {
+      "title": "JJ Gabriel transfer news: Real Madrid agree deal with Manchester United to sign 16-year-old starlet - Sky Sports",
+      "entities": [
+        "sky sports",
+        "sky sports jj gabriel",
+        "jj gabriel",
+        "real madrid",
+        "manchester united"
+      ],
+      "tokens": [
+        "sky",
+        "sports",
+        "nbsp",
+        "sign",
+        "deal",
+        "gabriel",
+        "year",
+        "starlet",
+        "agree",
+        "transfer",
+        "old",
+        "united",
+        "news",
+        "madrid",
+        "real",
+        "manchester"
+      ],
+      "ts": 1798733837.0
     }
   ],
-  "last_news_ts": 1798731165.0,
-  "last_post_ts": 1798732950.3246229,
+  "last_news_ts": 1798734482.0,
+  "last_post_ts": 1798734756.9566941,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798732950.505491,
+  "last_news_post_ts": 1798734757.3259928,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
