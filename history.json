@@ -285,7 +285,13 @@
     "sig_790df07a933dfe",
     "news_https://www.skysports.com/football/live-blog/12040/13176154/scottish-premiership-news-transfers-rumours-gossip-and-more",
     "title_74e8a5e84db1",
-    "sig_dec416fcb718ea"
+    "sig_dec416fcb718ea",
+    "news_https://www.bbc.co.uk/sport/football/videos/cxlyldde3g24o",
+    "title_6cc21cf2e39c",
+    "sig_0b85e18c84bdcf",
+    "news_https://www.bbc.co.uk/sport/football/videos/c3x225gggg2ro",
+    "title_511531feeca9",
+    "sig_95cacd723bd365"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -367,7 +373,8 @@
     "Rest in peace, trailblazer. 🕊️\n\nSteve Stacey, the first footballer of African-American heritage to play in the English football league after appearing for Wrexham in 1966, has passed away at the age of 82.\n\nHow will you remember his historic legacy in English football?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Match predictions unlocked! 🎙️⚽\n\nRick and Lloyd gather an ex-player, a journalist, and a tactics analyst on Football Daily to share their latest forecasts.\n\nWho are you backing to win this weekend?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Old Firm derby day! 🏴󠁧󠁢󠁳󠁣󠁴󠁿🔥\n\nRangers could take a massive step toward ending Celtic's Premiership dominance in their first meeting of 2027.\n\nWill Rangers secure a historic victory today?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Old Firm derby gets futuristic! 🚨📱\n\nThe referee for the upcoming Old Firm match has been revealed as RefCam prepares for its Scottish Premiership debut.\n\nWill this new technology change how we view massive fixtures?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Old Firm derby gets futuristic! 🚨📱\n\nThe referee for the upcoming Old Firm match has been revealed as RefCam prepares for its Scottish Premiership debut.\n\nWill this new technology change how we view massive fixtures?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Emery left fuming by VAR! 😡⚽️\n\nAston Villa manager Unai Emery bemoaned the role of VAR after Tyrone Mings was sent off in the first half of their 5-2 defeat to Liverpool in the Premier League.\n\nDid VAR ruin this match?\n\n#PremierLeague #Liverpool #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2896,12 +2903,75 @@
         "premiership"
       ],
       "ts": 1798720920.0
+    },
+    {
+      "title": "Liverpool score five as they fight back to beat 10-man Villa",
+      "entities": [
+        "aston villa",
+        "tyrone mings",
+        "villa liverpool"
+      ],
+      "tokens": [
+        "mings",
+        "tyrone",
+        "back",
+        "sent",
+        "fight",
+        "villa",
+        "five",
+        "aston",
+        "score",
+        "come",
+        "liverpool",
+        "beat",
+        "off",
+        "half",
+        "down",
+        "man"
+      ],
+      "ts": 1798672231.0
+    },
+    {
+      "title": "'I don't agree' - VAR frustrates Emery after Mings red card",
+      "entities": [
+        "mings",
+        "tyrone mings",
+        "var",
+        "aston villa",
+        "emery",
+        "unai emery"
+      ],
+      "tokens": [
+        "sent",
+        "tyrone",
+        "aston",
+        "defeat",
+        "liverpool",
+        "unai",
+        "league",
+        "emery",
+        "premier",
+        "mings",
+        "frustrates",
+        "villa",
+        "var",
+        "red",
+        "don",
+        "off",
+        "card",
+        "agree",
+        "role",
+        "manager",
+        "bemoans",
+        "half"
+      ],
+      "ts": 1798673570.0
     }
   ],
   "last_news_ts": 1798746503.0,
-  "last_post_ts": 1798755426.5321712,
+  "last_post_ts": 1798757230.89727,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798755427.4121375,
+  "last_news_post_ts": 1798757231.3008442,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
