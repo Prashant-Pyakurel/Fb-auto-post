@@ -142,7 +142,13 @@
     "sig_793393ce4aca89",
     "news_https://www.bbc.co.uk/sport/football/articles/c8dxxnqx9d0xo",
     "title_c9c3fb396616",
-    "sig_228275cc74d07b"
+    "sig_228275cc74d07b",
+    "news_https://www.bbc.co.uk/sport/football/articles/cx4gg2mj93lvo",
+    "title_78e871604b37",
+    "sig_57d6aeae14ea8b",
+    "news_https://news.google.com/rss/articles/CBMisAFBVV95cUxOZTlzRFE4VFRlSS1sbWVGaTBpNTEyX3R6SWFaSmN4dm9sS0lCcUVUQ1g2UWZGaVhCVVhTbEZ5Rkw4bnJsdW16UWlzU1NvbkNGaFVSMlVpOVpsZmdzcWpxd1c1S1J5dXlucUs4cEZlaU03RHJBQk9BZGpQQ2NUTDdfcDc4cnlkbFlIVllBZ3Azc2NUMzB6cVY1dmp2cm94REtyS1Q0MmxUVDhBRnJQaHJ5Yg",
+    "title_6dd14bcd653f",
+    "sig_d7dae4bb5e38bc"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -192,7 +198,8 @@
     "Drama in the Premiership! ⚽🔥\n\nKilmarnock secured a 2-1 victory against Falkirk in Scottish Premiership action.\n\nCan Kilmarnock maintain this winning momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Troy Deeney is back with his Premier League XI! 📋⚽\n\nEvery week, the pundit picks his standout performers from the latest round of fixtures.\n\nDo you agree with his choices?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Defensive disasterclass at the Coventry Stadium! 📉\n\nMatch of the Day pundit Stephen Warnock highlighted error after error in the Coventry City defence as Frank Lampard's side suffered a 3-1 home defeat to Brentford in the Premier League.\n\nCan Frank Lampard fix this leaky backline before it's too late? 🤔\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Absolute madness at Ibrox! 🤯⚽️\n\nDundee goalkeeper Owen Goodman received a red card in bizarre circumstances on Wednesday.\n\nWas this a massive howler or pure referee miscommunication?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Absolute madness at Ibrox! 🤯⚽️\n\nDundee goalkeeper Owen Goodman received a red card in bizarre circumstances on Wednesday.\n\nWas this a massive howler or pure referee miscommunication?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Tough times for the academy star? 🔴📉\n\nMikel Arteta admits leaving Myles Lewis-Skelly out of the Arsenal matchday squad has been extremely painful, though he still loves the player.\n\nWould you start him next weekend? 🤔\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1373,12 +1380,68 @@
         "unpicking"
       ],
       "ts": 1798675584.0
+    },
+    {
+      "title": "'He's a player I love' - Arteta rules out Lewis-Skelly move",
+      "entities": [
+        "myles lewis-skelly",
+        "lewis-skelly",
+        "mikel arteta",
+        "arteta",
+        "he's"
+      ],
+      "tokens": [
+        "rules",
+        "matchday",
+        "skelly",
+        "out",
+        "arsenal",
+        "still",
+        "painful",
+        "loves",
+        "extremely",
+        "mikel",
+        "leaving",
+        "move",
+        "player",
+        "lewis",
+        "arteta",
+        "myles",
+        "squad",
+        "love"
+      ],
+      "ts": 1798674338.0
+    },
+    {
+      "title": "Arteta sends Lewis-Skelly ‘powerful message’ as Romano clarifies Arsenal stance - TEAMtalk",
+      "entities": [
+        "teamtalk arteta",
+        "lewis-skelly",
+        "teamtalk",
+        "arteta",
+        "romano"
+      ],
+      "tokens": [
+        "skelly",
+        "arsenal",
+        "clarifies",
+        "powerful",
+        "stance",
+        "message",
+        "sends",
+        "teamtalk",
+        "lewis",
+        "arteta",
+        "nbsp",
+        "romano"
+      ],
+      "ts": 1798671292.0
     }
   ],
   "last_news_ts": 1798678689.0,
-  "last_post_ts": 1798696031.9926674,
+  "last_post_ts": 1798697833.3973167,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798696032.3029556,
+  "last_news_post_ts": 1798697833.7133353,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
