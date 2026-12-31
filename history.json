@@ -130,7 +130,10 @@
     "sig_0b7b35b53ec9c2",
     "news_https://www.skysports.com/football/kilmarnock-vs-falkirk/report/558456",
     "title_ab0c0cda2ad3",
-    "sig_26fe1c10430aae"
+    "sig_26fe1c10430aae",
+    "news_https://www.bbc.co.uk/sport/football/articles/cmq55wzx0vgyo",
+    "title_7a66049b6f7d",
+    "sig_dfa9ff8fcc5e6d"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -177,7 +180,8 @@
     "An improbable comeback! 🤯🔥\n\nTyrone Mings' red card helped Liverpool secure a 5-2 win at Aston Villa, though persistent flaws remain for the Reds.\n\nWill the real Liverpool now stand up?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "History rewritten! 🏇\n\nBilly Loughnane officially shattered Sir AP McCoy's 2002 record on Wednesday by securing his 307th winner, capping off a record-breaking 2026 campaign.\n\nCan anyone ever top this remarkable milestone?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Pochettino's blueprint at Old Trafford? 👀\n\nJoe Hart says Manchester United are starting to mirror Mauricio Pochettino's tactical style following their 2-0 victory against Sunderland.\n\nAre the Red Devils finally turning a corner under this system?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Drama in the Premiership! ⚽🔥\n\nKilmarnock secured a 2-1 victory against Falkirk in Scottish Premiership action.\n\nCan Kilmarnock maintain this winning momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Drama in the Premiership! ⚽🔥\n\nKilmarnock secured a 2-1 victory against Falkirk in Scottish Premiership action.\n\nCan Kilmarnock maintain this winning momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Troy Deeney is back with his Premier League XI! 📋⚽\n\nEvery week, the pundit picks his standout performers from the latest round of fixtures.\n\nDo you agree with his choices?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1198,12 +1202,39 @@
         "rugby"
       ],
       "ts": 1798666500.0
+    },
+    {
+      "title": "Who has made Troy's Premier League team of the week?",
+      "entities": [
+        "troy's premier league",
+        "who",
+        "troy deeney",
+        "after"
+      ],
+      "tokens": [
+        "round",
+        "league",
+        "who",
+        "gives",
+        "every",
+        "season",
+        "agree",
+        "team",
+        "week",
+        "choices",
+        "made",
+        "deeney",
+        "matches",
+        "troy",
+        "premier"
+      ],
+      "ts": 1798675746.0
     }
   ],
   "last_news_ts": 1798678689.0,
-  "last_post_ts": 1798690633.1866972,
+  "last_post_ts": 1798692421.0393906,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798690633.5939488,
+  "last_news_post_ts": 1798692421.1894116,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
