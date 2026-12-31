@@ -187,7 +187,13 @@
     "sig_595fd41e9ea24d",
     "news_https://www.bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo",
     "title_ab5ed40cf62c",
-    "sig_71a0cc1f492775"
+    "sig_71a0cc1f492775",
+    "news_https://www.bbc.co.uk/sport/football/articles/crq55z5j50vjo",
+    "title_f2dff89f0a73",
+    "sig_545423c59d6cf8",
+    "news_https://www.skysports.com/football/news/12040/13628835/max-dowman-arsenal-midfielder-signs-first-professional-contract-with-gunners-after-turning-17",
+    "title_a09d2e5e74a8",
+    "sig_4c937ee66b9297"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -249,7 +255,8 @@
     "Is Manchester City’s style actually boring? 🤔\n\nInnovative coach Henrik Rydstrom nearly pulled off a dramatic title win with Hammarby after starting eleven points behind in June.\n\nWould you want Rydstrom’s relationism tactics at your club?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Stokes makes his mark! 🏏🔥\n\nBen Stokes scored his first half-century in the BBL during the Adelaide Strikers match against the Melbourne Stars.\n\nCan he replicate this form next?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "What made headlines this year? 📊\n\nBBC Scotland has revealed the most-read Scottish sport stories as a packed 2026 comes to a close.\n\nWhich story surprised you the most?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Pen controversy! 🚨\n\nThe Premier League's Key Match Incidents Panel has ruled that Manchester United should not have been awarded a penalty during their 3-2 defeat at Arsenal on 2 December.\n\nWas this the wrong call?\n\n#PremierLeague #ManUtd #Arsenal #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Pen controversy! 🚨\n\nThe Premier League's Key Match Incidents Panel has ruled that Manchester United should not have been awarded a penalty during their 3-2 defeat at Arsenal on 2 December.\n\nWas this the wrong call?\n\n#PremierLeague #ManUtd #Arsenal #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Future star secured! ✍️🔴\n\nMax Dowman has signed his first professional contract at Arsenal on a deal running until 2029.\n\nHow far can this youngster go in North London?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1888,12 +1895,52 @@
         "panel"
       ],
       "ts": 1798711333.0
+    },
+    {
+      "title": "Arsenal's Dowman signs first professional contract",
+      "entities": [
+        "arsenal's dowman",
+        "max dowman"
+      ],
+      "tokens": [
+        "signs",
+        "until",
+        "running",
+        "max",
+        "deal",
+        "dowman",
+        "2029",
+        "contract",
+        "professional",
+        "arsenal"
+      ],
+      "ts": 1798718481.0
+    },
+    {
+      "title": "Dowman signs first professional Arsenal contract after turning 17",
+      "entities": [
+        "max dowman",
+        "dowman"
+      ],
+      "tokens": [
+        "signs",
+        "signed",
+        "max",
+        "term",
+        "dowman",
+        "long",
+        "contract",
+        "professional",
+        "arsenal",
+        "turning"
+      ],
+      "ts": 1798718400.0
     }
   ],
-  "last_news_ts": 1798715053.0,
-  "last_post_ts": 1798717620.110283,
+  "last_news_ts": 1798718481.0,
+  "last_post_ts": 1798719434.3083665,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798717620.3165276,
+  "last_news_post_ts": 1798719434.6690686,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
