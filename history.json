@@ -205,7 +205,16 @@
     "sig_089a275c0580c3",
     "news_https://news.google.com/rss/articles/CBMiaEFVX3lxTE5yRENPeWF4QUp1TFNwaWstYUlLZjZTUHFycktETkRYVnpONE9SaWl4UktVancwQXRvb2FhM2Q4VHJab2RyYUxoM0YxU1R2MGM3dHRBT3k5QmNGbWFEYWRid0ZOYUR1b0pM",
     "title_a0ac50c773ab",
-    "sig_c382e2f1e15ab5"
+    "sig_c382e2f1e15ab5",
+    "news_https://www.bbc.co.uk/sport/football/articles/cw244qg6n9d2o",
+    "title_5a80cfec2319",
+    "sig_45bf6a2096beda",
+    "news_https://www.skysports.com/football/news/12040/13628918/daniel-farke-leeds-manager-signs-new-contract-until-the-summer-of-2029",
+    "title_00dff61c42ef",
+    "sig_c811bef9b1e2ca",
+    "news_https://football-italia.net/official-hermoso-signs-new-roma-deal",
+    "title_0166d2540ecd",
+    "sig_d9685e331e8765"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -271,7 +280,8 @@
     "Future star secured! ✍️🔴\n\nMax Dowman has signed his first professional contract at Arsenal on a deal running until 2029.\n\nHow far can this youngster go in North London?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The race is on! 🌟\n\nThe battle for a spot in the British South Asians in Football Team of the Season is heating up at the halfway stage.\n\nWho makes your XI so far?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Championship chaos incoming! 🚨\n\nBBC Sport correspondents break down the hopes and fears for all 24 clubs ahead of the January transfer window.\n\nWill your club splash the cash this month?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "The next generation of superstars! 🌟⚽\n\nBBC Sport highlights the key wonder kids and major transfer sagas to watch out for throughout 2027.\n\nWhich young prospect will dominate world football this year?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "The next generation of superstars! 🌟⚽\n\nBBC Sport highlights the key wonder kids and major transfer sagas to watch out for throughout 2027.\n\nWhich young prospect will dominate world football this year?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Long-term vision secured! 📝⚽\n\nLeeds manager Daniel Farke has signed a new deal with the club until the summer of 2029, as reported by Sky Sports Football.\n\nIs he the man to take Leeds all the way back to the top?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2056,12 +2066,83 @@
         "kids"
       ],
       "ts": 1798704356.0
+    },
+    {
+      "title": "Farke signs new Leeds deal until 2029",
+      "entities": [
+        "farke",
+        "daniel farke",
+        "leeds united",
+        "leeds"
+      ],
+      "tokens": [
+        "manager",
+        "stay",
+        "until",
+        "club",
+        "daniel",
+        "extend",
+        "united",
+        "signs",
+        "2029",
+        "farke",
+        "deal",
+        "leeds"
+      ],
+      "ts": 1798725590.0
+    },
+    {
+      "title": "Farke signs new Leeds contract",
+      "entities": [
+        "farke",
+        "daniel farke",
+        "leeds"
+      ],
+      "tokens": [
+        "leeds",
+        "manager",
+        "until",
+        "summer",
+        "signed",
+        "club",
+        "daniel",
+        "signs",
+        "2029",
+        "farke",
+        "deal",
+        "contract"
+      ],
+      "ts": 1798725600.0
+    },
+    {
+      "title": "Official: Hermoso signs new Roma deal until 2028",
+      "entities": [
+        "mario hermoso",
+        "official",
+        "hermoso"
+      ],
+      "tokens": [
+        "keeps",
+        "roma",
+        "until",
+        "2028",
+        "official",
+        "announced",
+        "mario",
+        "signed",
+        "him",
+        "signs",
+        "deal",
+        "hermoso",
+        "contract"
+      ],
+      "ts": 1798653937.0
     }
   ],
-  "last_news_ts": 1798721340.0,
-  "last_post_ts": 1798724861.3898652,
+  "last_news_ts": 1798725600.0,
+  "last_post_ts": 1798726635.6229358,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798724861.7791111,
+  "last_news_post_ts": 1798726636.0403717,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
