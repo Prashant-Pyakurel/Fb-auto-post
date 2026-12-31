@@ -151,7 +151,10 @@
     "sig_d7dae4bb5e38bc",
     "news_https://www.bbc.co.uk/sport/football/articles/cwn77gzr7g45o",
     "title_8388f345aefa",
-    "sig_c8954acf893c43"
+    "sig_c8954acf893c43",
+    "news_https://www.skysports.com/cricket/news/12040/13628607/england-in-south-africa-jofra-archer-out-liam-patterson-white-in-how-might-tourists-line-up-for-deciding-cape-town-test",
+    "title_ca870da6ff93",
+    "sig_3a7be5c998497a"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -203,7 +206,8 @@
     "Defensive disasterclass at the Coventry Stadium! 📉\n\nMatch of the Day pundit Stephen Warnock highlighted error after error in the Coventry City defence as Frank Lampard's side suffered a 3-1 home defeat to Brentford in the Premier League.\n\nCan Frank Lampard fix this leaky backline before it's too late? 🤔\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Absolute madness at Ibrox! 🤯⚽️\n\nDundee goalkeeper Owen Goodman received a red card in bizarre circumstances on Wednesday.\n\nWas this a massive howler or pure referee miscommunication?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Tough times for the academy star? 🔴📉\n\nMikel Arteta admits leaving Myles Lewis-Skelly out of the Arsenal matchday squad has been extremely painful, though he still loves the player.\n\nWould you start him next weekend? 🤔\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Time to test your football IQ! 🧠\n\nBBC Football dropped today's Who Am I?, Five in Five, and Brainteaser challenges.\n\nHow many can you solve today? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Time to test your football IQ! 🧠\n\nBBC Football dropped today's Who Am I?, Five in Five, and Brainteaser challenges.\n\nHow many can you solve today? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Big selection call looming! 🏏❓\n\nSky Sports reports that England could drop Jofra Archer for the upcoming Cape Town Test.\n\nWould you leave him out of the attack?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1464,12 +1468,43 @@
         "plus"
       ],
       "ts": 1798698543.0
+    },
+    {
+      "title": "Archer out? Uncapped spinner in? How will England attack look in final Test?",
+      "entities": [
+        "how",
+        "jofra archer",
+        "uncapped",
+        "england",
+        "test",
+        "cape town test",
+        "could england",
+        "archer"
+      ],
+      "tokens": [
+        "spinner",
+        "how",
+        "really",
+        "look",
+        "final",
+        "uncapped",
+        "england",
+        "town",
+        "test",
+        "drop",
+        "cape",
+        "jofra",
+        "archer",
+        "out",
+        "attack"
+      ],
+      "ts": 1798700400.0
     }
   ],
-  "last_news_ts": 1798698543.0,
-  "last_post_ts": 1798699634.363,
+  "last_news_ts": 1798700400.0,
+  "last_post_ts": 1798701423.4622803,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798699634.7838113,
+  "last_news_post_ts": 1798701423.6100352,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
