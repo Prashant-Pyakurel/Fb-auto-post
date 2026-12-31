@@ -163,7 +163,13 @@
     "sig_7e020291bc9c45",
     "news_https://www.skysports.com/darts/news/12040/13628631/world-darts-championship-gary-anderson-ross-smith-alan-soutar-and-ryan-joyce-vying-for-place-in-the-final",
     "title_1229715d0cae",
-    "sig_f7e5e07eece388"
+    "sig_f7e5e07eece388",
+    "news_https://www.skysports.com/football/news/12040/13627820/sport-in-2027-premier-league-f1-ryder-cup-rugby-world-cup-the-ashes-pdc-darts-super-league-and-more",
+    "title_5577db98fef4",
+    "sig_21f3a1374c46b4",
+    "news_https://news.google.com/rss/articles/CBMinwFBVV95cUxNcmNKdDBweXpPWlI4Q2IyRHVONXQ0T215bTBDakxIeVlGakt2YUJFUTh0azFpLWE2OHFKcmZqQkxoQlMydUdmMU1CalhpeFpXZVp3T1lLNkZKVTFRNG0zR2NvOHdHOUZhcHpXbWJwejF1OVdwZFMtTFNDQ0EwOThCMWMwY05yLXVxVFRkM3VlWEd5SjF1aXBodFZ4RGRsT00",
+    "title_59ac135a7a7a",
+    "sig_c28cdba81ee09c"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -219,7 +225,8 @@
     "Big selection call looming! 🏏❓\n\nSky Sports reports that England could drop Jofra Archer for the upcoming Cape Town Test.\n\nWould you leave him out of the attack?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Darts heavyweight battle incoming! 🎯🔥\n\nLuke Littler is preparing for the absolute best version of Rob Cross ahead of their World Darts Championship quarter-final.\n\nWho are you backing to reach the semi-finals?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Arrows ready! 🎯🏆\n\nWorld No 1 Luke Littler and Luke Humphries are confirmed headliners for this year's Premier League Darts, leaving the remaining spots up for grabs.\n\nWho should take the final places?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "The other side blown wide open! 🎯🔥\n\nLuke Littler and Luke Humphries stay on track for a semi-final meeting while the opposite half of the World Darts Championship draw turns completely upside down.\n\nWho reaches the final? 👇\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "The other side blown wide open! 🎯🔥\n\nLuke Littler and Luke Humphries stay on track for a semi-final meeting while the opposite half of the World Darts Championship draw turns completely upside down.\n\nWho reaches the final? 👇\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "2027 is shaping up to be an unforgettable sporting year! 🏆⚽\n\nSky Sports Football highlights whether Arsenal can secure back-to-back Premier League titles among the massive storylines to follow.\n\nWill the Gunners retain their crown?\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1604,12 +1611,77 @@
         "head"
       ],
       "ts": 1798704600.0
+    },
+    {
+      "title": "What unmissable sporting moments are coming up in 2027?",
+      "entities": [
+        "ryder cup",
+        "formula",
+        "world champion",
+        "here",
+        "what",
+        "can team europe",
+        "premier legue"
+      ],
+      "tokens": [
+        "ryder",
+        "team",
+        "back",
+        "legue",
+        "coming",
+        "here",
+        "win",
+        "defend",
+        "yet",
+        "formula",
+        "who",
+        "moments",
+        "years",
+        "crowned",
+        "biggest",
+        "follow",
+        "premier",
+        "cup",
+        "world",
+        "unmissable",
+        "promises",
+        "top",
+        "arsenal",
+        "champion",
+        "2027",
+        "europe",
+        "sporting",
+        "what",
+        "titles",
+        "storylines"
+      ],
+      "ts": 1798700400.0
+    },
+    {
+      "title": "What unmissable sporting moments are coming up in 2027? • BCE Football News - b-c-e.us",
+      "entities": [
+        "bce football news",
+        "what"
+      ],
+      "tokens": [
+        "nbsp",
+        "football",
+        "bce",
+        "2027",
+        "moments",
+        "sporting",
+        "unmissable",
+        "coming",
+        "what",
+        "news"
+      ],
+      "ts": 1798700400.0
     }
   ],
   "last_news_ts": 1798704600.0,
-  "last_post_ts": 1798706809.016763,
+  "last_post_ts": 1798708632.4218268,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798706809.2972658,
+  "last_news_post_ts": 1798708632.7354267,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
