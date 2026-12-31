@@ -220,7 +220,13 @@
     "sig_3069d93ebc0861",
     "news_https://www.bbc.co.uk/sport/football/articles/cjn55xl17nl4o",
     "title_150f3a1f5aea",
-    "sig_0f4452c66ae14f"
+    "sig_0f4452c66ae14f",
+    "news_https://www.bbc.co.uk/sport/football/articles/cmx22eqvyr2do",
+    "title_53e249737b9b",
+    "sig_5c6769e9f41516",
+    "news_https://news.google.com/rss/articles/CBMiaEFVX3lxTE9uaWpSbW8xZDNGTFVsR3BySTloRVY3MGc4YjVXaXFXNEdIQUJVUEtmMmlZMzk2V2JtaU00M1pzX1FwOEx2WWFtTHdJSm5SYzJGT3R3RDVsaGYtbnJjUlJrczFidERHTmlY",
+    "title_482badbefda2",
+    "sig_050943ae0b8bf8"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -289,7 +295,8 @@
     "The next generation of superstars! 🌟⚽\n\nBBC Sport highlights the key wonder kids and major transfer sagas to watch out for throughout 2027.\n\nWhich young prospect will dominate world football this year?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Long-term vision secured! 📝⚽\n\nLeeds manager Daniel Farke has signed a new deal with the club until the summer of 2029, as reported by Sky Sports Football.\n\nIs he the man to take Leeds all the way back to the top?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Early business on the horizon? 🚨⚽\n\nSky Sports reports that David Moyes is keen to get Everton's January deals done early.\n\nWould you back this approach for the Toffees?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "New year, new EFL action! ⚽🔥\n\nBBC Sport highlights five key things to watch in the first round of fixtures for 2027.\n\nWho are you backing to start the year strong?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "New year, new EFL action! ⚽🔥\n\nBBC Sport highlights five key things to watch in the first round of fixtures for 2027.\n\nWho are you backing to start the year strong?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Can Chris Sutton beat a Spurs artist? 🎙️⚽\n\nBBC expert Chris Sutton faces singer-songwriter Nippa alongside BBC readers and AI for the midweek Premier League predictions.\n\nWho comes out on top in this round?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2190,12 +2197,70 @@
         "beginnings"
       ],
       "ts": 1798729556.0
+    },
+    {
+      "title": "Sutton's predictions v singer-songwriter & Spurs fan Nippa",
+      "entities": [
+        "nippa",
+        "sutton's",
+        "spurs",
+        "bbc",
+        "nippa bbc sport",
+        "chris sutton"
+      ],
+      "tokens": [
+        "midweek",
+        "bbc",
+        "football",
+        "chris",
+        "sutton",
+        "plus",
+        "singer",
+        "expert",
+        "predictions",
+        "readers",
+        "songwriter",
+        "league",
+        "fixtures",
+        "fan",
+        "sport",
+        "premier",
+        "nippa",
+        "spurs",
+        "takes"
+      ],
+      "ts": 1798731165.0
+    },
+    {
+      "title": "Premier League predictions: Chris Sutton v singer-songwriter & Spurs fan Nippa - & AI - BBC",
+      "entities": [
+        "nippa",
+        "spurs",
+        "bbc",
+        "bbc premier league",
+        "chris sutton"
+      ],
+      "tokens": [
+        "league",
+        "sutton",
+        "nippa",
+        "singer",
+        "spurs",
+        "bbc",
+        "predictions",
+        "chris",
+        "fan",
+        "nbsp",
+        "songwriter",
+        "premier"
+      ],
+      "ts": 1798731165.0
     }
   ],
-  "last_news_ts": 1798729556.0,
-  "last_post_ts": 1798731166.4252112,
+  "last_news_ts": 1798731165.0,
+  "last_post_ts": 1798732950.3246229,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798731166.802391,
+  "last_news_post_ts": 1798732950.505491,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
