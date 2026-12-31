@@ -256,7 +256,13 @@
     "sig_bf92b139ecae82",
     "news_https://www.bbc.co.uk/sport/football/articles/cm4gg2qyxv12o",
     "title_24be2f6ac215",
-    "sig_4d77c1abcbc6af"
+    "sig_4d77c1abcbc6af",
+    "news_https://www.bbc.co.uk/sport/football/articles/cmrllk63201no",
+    "title_d00777dfb17c",
+    "sig_8830a0d8bf3c43",
+    "news_https://news.google.com/rss/articles/CBMia0FVX3lxTFB3ZTRxeDdJTnpmVFh4bTdjM2xHSlAta2FxX0YtNllvTEpPa0JWNmp4MzdodjBfZzA2amJrdWRheWZqVUFhWk1hdEQxZENRSmlyRVZGTVJqUVgyZEdmdDloUlJpMUFrUklVQUM0",
+    "title_4fa16e01eeb8",
+    "sig_69c6b071fd583f"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -332,7 +338,8 @@
     "Toffees takeover latest! 🔵⌛\n\nEverton are optimistic they will secure new owners by the summer of 2027 as ongoing sale discussions continue to progress.\n\nHow soon do Toffees fans want this sorted?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Phil Parkinson sets his sights higher! 📈\n\nThe Wrexham boss highlighted his team's consistency and current good groove as they chase a Premier League promotion bid.\n\nCan Parkinson guide them all the way to the top flight?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Shock selection at Stamford Bridge! 🚨🔵\n\nChelsea boss Xabi Alonso turned to 18-year-old Chizaram Ezenwata ahead of Danny Welbeck and Estevao when Joao Pedro was only fit for the bench against Ipswich.\n\nWould you throw him into the starting XI next weekend?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "SENSATIONAL SIGNING! 🚨\nJersey Bulls have secured veteran striker Brett Pitman on a short-term deal.\nCan the homegrown ex-Bournemouth star fire them to glory?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "SENSATIONAL SIGNING! 🚨\nJersey Bulls have secured veteran striker Brett Pitman on a short-term deal.\nCan the homegrown ex-Bournemouth star fire them to glory?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Winter window incoming! 🚨\n\nBBC Sport has highlighted the star men's footballers who could be on the move during the upcoming transfer period.\n\nWhich player does your club need to sign this January?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2598,12 +2605,54 @@
         "basis"
       ],
       "ts": 1798733224.0
+    },
+    {
+      "title": "The men's footballers who could be on the move in January",
+      "entities": [
+        "january bbc sport",
+        "the"
+      ],
+      "tokens": [
+        "looks",
+        "bbc",
+        "winter",
+        "men",
+        "sport",
+        "star",
+        "january",
+        "who",
+        "footballers",
+        "transfer",
+        "move",
+        "window",
+        "some"
+      ],
+      "ts": 1798744050.0
+    },
+    {
+      "title": "The men's footballers who could be on the move in January - BBC",
+      "entities": [
+        "january",
+        "bbc",
+        "bbc the",
+        "the"
+      ],
+      "tokens": [
+        "bbc",
+        "men",
+        "january",
+        "who",
+        "footballers",
+        "nbsp",
+        "move"
+      ],
+      "ts": 1798744050.0
     }
   ],
-  "last_news_ts": 1798736519.0,
-  "last_post_ts": 1798743748.1659534,
+  "last_news_ts": 1798744050.0,
+  "last_post_ts": 1798745558.9148273,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798743748.3942363,
+  "last_news_post_ts": 1798745559.320295,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
