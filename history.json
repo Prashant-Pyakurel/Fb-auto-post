@@ -103,7 +103,10 @@
     "sig_5318112f95d976",
     "news_https://www.skysports.com/football/news/12040/13628262/aaron-ramsey-appointed-bristol-city-head-coach-former-cardiff-city-captain-joins-robins-from-oxford-united",
     "title_593ae7da58df",
-    "sig_76c9647ef301e6"
+    "sig_76c9647ef301e6",
+    "news_https://www.bbc.co.uk/sport/football/articles/cmp331yd7r5lo",
+    "title_0cc6a08b8394",
+    "sig_f99fc7731cab62"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -146,7 +149,8 @@
     "Marcus Rashford's resurgence changes everything! 🚨⚽\n\nHis recent form completely dictates Manchester United's January transfer window strategy and future squad plans.\n\nWill the forward stay at Old Trafford?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Summer switch on the cards? 🚨\n\nSky Sports reports that Leipzig have encouraged Arsenal to wait until the summer transfer window for Nusa.\n\nWould he be a strong addition for the Gunners?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Furious on the touchline! 😡📉\n\nNewcastle head coach Matthias Jaissle claimed the fourth official made the wrong call on a throw-in moments before Dan Burn saw red for a high challenge against Nottingham Forest.\n\nDid the officials cost Newcastle here? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "New chapter begins! 🚨\n\nBristol City have officially appointed Oxford United boss Aaron Ramsey as their new head coach.\n\nCan he lead them to success?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "New chapter begins! 🚨\n\nBristol City have officially appointed Oxford United boss Aaron Ramsey as their new head coach.\n\nCan he lead them to success?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "An improbable comeback! 🤯🔥\n\nTyrone Mings' red card helped Liverpool secure a 5-2 win at Aston Villa, though persistent flaws remain for the Reds.\n\nWill the real Liverpool now stand up?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -886,12 +890,42 @@
         "captain"
       ],
       "ts": 1798650000.0
+    },
+    {
+      "title": "A sliding doors moment - so will the real Liverpool now stand up?",
+      "entities": [
+        "tyrone mings'",
+        "aston villa"
+      ],
+      "tokens": [
+        "persistent",
+        "sliding",
+        "moment",
+        "win",
+        "comeback",
+        "card",
+        "mings",
+        "villa",
+        "aston",
+        "real",
+        "helps",
+        "doors",
+        "liverpool",
+        "flaws",
+        "stand",
+        "improbable",
+        "tyrone",
+        "red",
+        "concerns",
+        "remain"
+      ],
+      "ts": 1798678689.0
     }
   ],
-  "last_news_ts": 1798675729.0,
-  "last_post_ts": 1798683455.8848908,
+  "last_news_ts": 1798678689.0,
+  "last_post_ts": 1798685225.512505,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798683456.191432,
+  "last_news_post_ts": 1798685225.841653,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
