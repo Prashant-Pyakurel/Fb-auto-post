@@ -82,7 +82,13 @@
     "post_560715",
     "post_560721",
     "post_560717",
-    "post_560713"
+    "post_560713",
+    "news_https://www.bbc.co.uk/sport/football/articles/c65yy5xl4k5qo",
+    "title_aed32edc8337",
+    "sig_6574dfd9f38acd",
+    "news_https://news.google.com/rss/articles/CBMimwFBVV95cUxQOXhSdTdETTBwaGlhTWoxeHFhLU1IZnk1X2dGalBNWE9sY0xkRWZ2dS1rM29EZnBqNm5EYUtTdUFFZTFsTHZFR3BJN3VrNHZmRmtyNDQ3UGpZREN2SVFoVFN2ak5MTjFyZFZITGw5X2J1V2l6azhiT2lqeVp6LU5jVzZLWC1iZ2dTZk1raXRMNXlqNGlYOFNqN3RDZw",
+    "title_2e85fb389796",
+    "sig_8a33e2ddb7f39d"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -121,7 +127,8 @@
     "Stalemate on Tyneside! 🤝\n\nNewcastle United and Nottingham Forest share the spoils following a scoreless draw at St James' Park.\n\nCan either side find their clinical edge before their next fixture?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Bournemouth take the spoils on the road! 🍒⚽\n\nAFC Bournemouth secured a 2-0 victory against Crystal Palace FC in this Premier League fixture.\n\nHow impressed were you with the Cherries' away performance today?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Red Devils secure a solid home victory! 🔴⚽\n\nManchester United take all three points against Sunderland with a clean sheet at Old Trafford.\n\nHow far can United go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Bees claim three points on the road! 🐝⚽\n\nBrentford secured a 3-1 victory against Coventry City in Premier League action.\n\nCan the Bees carry this winning momentum into their next fixture?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Bees claim three points on the road! 🐝⚽\n\nBrentford secured a 3-1 victory against Coventry City in Premier League action.\n\nCan the Bees carry this winning momentum into their next fixture?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Marcus Rashford's resurgence changes everything! 🚨⚽\n\nHis recent form completely dictates Manchester United's January transfer window strategy and future squad plans.\n\nWill the forward stay at Old Trafford?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -644,12 +651,75 @@
         "daryl"
       ],
       "ts": 1798648920.0
+    },
+    {
+      "title": "Why Man Utd's January agenda hangs on Rashford's future",
+      "entities": [
+        "marcus rashford's",
+        "why man utd's january",
+        "january",
+        "manchester united",
+        "rashford's"
+      ],
+      "tokens": [
+        "changed",
+        "rashford",
+        "stays",
+        "utd",
+        "dictate",
+        "mood",
+        "him",
+        "january",
+        "whether",
+        "united",
+        "manchester",
+        "hangs",
+        "marcus",
+        "agenda",
+        "strategy",
+        "future",
+        "recent",
+        "around",
+        "man",
+        "why",
+        "form"
+      ],
+      "ts": 1798675729.0
+    },
+    {
+      "title": "Manchester United have inquired about both Antonio Rudiger and Eder Militao ahead of a potential January move - Yahoo Sports",
+      "entities": [
+        "antonio rudiger",
+        "yahoo sports manchester united",
+        "manchester united",
+        "january",
+        "eder militao",
+        "yahoo sports"
+      ],
+      "tokens": [
+        "potential",
+        "ahead",
+        "sports",
+        "manchester",
+        "yahoo",
+        "eder",
+        "move",
+        "rudiger",
+        "inquired",
+        "january",
+        "nbsp",
+        "antonio",
+        "united",
+        "both",
+        "militao"
+      ],
+      "ts": 1798649700.0
     }
   ],
-  "last_news_ts": 1798649100.0,
-  "last_post_ts": 1798676197.3006153,
+  "last_news_ts": 1798675729.0,
+  "last_post_ts": 1798678025.7536736,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798676197.3014324,
+  "last_news_post_ts": 1798678025.9986606,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
