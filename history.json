@@ -214,7 +214,10 @@
     "sig_c811bef9b1e2ca",
     "news_https://football-italia.net/official-hermoso-signs-new-roma-deal",
     "title_0166d2540ecd",
-    "sig_d9685e331e8765"
+    "sig_d9685e331e8765",
+    "news_https://www.skysports.com/football/live-blog/12040/13279303/everton-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "title_9b1517f8978f",
+    "sig_3069d93ebc0861"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -281,7 +284,8 @@
     "The race is on! 🌟\n\nThe battle for a spot in the British South Asians in Football Team of the Season is heating up at the halfway stage.\n\nWho makes your XI so far?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Championship chaos incoming! 🚨\n\nBBC Sport correspondents break down the hopes and fears for all 24 clubs ahead of the January transfer window.\n\nWill your club splash the cash this month?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The next generation of superstars! 🌟⚽\n\nBBC Sport highlights the key wonder kids and major transfer sagas to watch out for throughout 2027.\n\nWhich young prospect will dominate world football this year?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Long-term vision secured! 📝⚽\n\nLeeds manager Daniel Farke has signed a new deal with the club until the summer of 2029, as reported by Sky Sports Football.\n\nIs he the man to take Leeds all the way back to the top?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Long-term vision secured! 📝⚽\n\nLeeds manager Daniel Farke has signed a new deal with the club until the summer of 2029, as reported by Sky Sports Football.\n\nIs he the man to take Leeds all the way back to the top?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Early business on the horizon? 🚨⚽\n\nSky Sports reports that David Moyes is keen to get Everton's January deals done early.\n\nWould you back this approach for the Toffees?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2137,12 +2141,32 @@
         "contract"
       ],
       "ts": 1798653937.0
+    },
+    {
+      "title": "Everton latest: Moyes keen to get January business done early",
+      "entities": [
+        "everton",
+        "january",
+        "moyes"
+      ],
+      "tokens": [
+        "everton",
+        "moyes",
+        "get",
+        "business",
+        "keen",
+        "january",
+        "latest",
+        "early",
+        "done"
+      ],
+      "ts": 1798726200.0
     }
   ],
-  "last_news_ts": 1798725600.0,
-  "last_post_ts": 1798726635.6229358,
+  "last_news_ts": 1798726200.0,
+  "last_post_ts": 1798728993.8669798,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798726636.0403717,
+  "last_news_post_ts": 1798728994.2087212,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
