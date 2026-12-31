@@ -157,7 +157,10 @@
     "sig_3a7be5c998497a",
     "news_https://www.skysports.com/darts/news/12040/13628632/luke-littler-expecting-absolute-best-from-rob-cross-in-world-darts-championship-quarter-final-match",
     "title_b163e063981c",
-    "sig_34ab74446a8145"
+    "sig_34ab74446a8145",
+    "news_https://www.skysports.com/darts/news/12040/13628140/premier-league-darts-2027-who-will-join-luke-littler-and-luke-humphries-for-the-10-player-tournament",
+    "title_03178e044f8c",
+    "sig_7e020291bc9c45"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -211,7 +214,8 @@
     "Tough times for the academy star? 🔴📉\n\nMikel Arteta admits leaving Myles Lewis-Skelly out of the Arsenal matchday squad has been extremely painful, though he still loves the player.\n\nWould you start him next weekend? 🤔\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Time to test your football IQ! 🧠\n\nBBC Football dropped today's Who Am I?, Five in Five, and Brainteaser challenges.\n\nHow many can you solve today? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Big selection call looming! 🏏❓\n\nSky Sports reports that England could drop Jofra Archer for the upcoming Cape Town Test.\n\nWould you leave him out of the attack?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Darts heavyweight battle incoming! 🎯🔥\n\nLuke Littler is preparing for the absolute best version of Rob Cross ahead of their World Darts Championship quarter-final.\n\nWho are you backing to reach the semi-finals?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Darts heavyweight battle incoming! 🎯🔥\n\nLuke Littler is preparing for the absolute best version of Rob Cross ahead of their World Darts Championship quarter-final.\n\nWho are you backing to reach the semi-finals?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Arrows ready! 🎯🏆\n\nWorld No 1 Luke Littler and Luke Humphries are confirmed headliners for this year's Premier League Darts, leaving the remaining spots up for grabs.\n\nWho should take the final places?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1530,12 +1534,41 @@
         "clash"
       ],
       "ts": 1798700400.0
+    },
+    {
+      "title": "Who has qualified for Premier League Darts and who's in contention?",
+      "entities": [
+        "world no",
+        "luke humphries",
+        "premier league darts",
+        "luke littler",
+        "who"
+      ],
+      "tokens": [
+        "alongside",
+        "league",
+        "contention",
+        "premier",
+        "darts",
+        "defending",
+        "humphries",
+        "luke",
+        "littler",
+        "who",
+        "champion",
+        "join",
+        "qualified",
+        "world",
+        "year",
+        "headline"
+      ],
+      "ts": 1798704000.0
     }
   ],
-  "last_news_ts": 1798700400.0,
-  "last_post_ts": 1798703232.131003,
+  "last_news_ts": 1798704000.0,
+  "last_post_ts": 1798705027.785177,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798703232.445494,
+  "last_news_post_ts": 1798705027.9767334,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
