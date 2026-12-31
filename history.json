@@ -178,7 +178,10 @@
     "sig_d31b3c2a9d2aa9",
     "news_https://news.google.com/rss/articles/CBMi-gFBVV95cUxPczBnVFBxLVJ0MXBnY3lyQW9BUXhqSzR2c3lJUkJiZXBTeUwySWhCV0V5R1ZhWTczN2I4RXV0cVhJd1VpX3hkUjQySTkxRU9XX1ZvYlhtWTdtTkFXM3lwMy16V1BsbDAxUHNLUm9tRE5XNU5hMG5maTNOWDZnakZIQ0JULVg2aWFJRTFhdmlDUjVvQlVsd2ZRb1JXTmwwczR4M3BuRHdWQ21TUTRKa2FOSERpS0lpdXRWM2w5Q0dZYlZUQmROc2NzbGFaN05YN01kTHpka2NVaGdSTldEN01Ga21sN2RLeWRwa3FtMHFwT29zekVLNjhRTUNB",
     "title_36634ff7a601",
-    "sig_b8adef779f34cd"
+    "sig_b8adef779f34cd",
+    "news_https://www.skysports.com/watch/video/13628864/cricket-ben-stokes-hit-his-first-half-century-in-the-big-bash-league",
+    "title_2feb9e13d7cf",
+    "sig_d4f49424cf6f70"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -237,7 +240,8 @@
     "The other side blown wide open! 🎯🔥\n\nLuke Littler and Luke Humphries stay on track for a semi-final meeting while the opposite half of the World Darts Championship draw turns completely upside down.\n\nWho reaches the final? 👇\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "2027 is shaping up to be an unforgettable sporting year! 🏆⚽\n\nSky Sports Football highlights whether Arsenal can secure back-to-back Premier League titles among the massive storylines to follow.\n\nWill the Gunners retain their crown?\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "A familiar face returns! 🟡\n\nOxford United have appointed their former manager Michael Appleton as interim head coach.\n\nCan he spark an immediate turnaround for the club?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Is Manchester City’s style actually boring? 🤔\n\nInnovative coach Henrik Rydstrom nearly pulled off a dramatic title win with Hammarby after starting eleven points behind in June.\n\nWould you want Rydstrom’s relationism tactics at your club?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Is Manchester City’s style actually boring? 🤔\n\nInnovative coach Henrik Rydstrom nearly pulled off a dramatic title win with Hammarby after starting eleven points behind in June.\n\nWould you want Rydstrom’s relationism tactics at your club?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Stokes makes his mark! 🏏🔥\n\nBen Stokes scored his first half-century in the BBL during the Adelaide Strikers match against the Melbourne Stars.\n\nCan he replicate this form next?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1788,12 +1792,43 @@
         "rydstrom"
       ],
       "ts": 1798711283.0
+    },
+    {
+      "title": "'Beautiful!' - Stokes hits first half-century in Big Bash",
+      "entities": [
+        "adelaide strikers",
+        "melbourne stars",
+        "big bash ben stokes",
+        "bbl",
+        "stokes",
+        "beautiful"
+      ],
+      "tokens": [
+        "bash",
+        "ben",
+        "adelaide",
+        "hit",
+        "during",
+        "strikers",
+        "stars",
+        "melbourne",
+        "bbl",
+        "match",
+        "half",
+        "hits",
+        "stokes",
+        "century",
+        "against",
+        "beautiful",
+        "big"
+      ],
+      "ts": 1798711980.0
     }
   ],
-  "last_news_ts": 1798711283.0,
-  "last_post_ts": 1798712227.070966,
+  "last_news_ts": 1798711980.0,
+  "last_post_ts": 1798714027.048006,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798712227.3594632,
+  "last_news_post_ts": 1798714027.1689372,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
