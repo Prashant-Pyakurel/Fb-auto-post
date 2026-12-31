@@ -109,7 +109,22 @@
     "sig_f99fc7731cab62",
     "news_https://www.skysports.com/racing/news/12040/13628601/billy-loughnane-champion-jockey-breaks-record-for-most-winners-in-a-calendar-year",
     "title_755c376d4703",
-    "sig_2bea13a107c87f"
+    "sig_2bea13a107c87f",
+    "news_https://www.bbc.co.uk/sport/football/videos/crkgv00eq2z2o",
+    "title_fae11ec5d52b",
+    "sig_9cc269baeaca8c",
+    "news_https://www.bbc.co.uk/sport/football/videos/c6m224nj3n0jo",
+    "title_71e5a2c1f34e",
+    "sig_9030d15c02d4db",
+    "news_https://www.bbc.co.uk/sounds/play/p0pwqjvv",
+    "title_480ee0f7c74e",
+    "sig_b24ebad31df962",
+    "news_https://www.bbc.co.uk/sport/football/videos/cmx2258p4dvwo",
+    "title_90b25b8d16cb",
+    "sig_5c22ad24ff3076",
+    "news_https://news.google.com/rss/articles/CBMiugFBVV95cUxORnpkRTBfQnpaajFmOWJuajRJSlNfZzNoT1J0Y21EdUJ4MkJMakw2aHFZNklfR1pSOHg5QWNjVVNDekdLUnRKdVBVdEltRTRQVTllODBNRzNrWWtjanN6WDZ2MUtkUDA0LW13Sk5yNGFqc1hLamRfejgwQUtUSWJmZm1BTkJpQTYxWTJfSmlXckhqUzExTGJIMXVhVDJmSjF6dVNiMW5nNllWQWxBUmIxVlFlSHN0QWg4cnc",
+    "title_c42f3f5de577",
+    "sig_7c4f8ce2ebec51"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -154,7 +169,8 @@
     "Furious on the touchline! 😡📉\n\nNewcastle head coach Matthias Jaissle claimed the fourth official made the wrong call on a throw-in moments before Dan Burn saw red for a high challenge against Nottingham Forest.\n\nDid the officials cost Newcastle here? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "New chapter begins! 🚨\n\nBristol City have officially appointed Oxford United boss Aaron Ramsey as their new head coach.\n\nCan he lead them to success?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "An improbable comeback! 🤯🔥\n\nTyrone Mings' red card helped Liverpool secure a 5-2 win at Aston Villa, though persistent flaws remain for the Reds.\n\nWill the real Liverpool now stand up?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "History rewritten! 🏇\n\nBilly Loughnane officially shattered Sir AP McCoy's 2002 record on Wednesday by securing his 307th winner, capping off a record-breaking 2026 campaign.\n\nCan anyone ever top this remarkable milestone?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "History rewritten! 🏇\n\nBilly Loughnane officially shattered Sir AP McCoy's 2002 record on Wednesday by securing his 307th winner, capping off a record-breaking 2026 campaign.\n\nCan anyone ever top this remarkable milestone?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Pochettino's blueprint at Old Trafford? 👀\n\nJoe Hart says Manchester United are starting to mirror Mauricio Pochettino's tactical style following their 2-0 victory against Sunderland.\n\nAre the Red Devils finally turning a corner under this system?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -956,12 +972,179 @@
         "record"
       ],
       "ts": 1798623840.0
+    },
+    {
+      "title": "Man Utd beat Sunderland to earn consecutive wins",
+      "entities": [
+        "mauricio pochettino's",
+        "old trafford",
+        "man utd",
+        "marcus rashford",
+        "manchester united's",
+        "sunderland",
+        "may"
+      ],
+      "tokens": [
+        "manchester",
+        "man",
+        "pochettino",
+        "may",
+        "fastest",
+        "earn",
+        "beat",
+        "time",
+        "since",
+        "side",
+        "united",
+        "consecutive",
+        "help",
+        "utd",
+        "trafford",
+        "rashford",
+        "goal",
+        "back",
+        "marcus",
+        "old",
+        "mauricio",
+        "secure",
+        "season",
+        "scores",
+        "sunderland",
+        "wins"
+      ],
+      "ts": 1798669716.0
+    },
+    {
+      "title": "Man Utd starting to play like a Pochettino team - Hart",
+      "entities": [
+        "mauricio pochettino's",
+        "old trafford",
+        "manchester united",
+        "pochettino",
+        "man utd",
+        "joe hart",
+        "hart match",
+        "sunderland",
+        "day"
+      ],
+      "tokens": [
+        "manchester",
+        "man",
+        "pochettino",
+        "play",
+        "running",
+        "implement",
+        "day",
+        "team",
+        "pressing",
+        "united",
+        "win",
+        "highlighting",
+        "joe",
+        "utd",
+        "hart",
+        "trafford",
+        "style",
+        "starting",
+        "like",
+        "old",
+        "pundit",
+        "mauricio",
+        "match",
+        "believes",
+        "sunderland"
+      ],
+      "ts": 1798674978.0
+    },
+    {
+      "title": "Man Utd beat Sunderland for back-to-back wins",
+      "entities": [
+        "sunderland",
+        "man utd"
+      ],
+      "tokens": [
+        "arsenal",
+        "liverpool",
+        "utd",
+        "back",
+        "beat",
+        "clear",
+        "comeback",
+        "man",
+        "points",
+        "produce",
+        "stunning",
+        "sunderland",
+        "six",
+        "wins"
+      ],
+      "ts": 1798672980.0
+    },
+    {
+      "title": "'I'm so happy' - Pochettino praises Man Utd after Sunderland win",
+      "entities": [
+        "manchester united",
+        "pochettino",
+        "i'm",
+        "man utd",
+        "mauricio pochettino",
+        "sunderland"
+      ],
+      "tokens": [
+        "victory",
+        "manchester",
+        "man",
+        "pochettino",
+        "expresses",
+        "completing",
+        "praises",
+        "happy",
+        "united",
+        "win",
+        "utd",
+        "following",
+        "back",
+        "premier",
+        "mauricio",
+        "league",
+        "happiness",
+        "sunderland",
+        "wins"
+      ],
+      "ts": 1798672087.0
+    },
+    {
+      "title": "Man Utd transfer target spotted in directors’ box during Sunderland game days before window opens - SPORTbible",
+      "entities": [
+        "sportbible man utd",
+        "sportbible",
+        "sunderland",
+        "man utd"
+      ],
+      "tokens": [
+        "utd",
+        "transfer",
+        "days",
+        "nbsp",
+        "opens",
+        "man",
+        "sunderland",
+        "box",
+        "directors",
+        "target",
+        "window",
+        "sportbible",
+        "during",
+        "spotted",
+        "game"
+      ],
+      "ts": 1798664497.0
     }
   ],
   "last_news_ts": 1798678689.0,
-  "last_post_ts": 1798687016.0602255,
+  "last_post_ts": 1798688810.1278405,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798687016.2415009,
+  "last_news_post_ts": 1798688810.318271,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
