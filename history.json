@@ -270,7 +270,13 @@
     "sig_2f40e642b574c1",
     "news_https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMHY0bW5wUS01aGkxS1JobFBiU0l1Q2ZwTzFKUG0ydTFsd292Qm9sel9mU3FDWUY3T2hpZ1JnR3IzRUNyajZJVE9oVGloa0N2aTBaTkdlS1h3MFhLc2VFTTdQZ1BSY3ZfSVBuZFFzWUE2YVRselJxemNpaHBCZlltQklZMzI1ZzJoNTcw",
     "title_cd01fbba8ded",
-    "sig_cb06fab4789f57"
+    "sig_cb06fab4789f57",
+    "news_https://www.bbc.co.uk/sport/football/articles/c9144x2p6jllo",
+    "title_5ebc6b78ddc5",
+    "sig_245755ecacb1f4",
+    "news_https://news.google.com/rss/articles/CBMigAFBVV95cUxQby1ISUJHSTJMaDk4QUdmal9aWDVVOXgwX2NTQ3JFd1BUQnpsVjJZU21Vdk91eklvUTlPZzI0ak9MeWV4TUl1YjhDVlpmd054aFpHSnJIUE1JTXJDZlhwdUh6TEY0enV0SDdJaFpTTXNaN2hXb2ZRR0RzZ2lEYUZEVQ",
+    "title_776cb297644d",
+    "sig_565a8d915e2a12"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -348,7 +354,8 @@
     "Shock selection at Stamford Bridge! 🚨🔵\n\nChelsea boss Xabi Alonso turned to 18-year-old Chizaram Ezenwata ahead of Danny Welbeck and Estevao when Joao Pedro was only fit for the bench against Ipswich.\n\nWould you throw him into the starting XI next weekend?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "SENSATIONAL SIGNING! 🚨\nJersey Bulls have secured veteran striker Brett Pitman on a short-term deal.\nCan the homegrown ex-Bournemouth star fire them to glory?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Winter window incoming! 🚨\n\nBBC Sport has highlighted the star men's footballers who could be on the move during the upcoming transfer period.\n\nWhich player does your club need to sign this January?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Rest in peace, Don Mackay. 🕊️⚽\n\nBBC Radio Lancashire's Andy Bayes has reflected on the life of the former Blackburn Rovers manager, who has passed away at the age of 86, leaving behind a lasting legacy of belief at the club.\n\nWhat are your fondest memories of his time at Ewood Park?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Rest in peace, Don Mackay. 🕊️⚽\n\nBBC Radio Lancashire's Andy Bayes has reflected on the life of the former Blackburn Rovers manager, who has passed away at the age of 86, leaving behind a lasting legacy of belief at the club.\n\nWhat are your fondest memories of his time at Ewood Park?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Rest in peace, trailblazer. 🕊️\n\nSteve Stacey, the first footballer of African-American heritage to play in the English football league after appearing for Wrexham in 1966, has passed away at the age of 82.\n\nHow will you remember his historic legacy in English football?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2741,12 +2748,67 @@
         "football"
       ],
       "ts": 1798723500.0
+    },
+    {
+      "title": "Black football pioneer Stacey dies aged 82",
+      "entities": [
+        "english",
+        "wrexham",
+        "black",
+        "steve stacey",
+        "african-american",
+        "stacey"
+      ],
+      "tokens": [
+        "wrexham",
+        "dies",
+        "play",
+        "steve",
+        "american",
+        "english",
+        "when",
+        "african",
+        "stacey",
+        "footballer",
+        "appeared",
+        "league",
+        "became",
+        "heritage",
+        "football",
+        "aged",
+        "pioneer",
+        "black",
+        "1966"
+      ],
+      "ts": 1798746497.0
+    },
+    {
+      "title": "Black football pioneer Stacey dies aged 82 - Yahoo News Singapore",
+      "entities": [
+        "black",
+        "yahoo news singapore",
+        "stacey",
+        "yahoo news singapore black"
+      ],
+      "tokens": [
+        "pioneer",
+        "black",
+        "dies",
+        "news",
+        "football",
+        "yahoo",
+        "aged",
+        "nbsp",
+        "stacey",
+        "singapore"
+      ],
+      "ts": 1798746503.0
     }
   ],
-  "last_news_ts": 1798744050.0,
-  "last_post_ts": 1798747375.083356,
+  "last_news_ts": 1798746503.0,
+  "last_post_ts": 1798749152.6890836,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798747375.3765967,
+  "last_news_post_ts": 1798749152.9186933,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
