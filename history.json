@@ -262,7 +262,15 @@
     "sig_8830a0d8bf3c43",
     "news_https://news.google.com/rss/articles/CBMia0FVX3lxTFB3ZTRxeDdJTnpmVFh4bTdjM2xHSlAta2FxX0YtNllvTEpPa0JWNmp4MzdodjBfZzA2amJrdWRheWZqVUFhWk1hdEQxZENRSmlyRVZGTVJqUVgyZEdmdDloUlJpMUFrUklVQUM0",
     "title_4fa16e01eeb8",
-    "sig_69c6b071fd583f"
+    "sig_69c6b071fd583f",
+    "news_https://www.bbc.co.uk/sport/football/articles/c6gmm84yxd83o",
+    "title_5c26653ced3d",
+    "sig_1137c646bbf1dd",
+    "title_fc2b7715cfec",
+    "sig_2f40e642b574c1",
+    "news_https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMHY0bW5wUS01aGkxS1JobFBiU0l1Q2ZwTzFKUG0ydTFsd292Qm9sel9mU3FDWUY3T2hpZ1JnR3IzRUNyajZJVE9oVGloa0N2aTBaTkdlS1h3MFhLc2VFTTdQZ1BSY3ZfSVBuZFFzWUE2YVRselJxemNpaHBCZlltQklZMzI1ZzJoNTcw",
+    "title_cd01fbba8ded",
+    "sig_cb06fab4789f57"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -339,7 +347,8 @@
     "Phil Parkinson sets his sights higher! 📈\n\nThe Wrexham boss highlighted his team's consistency and current good groove as they chase a Premier League promotion bid.\n\nCan Parkinson guide them all the way to the top flight?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Shock selection at Stamford Bridge! 🚨🔵\n\nChelsea boss Xabi Alonso turned to 18-year-old Chizaram Ezenwata ahead of Danny Welbeck and Estevao when Joao Pedro was only fit for the bench against Ipswich.\n\nWould you throw him into the starting XI next weekend?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "SENSATIONAL SIGNING! 🚨\nJersey Bulls have secured veteran striker Brett Pitman on a short-term deal.\nCan the homegrown ex-Bournemouth star fire them to glory?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Winter window incoming! 🚨\n\nBBC Sport has highlighted the star men's footballers who could be on the move during the upcoming transfer period.\n\nWhich player does your club need to sign this January?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Winter window incoming! 🚨\n\nBBC Sport has highlighted the star men's footballers who could be on the move during the upcoming transfer period.\n\nWhich player does your club need to sign this January?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Rest in peace, Don Mackay. 🕊️⚽\n\nBBC Radio Lancashire's Andy Bayes has reflected on the life of the former Blackburn Rovers manager, who has passed away at the age of 86, leaving behind a lasting legacy of belief at the club.\n\nWhat are your fondest memories of his time at Ewood Park?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2647,12 +2656,97 @@
         "move"
       ],
       "ts": 1798744050.0
+    },
+    {
+      "title": "Mackay brought belief back to Blackburn",
+      "entities": [
+        "don mackay",
+        "mackay",
+        "blackburn bbc radio lancashire's andy bayes",
+        "blackburn rovers"
+      ],
+      "tokens": [
+        "brought",
+        "lancashire",
+        "died",
+        "radio",
+        "blackburn",
+        "andy",
+        "bbc",
+        "aged",
+        "belief",
+        "back",
+        "mackay",
+        "life",
+        "manager",
+        "rovers",
+        "who",
+        "reflects",
+        "bayes",
+        "don"
+      ],
+      "ts": 1798723523.0
+    },
+    {
+      "title": "How late Scottish manager Mackay brought belief back to Blackburn",
+      "entities": [
+        "scottish",
+        "blackburn bbc radio lancashire's andy bayes",
+        "blackburn rovers",
+        "mackay",
+        "don mackay",
+        "how"
+      ],
+      "tokens": [
+        "brought",
+        "lancashire",
+        "died",
+        "radio",
+        "bbc",
+        "life",
+        "who",
+        "bayes",
+        "don",
+        "late",
+        "manager",
+        "rovers",
+        "blackburn",
+        "belief",
+        "back",
+        "mackay",
+        "reflects",
+        "how",
+        "scottish",
+        "andy",
+        "aged"
+      ],
+      "ts": 1798723523.0
+    },
+    {
+      "title": "Mackay brought belief back to Blackburn • BCE Football News - b-c-e.us",
+      "entities": [
+        "blackburn",
+        "mackay",
+        "bce football news"
+      ],
+      "tokens": [
+        "brought",
+        "news",
+        "blackburn",
+        "belief",
+        "back",
+        "mackay",
+        "bce",
+        "nbsp",
+        "football"
+      ],
+      "ts": 1798723500.0
     }
   ],
   "last_news_ts": 1798744050.0,
-  "last_post_ts": 1798745558.9148273,
+  "last_post_ts": 1798747375.083356,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798745559.320295,
+  "last_news_post_ts": 1798747375.3765967,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
