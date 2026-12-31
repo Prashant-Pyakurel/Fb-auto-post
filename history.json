@@ -217,7 +217,10 @@
     "sig_d9685e331e8765",
     "news_https://www.skysports.com/football/live-blog/12040/13279303/everton-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
     "title_9b1517f8978f",
-    "sig_3069d93ebc0861"
+    "sig_3069d93ebc0861",
+    "news_https://www.bbc.co.uk/sport/football/articles/cjn55xl17nl4o",
+    "title_150f3a1f5aea",
+    "sig_0f4452c66ae14f"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -285,7 +288,8 @@
     "Championship chaos incoming! 🚨\n\nBBC Sport correspondents break down the hopes and fears for all 24 clubs ahead of the January transfer window.\n\nWill your club splash the cash this month?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The next generation of superstars! 🌟⚽\n\nBBC Sport highlights the key wonder kids and major transfer sagas to watch out for throughout 2027.\n\nWhich young prospect will dominate world football this year?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Long-term vision secured! 📝⚽\n\nLeeds manager Daniel Farke has signed a new deal with the club until the summer of 2029, as reported by Sky Sports Football.\n\nIs he the man to take Leeds all the way back to the top?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Early business on the horizon? 🚨⚽\n\nSky Sports reports that David Moyes is keen to get Everton's January deals done early.\n\nWould you back this approach for the Toffees?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Early business on the horizon? 🚨⚽\n\nSky Sports reports that David Moyes is keen to get Everton's January deals done early.\n\nWould you back this approach for the Toffees?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "New year, new EFL action! ⚽🔥\n\nBBC Sport highlights five key things to watch in the first round of fixtures for 2027.\n\nWho are you backing to start the year strong?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2161,12 +2165,37 @@
         "done"
       ],
       "ts": 1798726200.0
+    },
+    {
+      "title": "EFL preview: New year, new beginnings?",
+      "entities": [
+        "new",
+        "efl",
+        "bbc sport"
+      ],
+      "tokens": [
+        "highlights",
+        "preview",
+        "year",
+        "sport",
+        "look",
+        "2027",
+        "things",
+        "fixtures",
+        "bbc",
+        "round",
+        "five",
+        "out",
+        "efl",
+        "beginnings"
+      ],
+      "ts": 1798729556.0
     }
   ],
-  "last_news_ts": 1798726200.0,
-  "last_post_ts": 1798728993.8669798,
+  "last_news_ts": 1798729556.0,
+  "last_post_ts": 1798731166.4252112,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798728994.2087212,
+  "last_news_post_ts": 1798731166.802391,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
