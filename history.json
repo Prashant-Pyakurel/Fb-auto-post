@@ -241,7 +241,10 @@
     "sig_3c564f6f0b9215",
     "news_https://www.skysports.com/racing/news/12040/13628954/billy-loughnane-incredible-champion-jockey-signs-off-record-breaking-2026-with-five-timer-at-lingfield-park",
     "title_8152767d2dea",
-    "sig_41b2cccb9e9b9e"
+    "sig_41b2cccb9e9b9e",
+    "news_https://www.bbc.co.uk/sport/football/articles/c6pwwzjvd2ddo",
+    "title_a56c8874f653",
+    "sig_cf6251c6030334"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -313,7 +316,8 @@
     "New year, new EFL action! ⚽🔥\n\nBBC Sport highlights five key things to watch in the first round of fixtures for 2027.\n\nWho are you backing to start the year strong?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Can Chris Sutton beat a Spurs artist? 🎙️⚽\n\nBBC expert Chris Sutton faces singer-songwriter Nippa alongside BBC readers and AI for the midweek Premier League predictions.\n\nWho comes out on top in this round?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "🚨 Madrid capture United talent!\n\nReal Madrid have agreed a deal to sign highly rated Manchester United striker JJ Gabriel on a three-year contract.\n\nWill he be a success in Spain?\n\n#ManUtd #RealMadrid #TransferNews #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "What a phenomenal end to the year! 🏇🔥\n\nBilly Loughnane signed off 2026 with a stunning five-timer at Lingfield, bringing his final tally to an incredible 312 winners for the calendar year alongside glowing tributes from his team.\n\nCan anyone stop him next season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "What a phenomenal end to the year! 🏇🔥\n\nBilly Loughnane signed off 2026 with a stunning five-timer at Lingfield, bringing his final tally to an incredible 312 winners for the calendar year alongside glowing tributes from his team.\n\nCan anyone stop him next season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Toffees takeover latest! 🔵⌛\n\nEverton are optimistic they will secure new owners by the summer of 2027 as ongoing sale discussions continue to progress.\n\nHow soon do Toffees fans want this sorted?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2438,12 +2442,30 @@
         "off"
       ],
       "ts": 1798734600.0
+    },
+    {
+      "title": "Everton aiming to have new owners by summer 2027",
+      "entities": [
+        "everton"
+      ],
+      "tokens": [
+        "2027",
+        "aiming",
+        "owners",
+        "talks",
+        "sale",
+        "progress",
+        "summer",
+        "optimistic",
+        "everton"
+      ],
+      "ts": 1798736519.0
     }
   ],
-  "last_news_ts": 1798734600.0,
-  "last_post_ts": 1798736567.3794303,
+  "last_news_ts": 1798736519.0,
+  "last_post_ts": 1798738347.412384,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798736567.7226083,
+  "last_news_post_ts": 1798738347.5805964,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
