@@ -88,7 +88,13 @@
     "sig_6574dfd9f38acd",
     "news_https://news.google.com/rss/articles/CBMimwFBVV95cUxQOXhSdTdETTBwaGlhTWoxeHFhLU1IZnk1X2dGalBNWE9sY0xkRWZ2dS1rM29EZnBqNm5EYUtTdUFFZTFsTHZFR3BJN3VrNHZmRmtyNDQ3UGpZREN2SVFoVFN2ak5MTjFyZFZITGw5X2J1V2l6azhiT2lqeVp6LU5jVzZLWC1iZ2dTZk1raXRMNXlqNGlYOFNqN3RDZw",
     "title_2e85fb389796",
-    "sig_8a33e2ddb7f39d"
+    "sig_8a33e2ddb7f39d",
+    "news_https://www.skysports.com/football/news/12040/13628797/arsenal-encouraged-by-rb-leipzig-to-wait-until-summer-transfer-window-for-antonio-nusa-paper-talk",
+    "title_c383ec792f64",
+    "sig_68251e542d9122",
+    "news_https://news.google.com/rss/articles/CBMi8wFBVV95cUxQV0VJTktKVFA4eG8wM1JrY3VLRUNEbFNZZllSUEl1aXBDUkI1ZjRUcXFHcElnRDZIa1pqc0RYQXNYOHpIbTZPSGpXMFNhcE1ELXBpNm1CR3RUY1RRRXg2V3JqT3dTcEhUWEE2U2pWaC1JZ1AxaXZPbzl3V2lsR0dJaGtwNlQ2bDBsQ0d1N01ScWRMZGkzWW5sMWFpeW5iSEg3SnYya1FHU1VLVHVGcThhOXcxSXhmcVRUMk5uSFhZM3hmZ3Itd1dWSWdncjNsVkM5NzdfaExTVk1KelhmdGFBR2N0MFFmazA3dGVETGduTEpGajA",
+    "title_f57386200660",
+    "sig_80c30e0c7fe7dd"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -128,7 +134,8 @@
     "Bournemouth take the spoils on the road! 🍒⚽\n\nAFC Bournemouth secured a 2-0 victory against Crystal Palace FC in this Premier League fixture.\n\nHow impressed were you with the Cherries' away performance today?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Red Devils secure a solid home victory! 🔴⚽\n\nManchester United take all three points against Sunderland with a clean sheet at Old Trafford.\n\nHow far can United go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Bees claim three points on the road! 🐝⚽\n\nBrentford secured a 3-1 victory against Coventry City in Premier League action.\n\nCan the Bees carry this winning momentum into their next fixture?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Marcus Rashford's resurgence changes everything! 🚨⚽\n\nHis recent form completely dictates Manchester United's January transfer window strategy and future squad plans.\n\nWill the forward stay at Old Trafford?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Marcus Rashford's resurgence changes everything! 🚨⚽\n\nHis recent form completely dictates Manchester United's January transfer window strategy and future squad plans.\n\nWill the forward stay at Old Trafford?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Summer switch on the cards? 🚨\n\nSky Sports reports that Leipzig have encouraged Arsenal to wait until the summer transfer window for Nusa.\n\nWould he be a strong addition for the Gunners?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -714,12 +721,66 @@
         "militao"
       ],
       "ts": 1798649700.0
+    },
+    {
+      "title": "Papers: Arsenal encouraged by Leipzig to wait until summer for Nusa",
+      "entities": [
+        "leipzig",
+        "papers",
+        "nusa the",
+        "thursday's"
+      ],
+      "tokens": [
+        "rumours",
+        "newspapers",
+        "wait",
+        "nusa",
+        "thursday",
+        "stories",
+        "top",
+        "papers",
+        "transfer",
+        "arsenal",
+        "until",
+        "encouraged",
+        "leipzig",
+        "summer"
+      ],
+      "ts": 1798672800.0
+    },
+    {
+      "title": "Arsenal encouraged by RB Leipzig to wait until summer transfer window for Antonio Nusa - Paper Talk - Sky Sports",
+      "entities": [
+        "rb leipzig",
+        "antonio nusa",
+        "sky sports arsenal",
+        "paper talk",
+        "sky sports"
+      ],
+      "tokens": [
+        "paper",
+        "wait",
+        "window",
+        "antonio",
+        "nusa",
+        "sky",
+        "transfer",
+        "sports",
+        "talk",
+        "arsenal",
+        "nbsp",
+        "until",
+        "encouraged",
+        "leipzig",
+        "summer"
+      ],
+      "ts": 1798674066.0
     }
   ],
   "last_news_ts": 1798675729.0,
-  "last_post_ts": 1798678025.7536736,
+  "last_post_ts": 1798679828.1115298,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798678025.9986606,
+  "last_news_post_ts": 1798679828.3035204,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
