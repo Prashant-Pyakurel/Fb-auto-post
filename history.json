@@ -181,7 +181,10 @@
     "sig_b8adef779f34cd",
     "news_https://www.skysports.com/watch/video/13628864/cricket-ben-stokes-hit-his-first-half-century-in-the-big-bash-league",
     "title_2feb9e13d7cf",
-    "sig_d4f49424cf6f70"
+    "sig_d4f49424cf6f70",
+    "news_https://www.bbc.co.uk/sport/articles/cxddd927jg13o",
+    "title_d6e2e980f657",
+    "sig_595fd41e9ea24d"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -241,7 +244,8 @@
     "2027 is shaping up to be an unforgettable sporting year! 🏆⚽\n\nSky Sports Football highlights whether Arsenal can secure back-to-back Premier League titles among the massive storylines to follow.\n\nWill the Gunners retain their crown?\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "A familiar face returns! 🟡\n\nOxford United have appointed their former manager Michael Appleton as interim head coach.\n\nCan he spark an immediate turnaround for the club?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Is Manchester City’s style actually boring? 🤔\n\nInnovative coach Henrik Rydstrom nearly pulled off a dramatic title win with Hammarby after starting eleven points behind in June.\n\nWould you want Rydstrom’s relationism tactics at your club?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Stokes makes his mark! 🏏🔥\n\nBen Stokes scored his first half-century in the BBL during the Adelaide Strikers match against the Melbourne Stars.\n\nCan he replicate this form next?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Stokes makes his mark! 🏏🔥\n\nBen Stokes scored his first half-century in the BBL during the Adelaide Strikers match against the Melbourne Stars.\n\nCan he replicate this form next?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "What made headlines this year? 📊\n\nBBC Scotland has revealed the most-read Scottish sport stories as a packed 2026 comes to a close.\n\nWhich story surprised you the most?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1823,12 +1827,38 @@
         "big"
       ],
       "ts": 1798711980.0
+    },
+    {
+      "title": "What were the most-read Scottish sport stories of 2026?",
+      "entities": [
+        "scottish",
+        "what",
+        "with",
+        "bbc scotland"
+      ],
+      "tokens": [
+        "end",
+        "bbc",
+        "scotland",
+        "read",
+        "sport",
+        "back",
+        "packed",
+        "scottish",
+        "what",
+        "stories",
+        "year",
+        "looks",
+        "2026",
+        "coming"
+      ],
+      "ts": 1798715053.0
     }
   ],
-  "last_news_ts": 1798711980.0,
-  "last_post_ts": 1798714027.048006,
+  "last_news_ts": 1798715053.0,
+  "last_post_ts": 1798715813.9520924,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798714027.1689372,
+  "last_news_post_ts": 1798715814.0986717,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
