@@ -294,7 +294,10 @@
     "sig_95cacd723bd365",
     "news_https://www.bbc.co.uk/sport/football/articles/ckreejrzrrnzo",
     "title_c4650e659b64",
-    "sig_eb6e1a698fbb1f"
+    "sig_eb6e1a698fbb1f",
+    "news_https://www.bbc.co.uk/sport/football/articles/cr622x74pg6xo",
+    "title_3144f40f4be5",
+    "sig_4432911051af49"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -378,7 +381,8 @@
     "Old Firm derby day! 🏴󠁧󠁢󠁳󠁣󠁴󠁿🔥\n\nRangers could take a massive step toward ending Celtic's Premiership dominance in their first meeting of 2027.\n\nWill Rangers secure a historic victory today?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Old Firm derby gets futuristic! 🚨📱\n\nThe referee for the upcoming Old Firm match has been revealed as RefCam prepares for its Scottish Premiership debut.\n\nWill this new technology change how we view massive fixtures?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Emery left fuming by VAR! 😡⚽️\n\nAston Villa manager Unai Emery bemoaned the role of VAR after Tyrone Mings was sent off in the first half of their 5-2 defeat to Liverpool in the Premier League.\n\nDid VAR ruin this match?\n\n#PremierLeague #Liverpool #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "From Mexico to Macclesfield! 🌍⚽\n\nBBC pundits have shared their standout football moments from 2026.\n\nWhat was your absolute highlight of the past twelve months?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "From Mexico to Macclesfield! 🌍⚽\n\nBBC pundits have shared their standout football moments from 2026.\n\nWhat was your absolute highlight of the past twelve months?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "North London contrasted! 🔴⚪\n\nArsenal top the 2026 calendar year Premier League table, while Tottenham sit 15th.\n\nWould your club take this position for the full year?\n\n#PremierLeague #Arsenal #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2997,12 +3001,38 @@
         "madrid"
       ],
       "ts": 1798703780.0
+    },
+    {
+      "title": "Arsenal top, Spurs 15th again - how a 2026 Premier League table would look",
+      "entities": [
+        "the premier league",
+        "spurs"
+      ],
+      "tokens": [
+        "calendar",
+        "what",
+        "15th",
+        "arsenal",
+        "done",
+        "spurs",
+        "how",
+        "2026",
+        "again",
+        "look",
+        "year",
+        "top",
+        "league",
+        "table",
+        "like",
+        "premier"
+      ],
+      "ts": 1798675002.0
     }
   ],
   "last_news_ts": 1798746503.0,
-  "last_post_ts": 1798759024.9936862,
+  "last_post_ts": 1798760815.4896593,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798759025.2508965,
+  "last_news_post_ts": 1798760815.785931,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
