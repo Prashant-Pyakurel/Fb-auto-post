@@ -172,7 +172,13 @@
     "sig_c28cdba81ee09c",
     "news_https://www.bbc.co.uk/sport/football/articles/c6899g1g44zpo",
     "title_d3e060a2ab46",
-    "sig_c64d66f7c440a6"
+    "sig_c64d66f7c440a6",
+    "news_https://www.skysports.com/football/news/12040/13626620/henrik-rydstrom-interview-hammarby-coach-talks-tactical-innovation-the-rise-of-relationism-and-his-columbus-crew-exit",
+    "title_642099705b20",
+    "sig_d31b3c2a9d2aa9",
+    "news_https://news.google.com/rss/articles/CBMi-gFBVV95cUxPczBnVFBxLVJ0MXBnY3lyQW9BUXhqSzR2c3lJUkJiZXBTeUwySWhCV0V5R1ZhWTczN2I4RXV0cVhJd1VpX3hkUjQySTkxRU9XX1ZvYlhtWTdtTkFXM3lwMy16V1BsbDAxUHNLUm9tRE5XNU5hMG5maTNOWDZnakZIQ0JULVg2aWFJRTFhdmlDUjVvQlVsd2ZRb1JXTmwwczR4M3BuRHdWQ21TUTRKa2FOSERpS0lpdXRWM2w5Q0dZYlZUQmROc2NzbGFaN05YN01kTHpka2NVaGdSTldEN01Ga21sN2RLeWRwa3FtMHFwT29zekVLNjhRTUNB",
+    "title_36634ff7a601",
+    "sig_b8adef779f34cd"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -230,7 +236,8 @@
     "Arrows ready! 🎯🏆\n\nWorld No 1 Luke Littler and Luke Humphries are confirmed headliners for this year's Premier League Darts, leaving the remaining spots up for grabs.\n\nWho should take the final places?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The other side blown wide open! 🎯🔥\n\nLuke Littler and Luke Humphries stay on track for a semi-final meeting while the opposite half of the World Darts Championship draw turns completely upside down.\n\nWho reaches the final? 👇\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "2027 is shaping up to be an unforgettable sporting year! 🏆⚽\n\nSky Sports Football highlights whether Arsenal can secure back-to-back Premier League titles among the massive storylines to follow.\n\nWill the Gunners retain their crown?\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "A familiar face returns! 🟡\n\nOxford United have appointed their former manager Michael Appleton as interim head coach.\n\nCan he spark an immediate turnaround for the club?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "A familiar face returns! 🟡\n\nOxford United have appointed their former manager Michael Appleton as interim head coach.\n\nCan he spark an immediate turnaround for the club?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Is Manchester City’s style actually boring? 🤔\n\nInnovative coach Henrik Rydstrom nearly pulled off a dramatic title win with Hammarby after starting eleven points behind in June.\n\nWould you want Rydstrom’s relationism tactics at your club?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1702,12 +1709,91 @@
         "coach"
       ],
       "ts": 1798709859.0
+    },
+    {
+      "title": "Innovative coach Rydstrom talks relationism tactics and why Man City are boring",
+      "entities": [
+        "innovative",
+        "henrik rydstrom",
+        "sweden",
+        "man city",
+        "june",
+        "eleven",
+        "hammarby",
+        "rydstrom"
+      ],
+      "tokens": [
+        "innovative",
+        "final",
+        "man",
+        "off",
+        "eleven",
+        "hammarby",
+        "away",
+        "rydstrom",
+        "become",
+        "coach",
+        "title",
+        "champions",
+        "talks",
+        "pulling",
+        "enough",
+        "years",
+        "game",
+        "why",
+        "dramatic",
+        "points",
+        "henrik",
+        "sweden",
+        "time",
+        "behind",
+        "appointed",
+        "city",
+        "when",
+        "boring",
+        "win",
+        "day",
+        "june",
+        "relationism",
+        "tactics",
+        "victory"
+      ],
+      "ts": 1798711200.0
+    },
+    {
+      "title": "Henrik Rydstrom interview: Hammarby coach talks tactical innovation, the rise of relationism and his Columbus Crew exit - Sky Sports",
+      "entities": [
+        "henrik rydstrom",
+        "sky sports",
+        "columbus crew",
+        "hammarby",
+        "sky sports henrik rydstrom"
+      ],
+      "tokens": [
+        "crew",
+        "interview",
+        "henrik",
+        "relationism",
+        "tactical",
+        "coach",
+        "exit",
+        "nbsp",
+        "columbus",
+        "sky",
+        "talks",
+        "rise",
+        "hammarby",
+        "sports",
+        "innovation",
+        "rydstrom"
+      ],
+      "ts": 1798711283.0
     }
   ],
-  "last_news_ts": 1798709859.0,
-  "last_post_ts": 1798710452.3418763,
+  "last_news_ts": 1798711283.0,
+  "last_post_ts": 1798712227.070966,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798710452.542345,
+  "last_news_post_ts": 1798712227.3594632,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
