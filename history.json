@@ -106,7 +106,10 @@
     "sig_76c9647ef301e6",
     "news_https://www.bbc.co.uk/sport/football/articles/cmp331yd7r5lo",
     "title_0cc6a08b8394",
-    "sig_f99fc7731cab62"
+    "sig_f99fc7731cab62",
+    "news_https://www.skysports.com/racing/news/12040/13628601/billy-loughnane-champion-jockey-breaks-record-for-most-winners-in-a-calendar-year",
+    "title_755c376d4703",
+    "sig_2bea13a107c87f"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -150,7 +153,8 @@
     "Summer switch on the cards? 🚨\n\nSky Sports reports that Leipzig have encouraged Arsenal to wait until the summer transfer window for Nusa.\n\nWould he be a strong addition for the Gunners?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Furious on the touchline! 😡📉\n\nNewcastle head coach Matthias Jaissle claimed the fourth official made the wrong call on a throw-in moments before Dan Burn saw red for a high challenge against Nottingham Forest.\n\nDid the officials cost Newcastle here? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "New chapter begins! 🚨\n\nBristol City have officially appointed Oxford United boss Aaron Ramsey as their new head coach.\n\nCan he lead them to success?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "An improbable comeback! 🤯🔥\n\nTyrone Mings' red card helped Liverpool secure a 5-2 win at Aston Villa, though persistent flaws remain for the Reds.\n\nWill the real Liverpool now stand up?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "An improbable comeback! 🤯🔥\n\nTyrone Mings' red card helped Liverpool secure a 5-2 win at Aston Villa, though persistent flaws remain for the Reds.\n\nWill the real Liverpool now stand up?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "History rewritten! 🏇\n\nBilly Loughnane officially shattered Sir AP McCoy's 2002 record on Wednesday by securing his 307th winner, capping off a record-breaking 2026 campaign.\n\nCan anyone ever top this remarkable milestone?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -920,12 +924,44 @@
         "remain"
       ],
       "ts": 1798678689.0
+    },
+    {
+      "title": "Loughnane breaks record for most winners in a calendar year",
+      "entities": [
+        "loughnane",
+        "wednesday",
+        "sir ap mccoy's",
+        "billy loughnane"
+      ],
+      "tokens": [
+        "mccoy",
+        "billy",
+        "wednesday",
+        "breaks",
+        "ended",
+        "pursuit",
+        "milestones",
+        "year",
+        "calendar",
+        "2026",
+        "loughnane",
+        "winners",
+        "total",
+        "finally",
+        "306",
+        "personal",
+        "passing",
+        "sir",
+        "2002",
+        "record"
+      ],
+      "ts": 1798623840.0
     }
   ],
   "last_news_ts": 1798678689.0,
-  "last_post_ts": 1798685225.512505,
+  "last_post_ts": 1798687016.0602255,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798685225.841653,
+  "last_news_post_ts": 1798687016.2415009,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
