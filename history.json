@@ -276,7 +276,10 @@
     "sig_245755ecacb1f4",
     "news_https://news.google.com/rss/articles/CBMigAFBVV95cUxQby1ISUJHSTJMaDk4QUdmal9aWDVVOXgwX2NTQ3JFd1BUQnpsVjJZU21Vdk91eklvUTlPZzI0ak9MeWV4TUl1YjhDVlpmd054aFpHSnJIUE1JTXJDZlhwdUh6TEY0enV0SDdJaFpTTXNaN2hXb2ZRR0RzZ2lEYUZEVQ",
     "title_776cb297644d",
-    "sig_565a8d915e2a12"
+    "sig_565a8d915e2a12",
+    "news_https://www.bbc.co.uk/sounds/play/m0035ynj",
+    "title_442dfa738b59",
+    "sig_9407e79aa9bcd5"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -355,7 +358,8 @@
     "SENSATIONAL SIGNING! 🚨\nJersey Bulls have secured veteran striker Brett Pitman on a short-term deal.\nCan the homegrown ex-Bournemouth star fire them to glory?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Winter window incoming! 🚨\n\nBBC Sport has highlighted the star men's footballers who could be on the move during the upcoming transfer period.\n\nWhich player does your club need to sign this January?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Rest in peace, Don Mackay. 🕊️⚽\n\nBBC Radio Lancashire's Andy Bayes has reflected on the life of the former Blackburn Rovers manager, who has passed away at the age of 86, leaving behind a lasting legacy of belief at the club.\n\nWhat are your fondest memories of his time at Ewood Park?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Rest in peace, trailblazer. 🕊️\n\nSteve Stacey, the first footballer of African-American heritage to play in the English football league after appearing for Wrexham in 1966, has passed away at the age of 82.\n\nHow will you remember his historic legacy in English football?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Rest in peace, trailblazer. 🕊️\n\nSteve Stacey, the first footballer of African-American heritage to play in the English football league after appearing for Wrexham in 1966, has passed away at the age of 82.\n\nHow will you remember his historic legacy in English football?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Match predictions unlocked! 🎙️⚽\n\nRick and Lloyd gather an ex-player, a journalist, and a tactics analyst on Football Daily to share their latest forecasts.\n\nWho are you backing to win this weekend?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2803,12 +2807,32 @@
         "singapore"
       ],
       "ts": 1798746503.0
+    },
+    {
+      "title": "Football Daily",
+      "entities": [
+        "lloyd",
+        "football daily rick"
+      ],
+      "tokens": [
+        "daily",
+        "tactics",
+        "predictions",
+        "rick",
+        "ask",
+        "analyst",
+        "lloyd",
+        "journalist",
+        "player",
+        "football"
+      ],
+      "ts": 1798737960.0
     }
   ],
   "last_news_ts": 1798746503.0,
-  "last_post_ts": 1798749152.6890836,
+  "last_post_ts": 1798751334.1435192,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798749152.9186933,
+  "last_news_post_ts": 1798751334.3669426,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
