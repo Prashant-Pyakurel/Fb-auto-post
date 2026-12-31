@@ -253,7 +253,10 @@
     "sig_7bac8d74fc152c",
     "news_https://news.google.com/rss/articles/CBMilgFBVV95cUxPRDVQcVUzQ3hGUkZaSFdVQ3YxRWx5SjBwMEJyWFhoYUF5aWdndjlRNXkxRmtjOTl0aHk2bDZoV09lWjFidzk0NnFkWV9fUks5a2tub1pHal9MMHlKSlpyamJYQkQzMVNjcFlaazVhTW1oQXdEQW9iak9YcUJZYXd6aTVodHlxWXVuV2VpQlJzY0d2SmNLc3c",
     "title_e0c133fecf43",
-    "sig_bf92b139ecae82"
+    "sig_bf92b139ecae82",
+    "news_https://www.bbc.co.uk/sport/football/articles/cm4gg2qyxv12o",
+    "title_24be2f6ac215",
+    "sig_4d77c1abcbc6af"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -328,7 +331,8 @@
     "What a phenomenal end to the year! 🏇🔥\n\nBilly Loughnane signed off 2026 with a stunning five-timer at Lingfield, bringing his final tally to an incredible 312 winners for the calendar year alongside glowing tributes from his team.\n\nCan anyone stop him next season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Toffees takeover latest! 🔵⌛\n\nEverton are optimistic they will secure new owners by the summer of 2027 as ongoing sale discussions continue to progress.\n\nHow soon do Toffees fans want this sorted?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Phil Parkinson sets his sights higher! 📈\n\nThe Wrexham boss highlighted his team's consistency and current good groove as they chase a Premier League promotion bid.\n\nCan Parkinson guide them all the way to the top flight?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Shock selection at Stamford Bridge! 🚨🔵\n\nChelsea boss Xabi Alonso turned to 18-year-old Chizaram Ezenwata ahead of Danny Welbeck and Estevao when Joao Pedro was only fit for the bench against Ipswich.\n\nWould you throw him into the starting XI next weekend?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Shock selection at Stamford Bridge! 🚨🔵\n\nChelsea boss Xabi Alonso turned to 18-year-old Chizaram Ezenwata ahead of Danny Welbeck and Estevao when Joao Pedro was only fit for the bench against Ipswich.\n\nWould you throw him into the starting XI next weekend?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "SENSATIONAL SIGNING! 🚨\nJersey Bulls have secured veteran striker Brett Pitman on a short-term deal.\nCan the homegrown ex-Bournemouth star fire them to glory?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -2570,12 +2574,36 @@
         "xabi"
       ],
       "ts": 1798708012.0
+    },
+    {
+      "title": "Jersey sign homegrown ex-Bournemouth striker Pitman",
+      "entities": [
+        "bournemouth",
+        "pitman jersey bulls",
+        "jersey",
+        "brett pitman"
+      ],
+      "tokens": [
+        "bournemouth",
+        "homegrown",
+        "term",
+        "bulls",
+        "sign",
+        "striker",
+        "brett",
+        "jersey",
+        "veteran",
+        "short",
+        "pitman",
+        "basis"
+      ],
+      "ts": 1798733224.0
     }
   ],
   "last_news_ts": 1798736519.0,
-  "last_post_ts": 1798741947.7425132,
+  "last_post_ts": 1798743748.1659534,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798741947.9596117,
+  "last_news_post_ts": 1798743748.3942363,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
