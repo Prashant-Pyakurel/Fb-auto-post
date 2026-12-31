@@ -148,7 +148,10 @@
     "sig_57d6aeae14ea8b",
     "news_https://news.google.com/rss/articles/CBMisAFBVV95cUxOZTlzRFE4VFRlSS1sbWVGaTBpNTEyX3R6SWFaSmN4dm9sS0lCcUVUQ1g2UWZGaVhCVVhTbEZ5Rkw4bnJsdW16UWlzU1NvbkNGaFVSMlVpOVpsZmdzcWpxd1c1S1J5dXlucUs4cEZlaU03RHJBQk9BZGpQQ2NUTDdfcDc4cnlkbFlIVllBZ3Azc2NUMzB6cVY1dmp2cm94REtyS1Q0MmxUVDhBRnJQaHJ5Yg",
     "title_6dd14bcd653f",
-    "sig_d7dae4bb5e38bc"
+    "sig_d7dae4bb5e38bc",
+    "news_https://www.bbc.co.uk/sport/football/articles/cwn77gzr7g45o",
+    "title_8388f345aefa",
+    "sig_c8954acf893c43"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -199,7 +202,8 @@
     "Troy Deeney is back with his Premier League XI! 📋⚽\n\nEvery week, the pundit picks his standout performers from the latest round of fixtures.\n\nDo you agree with his choices?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Defensive disasterclass at the Coventry Stadium! 📉\n\nMatch of the Day pundit Stephen Warnock highlighted error after error in the Coventry City defence as Frank Lampard's side suffered a 3-1 home defeat to Brentford in the Premier League.\n\nCan Frank Lampard fix this leaky backline before it's too late? 🤔\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Absolute madness at Ibrox! 🤯⚽️\n\nDundee goalkeeper Owen Goodman received a red card in bizarre circumstances on Wednesday.\n\nWas this a massive howler or pure referee miscommunication?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Tough times for the academy star? 🔴📉\n\nMikel Arteta admits leaving Myles Lewis-Skelly out of the Arsenal matchday squad has been extremely painful, though he still loves the player.\n\nWould you start him next weekend? 🤔\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Tough times for the academy star? 🔴📉\n\nMikel Arteta admits leaving Myles Lewis-Skelly out of the Arsenal matchday squad has been extremely painful, though he still loves the player.\n\nWould you start him next weekend? 🤔\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Time to test your football IQ! 🧠\n\nBBC Football dropped today's Who Am I?, Five in Five, and Brainteaser challenges.\n\nHow many can you solve today? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1436,12 +1440,36 @@
         "romano"
       ],
       "ts": 1798671292.0
+    },
+    {
+      "title": "Who am I? Plus today's other quizzes",
+      "entities": [
+        "who",
+        "who am",
+        "brainteaser",
+        "five",
+        "test",
+        "plus"
+      ],
+      "tokens": [
+        "who",
+        "quizzes",
+        "knowledge",
+        "other",
+        "five",
+        "test",
+        "brainteaser",
+        "against",
+        "ball",
+        "plus"
+      ],
+      "ts": 1798698543.0
     }
   ],
-  "last_news_ts": 1798678689.0,
-  "last_post_ts": 1798697833.3973167,
+  "last_news_ts": 1798698543.0,
+  "last_post_ts": 1798699634.363,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798697833.7133353,
+  "last_news_post_ts": 1798699634.7838113,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
