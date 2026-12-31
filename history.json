@@ -193,7 +193,10 @@
     "sig_545423c59d6cf8",
     "news_https://www.skysports.com/football/news/12040/13628835/max-dowman-arsenal-midfielder-signs-first-professional-contract-with-gunners-after-turning-17",
     "title_a09d2e5e74a8",
-    "sig_4c937ee66b9297"
+    "sig_4c937ee66b9297",
+    "news_https://www.skysports.com/football/news/12040/13628663/devs-digest-team-of-the-season-race-heats-up-qprs-amar-sanghrajka-joins-five-uk-based-players-in-declaring-interest-to-represent-india",
+    "title_04db6b43cd67",
+    "sig_b2c9953c77c391"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -256,7 +259,8 @@
     "Stokes makes his mark! 🏏🔥\n\nBen Stokes scored his first half-century in the BBL during the Adelaide Strikers match against the Melbourne Stars.\n\nCan he replicate this form next?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "What made headlines this year? 📊\n\nBBC Scotland has revealed the most-read Scottish sport stories as a packed 2026 comes to a close.\n\nWhich story surprised you the most?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Pen controversy! 🚨\n\nThe Premier League's Key Match Incidents Panel has ruled that Manchester United should not have been awarded a penalty during their 3-2 defeat at Arsenal on 2 December.\n\nWas this the wrong call?\n\n#PremierLeague #ManUtd #Arsenal #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Future star secured! ✍️🔴\n\nMax Dowman has signed his first professional contract at Arsenal on a deal running until 2029.\n\nHow far can this youngster go in North London?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Future star secured! ✍️🔴\n\nMax Dowman has signed his first professional contract at Arsenal on a deal running until 2029.\n\nHow far can this youngster go in North London?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "The race is on! 🌟\n\nThe battle for a spot in the British South Asians in Football Team of the Season is heating up at the halfway stage.\n\nWho makes your XI so far?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -1935,12 +1939,41 @@
         "turning"
       ],
       "ts": 1798718400.0
+    },
+    {
+      "title": "Dev's Digest: Team of the Season race heats up",
+      "entities": [
+        "the",
+        "season",
+        "football team",
+        "british south asians",
+        "team",
+        "dev's digest"
+      ],
+      "tokens": [
+        "asians",
+        "football",
+        "season",
+        "digest",
+        "stage",
+        "feature",
+        "heating",
+        "race",
+        "south",
+        "halfway",
+        "british",
+        "campaign",
+        "team",
+        "dev",
+        "heats"
+      ],
+      "ts": 1798720200.0
     }
   ],
-  "last_news_ts": 1798718481.0,
-  "last_post_ts": 1798719434.3083665,
+  "last_news_ts": 1798720200.0,
+  "last_post_ts": 1798721243.448019,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798719434.6690686,
+  "last_news_post_ts": 1798721243.6441505,
   "standings_snapshot": {},
   "last_token_check": "2026-12-31"
 }
