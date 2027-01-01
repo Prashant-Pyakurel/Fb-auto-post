@@ -411,7 +411,10 @@
     "sig_d8f10d769a5f3f",
     "news_https://www.bbc.co.uk/sport/football/articles/cvlyyw1zk193o",
     "title_d8076963c085",
-    "sig_5a36ec85be3aae"
+    "sig_5a36ec85be3aae",
+    "news_https://football-italia.net/leoni-finally-earns-premier-league-debut",
+    "title_a637a4e9ea74",
+    "sig_b47d955d57e398"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -509,7 +512,8 @@
     "Transfer battle incoming! 🚨\n\nArsenal are ready to rival Chelsea for Alex Scott, while RB Leipzig raise their asking price for Antonio Nusa and Bayern Munich approach Liverpool over Rio Ngumoha.\n\nWho wins this race?\n\n#Arsenal #Chelsea #Liverpool #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "New era loading at Ashton Gate! 🔴⚪\n\nAaron Ramsey has expressed his excitement regarding the squad's quality and his desire to reconnect with Bristol City supporters.\n\nHow will the new head coach fare in his latest challenge?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Major changes hit Ann Arbor! 🏈\n\nThe Jake Dickert era officially begins alongside the latest Michigan transfer portal and coaching movement tracker updates.\n\nHow will this reshape their squad?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Ten matches in, the magic is finally working! 🔴✨\n\nKobbie Mainoo reveals Manchester United have finally clicked under head coach Mauricio Pochettino's tactical methods.\n\nCan they maintain this momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Ten matches in, the magic is finally working! 🔴✨\n\nKobbie Mainoo reveals Manchester United have finally clicked under head coach Mauricio Pochettino's tactical methods.\n\nCan they maintain this momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Long-awaited breakthrough! ⏳⚽\n\nGiovanni Leoni has finally made his Premier League debut almost a year and a half after his €35m transfer from Parma.\n\nCan the defender finally cement his starting spot now?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -4386,12 +4390,38 @@
         "taken"
       ],
       "ts": 1798718437.0
+    },
+    {
+      "title": "Leoni finally earns Premier League debut 16 months on from €35m Parma transfer",
+      "entities": [
+        "leoni",
+        "giovanni leoni",
+        "parma"
+      ],
+      "tokens": [
+        "half",
+        "debut",
+        "35m",
+        "finally",
+        "made",
+        "leoni",
+        "transfer",
+        "almost",
+        "giovanni",
+        "year",
+        "earns",
+        "league",
+        "parma",
+        "premier",
+        "months"
+      ],
+      "ts": 1798712306.0
     }
   ],
   "last_news_ts": 1798775700.0,
-  "last_post_ts": 1798784233.1692364,
+  "last_post_ts": 1798786024.4344437,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798784233.6880817,
+  "last_news_post_ts": 1798786024.875915,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
