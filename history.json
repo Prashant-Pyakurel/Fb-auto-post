@@ -502,11 +502,16 @@
     "sig_93d09a688a6b59",
     "news_https://news.google.com/rss/articles/CBMinAFBVV95cUxOd2p5Wng5VDBUOUdKLWtEd3NIaWxkU09WQjNNTHpXdXZxZzlac3ZxM1RieXVBd1ZPX0t3WjU2RkhtXzE2cVpRUTlWclVFeW5ual9hdVJ2Tk5rV3o3eXpleVV1YzRJb2xqbXA5RnFoNDZrbXV6bEdmWnlzN1hFdmpCcW5aTUw4eGJNcUNFbHpoTDBBUzJZektidXNaMm0",
     "title_06d7c9763dca",
-    "sig_69f64c04863133"
+    "sig_69f64c04863133",
+    "news_https://www.skysports.com/football/burnley-vs-sheffield-united/live/560788",
+    "title_9c27ed08100b",
+    "sig_767ff35aaad2dc",
+    "news_https://www.skysports.com/watch/video/13629207/burnley-4-2-sheffield-united-championship-highlights",
+    "title_c883925351c1",
+    "sig_5d3b21036dd197"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Estoril take the lead! ⚡⚽\n\nGD Estoril Praia currently hold a 1-0 advantage over FC Alverca in the Primeira Liga.\n\nCan Alverca find a way back into this match?\n\n#PrimeiraLiga #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Blues ahead in Suffolk! 🔵⚡\n\nChelsea currently lead Ipswich Town one-nil in this Premier League encounter.\n\nCan the Tractor Boys find an equaliser before the break?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Villa lead at the break! 🦁🔥\n\nAston Villa currently hold a 2-1 advantage over Liverpool in this Premier League encounter.\n\nCan the Reds turn this around in the second half?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Blues in control at Portman Road! 🔵⚽️\n\nChelsea lead Ipswich Town two goals to nil as the match continues.\n\nCan the hosts find a way back into this?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -605,74 +610,10 @@
     "Tragic news hits the football world 💔\n\nBrazilian striker Arthur Sales has tragically died at 24 following a serious head injury sustained during a training session last month.\n\nHow will his former teammates and fans cope with this devastating loss?\n\n#InjuryNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Elland Road lights are burning bright tonight! 🏟️⚡\n\nLeeds United host Everton in under two hours with both sides eager for a fast start in the Premier League.\n\nWho takes the opening points?\n\n**Prediction: Leeds United 1-1 Everton**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Team news drops now! 🚨⚡\n\nSky Sports Football confirms the latest lineups ahead of the Leeds and Everton fixture.\n\nHow do you rate these starting XIs?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Stepping into giant shoes! 🔵🚶‍♂️\n\nManchester City manager Enzo Maresca revealed he spoke to Everton counterpart David Moyes about the massive challenge of succeeding a club legend, admitting it is very difficult to do better than predecessor Pep Guardiola.\n\nCan anyone ever truly replace Pep at the Etihad?\n\n#ManCity #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Stepping into giant shoes! 🔵🚶‍♂️\n\nManchester City manager Enzo Maresca revealed he spoke to Everton counterpart David Moyes about the massive challenge of succeeding a club legend, admitting it is very difficult to do better than predecessor Pep Guardiola.\n\nCan anyone ever truly replace Pep at the Etihad?\n\n#ManCity #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Unbelievable fightback! 🤯⚽\n\nBurnley came from two goals down to defeat Sheffield United in the Sky Bet Championship.\n\nCan the Clarets maintain this winning momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Anderson produces another vintage performance to reach last eight at Worlds",
-      "entities": [
-        "anderson",
-        "daryl gurney",
-        "wednesday",
-        "worlds gary anderson",
-        "pdc world darts championship"
-      ],
-      "tokens": [
-        "final",
-        "victory",
-        "produces",
-        "darts",
-        "performance",
-        "worlds",
-        "eight",
-        "quarter",
-        "gary",
-        "gurney",
-        "reach",
-        "stormed",
-        "11th",
-        "anderson",
-        "vintage",
-        "world",
-        "another",
-        "championship",
-        "wednesday",
-        "daryl",
-        "emphatic",
-        "pdc"
-      ],
-      "ts": 1798649100.0
-    },
-    {
-      "title": "Anderson thrashes Gurney to reach quarter-finals",
-      "entities": [
-        "anderson",
-        "gurney",
-        "gary anderson",
-        "daryl gurney",
-        "highlights",
-        "world darts championship"
-      ],
-      "tokens": [
-        "anderson",
-        "round",
-        "match",
-        "gurney",
-        "fourth",
-        "world",
-        "championship",
-        "finals",
-        "between",
-        "reach",
-        "thrashes",
-        "highlights",
-        "darts",
-        "quarter",
-        "gary",
-        "daryl"
-      ],
-      "ts": 1798648920.0
-    },
     {
       "title": "Why Man Utd's January agenda hangs on Rashford's future",
       "entities": [
@@ -4866,12 +4807,58 @@
         "discussed"
       ],
       "ts": 1798807800.0
+    },
+    {
+      "title": "Rampant Burnley come from two down to beat Sheff Utd LIVE!",
+      "entities": [
+        "rampant burnley",
+        "sheff utd live"
+      ],
+      "tokens": [
+        "sheff",
+        "utd",
+        "rampant",
+        "beat",
+        "down",
+        "live",
+        "burnley",
+        "come"
+      ],
+      "ts": 1798804800.0
+    },
+    {
+      "title": "Defiant Burnley come from two down to beat Sheff Utd",
+      "entities": [
+        "sheff utd highlights",
+        "defiant burnley",
+        "sky bet championship",
+        "sheffield united",
+        "burnley"
+      ],
+      "tokens": [
+        "sheff",
+        "match",
+        "sheffield",
+        "utd",
+        "highlights",
+        "bet",
+        "defiant",
+        "beat",
+        "between",
+        "championship",
+        "united",
+        "sky",
+        "down",
+        "burnley",
+        "come"
+      ],
+      "ts": 1798831620.0
     }
   ],
-  "last_news_ts": 1798828080.0,
-  "last_post_ts": 1798831024.428618,
+  "last_news_ts": 1798831620.0,
+  "last_post_ts": 1798832811.810686,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798831024.7508144,
+  "last_news_post_ts": 1798832811.966851,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
