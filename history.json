@@ -381,7 +381,13 @@
     "sig_51a777c13815d7",
     "news_https://news.google.com/rss/articles/CBMifkFVX3lxTE94V1FlV0tPOVMyMXN6TnRvVTNsWGhaSmNLZTM4RnViZnlaRFNMZ3VqYlpZTGlNZk9tWDJUMHVjejNVS3JiTzE4YVl0THFuam1NenFzSXViNG44NnJmeDFyajZtWlp2VFRMRGdnV20yQ1hxVnQwRjhQUDc3bE5kdw",
     "title_df980b319104",
-    "sig_63c1e9f55e7adc"
+    "sig_63c1e9f55e7adc",
+    "news_https://www.bbc.co.uk/sport/football/articles/c65yygw78387o",
+    "title_e8e688edf6f6",
+    "sig_bb3b3ab215f500",
+    "news_https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeDFTT200NTl5VFVxdW5KM282YVRVaVlBRkx6OHZmRTE1cmRXRjF2TlFHOUl0RjVWSjdZdDh6S1JmM3YzYWRDQnlCaWp4WXRGenB5MG9ueElhRzVkU0NRdDNOSkx0azk4ZzhFRGlpMng5X193WEVEdFBuMG94V2VUQ3NNQ0x0R0ZwbUN6T0paaFE3T01GbXJnYXQ2QllKMWtmd040NFVGd2M",
+    "title_de0177ade368",
+    "sig_2a2778def0b9a2"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -475,7 +481,8 @@
     "Roster revamp underway! 🏈\n\n247Sports has launched the official Louisville Football Transfer Portal Headquarters tracker for 2027 updates.\n\nHow will these roster changes impact Louisville's upcoming season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Bowl season chaos is officially here! 🏈🔥\n\nThe Action Network's 2026 bowl tracker is keeping fans updated on all opt-outs, transfer portal moves, coaching changes, and injury updates.\n\nHow will these roster shakeups impact your favorite team's postseason run?\n\n#TransferNews #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "🚨 MASSIVE ROSTER UPDATE!\n\nAn Alabama starting tackle is officially set to enter the transfer portal, according to Touchdown Alabama reports.\n\nHow much will this departure impact the Crimson Tide upfront next season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "January window heating up! 🔥\n\nRecent transfer rumors link Camara, Scott, Estevao, and Rudiger as sources circulate updates ahead of the market opening.\n\nWhich of these players would you want your club to sign?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "January window heating up! 🔥\n\nRecent transfer rumors link Camara, Scott, Estevao, and Rudiger as sources circulate updates ahead of the market opening.\n\nWhich of these players would you want your club to sign?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Transfer battle incoming! 🚨\n\nArsenal are ready to rival Chelsea for Alex Scott, while RB Leipzig raise their asking price for Antonio Nusa and Bayern Munich approach Liverpool over Rio Ngumoha.\n\nWho wins this race?\n\n#Arsenal #Chelsea #Liverpool #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -4063,12 +4070,77 @@
         "move"
       ],
       "ts": 1798718520.0
+    },
+    {
+      "title": "Arsenal to rival Chelsea for Scott - Friday's gossip",
+      "entities": [
+        "rb leipzig",
+        "rio ngumoha",
+        "antonio nusa",
+        "bayern munich",
+        "friday's",
+        "scott",
+        "alex scott"
+      ],
+      "tokens": [
+        "inform",
+        "antonio",
+        "bayern",
+        "officially",
+        "interest",
+        "munich",
+        "arsenal",
+        "alex",
+        "nusa",
+        "friday",
+        "plus",
+        "chelsea",
+        "asking",
+        "scott",
+        "leipzig",
+        "ngumoha",
+        "price",
+        "liverpool",
+        "rio",
+        "rival",
+        "gossip"
+      ],
+      "ts": 1798749551.0
+    },
+    {
+      "title": "Liverpool transfer news LIVE - Bayern Munich 'open talks' over Rio Ngumoha, Lamine Camara latest - Liverpool Echo",
+      "entities": [
+        "liverpool echo",
+        "lamine camara",
+        "rio ngumoha",
+        "liverpool echo liverpool",
+        "bayern munich",
+        "live"
+      ],
+      "tokens": [
+        "open",
+        "ngumoha",
+        "transfer",
+        "lamine",
+        "nbsp",
+        "liverpool",
+        "rio",
+        "talks",
+        "bayern",
+        "camara",
+        "munich",
+        "latest",
+        "live",
+        "news",
+        "echo"
+      ],
+      "ts": 1798734056.0
     }
   ],
   "last_news_ts": 1798775700.0,
-  "last_post_ts": 1798777007.9359047,
+  "last_post_ts": 1798778820.359106,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798777008.2247553,
+  "last_news_post_ts": 1798778820.6729813,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
