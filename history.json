@@ -477,11 +477,13 @@
     "sig_778d76701d2a64",
     "news_https://news.google.com/rss/articles/CBMikwFBVV95cUxObHFuRzFCWS1RUmUyUkYzd3VJSWlkeWxFMklsY1pBWXdQcllPRTI3dDBGeGljRG8xUGVEbGo0QTU5aEZOVEZTVWt4SldJZ2dzWlVIZW9oVkFOQktWMlRjWUlpbG1BVmZ3SDdxZ0NZcHBTNmtQLVlmSFVwQm5yaWlwWHRhTzhOX21ZQlE1TDRhMVFYUGs",
     "title_009102dadc18",
-    "sig_2838038e780535"
+    "sig_2838038e780535",
+    "news_https://www.skysports.com/football/news/12040/13629103/premier-league-predictions-jones-knows-best-bets-leeds-vs-everton-live-on-friday-night-football",
+    "title_e485fb774fb4",
+    "sig_ad37869ddc4b0b"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Under the Portman Road lights tonight! ⚽🔥\n\nIpswich Town host Chelsea in Premier League action kicking off at 20:15 UTC.\n\nCan Ipswich pull off a massive upset against the Blues?\n\n**Prediction: Ipswich Town 1-2 Chelsea**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Under the lights tonight! ⚽🔥\n\nAston Villa host Liverpool in a massive Premier League showdown kicking off in less than two hours at 20:15 UTC.\n\nWho takes all three points?\n\n**Aston Villa 1-2 Liverpool**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Primeira Liga action is almost here! 🚨\n\nGD Estoril Praia host FC Alverca tonight with kickoff in less than two hours at 20:15 UTC.\n\nWho takes the three points?\n\n**GD Estoril Praia 1-1 FC Alverca**\n\n#PrimeiraLiga #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Can the Sky Blues turn this around? ⚽\n\nBrentford currently lead Coventry City 0-1 in this live Premier League fixture.\n\nCan Coventry find an equalizer before the final whistle?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -580,33 +582,10 @@
     "Contract talks on hold! 🛑⌛\n\nManchester United manager Mauricio Pochettino has praised Harry Maguire and Luke Shaw, though he insists new deals are not currently a priority.\n\nShould United extend their contracts?\n\n#ManUtd #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "New signing incoming! 🚨\n\nCharlton Athletic have officially signed former Brighton winger Solly March on a short-term deal.\n\nHow will this experienced winger impact their squad? 👇\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Nightmare start for Ramsey! 📉🔥\n\nWest Ham take the lead against Bristol City.\n\nCan Bristol City find a way back into this tie?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "The Champions League is back in Rome! 🏛️⚽\n\nGian Piero Gasperini’s first year at Roma delivered a top-four finish, securing the return to Europe's elite competition that the Friedkins wanted.\n\nCan Gasperini make an impact in Europe next season?\n\n#UCL #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "The Champions League is back in Rome! 🏛️⚽\n\nGian Piero Gasperini’s first year at Roma delivered a top-four finish, securing the return to Europe's elite competition that the Friedkins wanted.\n\nCan Gasperini make an impact in Europe next season?\n\n#UCL #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Matchday breakdown incoming! 🚨⚽\n\nSky Sports tipster Lewis Jones delivers his Premier League analysis and betting insights for tonight's fixtures.\n\nHow will your club fare in tonight's action?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Italy captain Donnarumma dropped by Manchester City after howlers",
-      "entities": [
-        "enzo",
-        "gianluigi donnarumma",
-        "italy",
-        "donnarumma",
-        "manchester city"
-      ],
-      "tokens": [
-        "enzo",
-        "bench",
-        "gianluigi",
-        "captain",
-        "city",
-        "coach",
-        "manchester",
-        "italy",
-        "howlers",
-        "dropped",
-        "donnarumma"
-      ],
-      "ts": 1798571022.0
-    },
     {
       "title": "Gianluigi Donnarumma reaches verdict on leaving Man City as Romano reveals potential next move - Football365",
       "entities": [
@@ -4819,12 +4798,43 @@
         "2026"
       ],
       "ts": 1798815600.0
+    },
+    {
+      "title": "PL Predictions: How will your team fare tonight?",
+      "entities": [
+        "pl predictions",
+        "our",
+        "how",
+        "lewis jones",
+        "jones knows"
+      ],
+      "tokens": [
+        "tonight",
+        "betting",
+        "analysis",
+        "aka",
+        "jones",
+        "provides",
+        "fare",
+        "league",
+        "predictions",
+        "insight",
+        "how",
+        "knows",
+        "tipster",
+        "premier",
+        "across",
+        "top",
+        "lewis",
+        "team"
+      ],
+      "ts": 1798815600.0
     }
   ],
   "last_news_ts": 1798815600.0,
-  "last_post_ts": 1798818420.1791708,
+  "last_post_ts": 1798820259.3410392,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798818420.436305,
+  "last_news_post_ts": 1798820259.6655395,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
