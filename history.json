@@ -297,7 +297,10 @@
     "sig_eb6e1a698fbb1f",
     "news_https://www.bbc.co.uk/sport/football/articles/cr622x74pg6xo",
     "title_3144f40f4be5",
-    "sig_4432911051af49"
+    "sig_4432911051af49",
+    "news_https://www.bbc.co.uk/sport/football/articles/cmzxx1g2vnedo",
+    "title_69a699c09568",
+    "sig_e139d1ec5b65f9"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -382,7 +385,8 @@
     "Old Firm derby gets futuristic! 🚨📱\n\nThe referee for the upcoming Old Firm match has been revealed as RefCam prepares for its Scottish Premiership debut.\n\nWill this new technology change how we view massive fixtures?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Emery left fuming by VAR! 😡⚽️\n\nAston Villa manager Unai Emery bemoaned the role of VAR after Tyrone Mings was sent off in the first half of their 5-2 defeat to Liverpool in the Premier League.\n\nDid VAR ruin this match?\n\n#PremierLeague #Liverpool #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "From Mexico to Macclesfield! 🌍⚽\n\nBBC pundits have shared their standout football moments from 2026.\n\nWhat was your absolute highlight of the past twelve months?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "North London contrasted! 🔴⚪\n\nArsenal top the 2026 calendar year Premier League table, while Tottenham sit 15th.\n\nWould your club take this position for the full year?\n\n#PremierLeague #Arsenal #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "North London contrasted! 🔴⚪\n\nArsenal top the 2026 calendar year Premier League table, while Tottenham sit 15th.\n\nWould your club take this position for the full year?\n\n#PremierLeague #Arsenal #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Legendary status incoming! 📈👑\n\nWrexham manager Phil Parkinson will enter the League Managers Association Hall of Fame 1,000 Club following Friday's match against Bolton.\n\nCan the boss celebrate his milestone with a massive win this weekend?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -3027,12 +3031,45 @@
         "premier"
       ],
       "ts": 1798675002.0
+    },
+    {
+      "title": "Parkinson set for LMA Hall of Fame 1,000 Club",
+      "entities": [
+        "fame",
+        "league managers association hall",
+        "parkinson",
+        "club",
+        "bolton",
+        "club wrexham's phil parkinson",
+        "lma hall",
+        "friday's"
+      ],
+      "tokens": [
+        "association",
+        "against",
+        "hall",
+        "set",
+        "lma",
+        "inducted",
+        "fame",
+        "game",
+        "000",
+        "parkinson",
+        "club",
+        "phil",
+        "managers",
+        "bolton",
+        "league",
+        "wrexham",
+        "friday"
+      ],
+      "ts": 1798719169.0
     }
   ],
   "last_news_ts": 1798746503.0,
-  "last_post_ts": 1798760815.4896593,
+  "last_post_ts": 1798762613.3016062,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798760815.785931,
+  "last_news_post_ts": 1798762613.672733,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
