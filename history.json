@@ -330,7 +330,13 @@
     "sig_f68d4f4a164a86",
     "news_https://news.google.com/rss/articles/CBMizwFBVV95cUxNemJYbElMaTJtNDl0UzdCQUdnel9BdEpUVWl3cV9BYXRxSzkxa042YjRuanNiWWZjMTlfYjVjMDBLTWJmWjdDZE93MU0ySWxYZ1BtcTlKc2JualowUllDNmhpU19sem16eHROaUtjcjlTUzZmYWNKcl9TYUFHZWNBNVAzMzM2aTZCcEhNbnBmN19CdVphcURjaWpudkliV25wVEZjZTV1dU9MMS0tN056OUFqY0lrTl9ROVF3emlHclhBTl9uX0xZLXh2NGpXM28",
     "title_83a77aaebee6",
-    "sig_4887113bacbd7f"
+    "sig_4887113bacbd7f",
+    "news_https://news.google.com/rss/articles/CBMimgFBVV95cUxNOEZqbE5maHprLXRxRnNoNkprbzdrQm1OTzF4YkZ1bnpKNDlocmdsRngwTXhwZGY5d2wyUWwyWTAwOFl0eXlXNkw1TTdhV3ZKZjZRd0FmQXhhaUFOU3gyS1RyTFRiWXpJNkJqMHZRb3g4U0ZMcEtVSDZ5Z3dfTTRlTlNtMkxfaEluTUJfVWdUTFVzMGVZektTMnB3",
+    "title_f465ae10b4de",
+    "sig_a209e939a95306",
+    "news_https://news.google.com/rss/articles/CBMiogFBVV95cUxOWHVUNzZ5NVozLVM1NVdPbkdheDNXVUJDRURTUmtWN0dJU0pOSjVZV2dneXRUdmhTakkxbWRVXzNYRFZJTHBDc18teFp1MjBValI0T1hVWjZTZldZakI0ZEgydTNxajBqcF8tVTZ0R0FlaXp5Zi1XWnNnSGJQWEhCNHhfS0p4NUMtRVdfa1BYRU9ob1FrcWUtaHlRV2ZIOGRhb2c",
+    "title_0836cb2fcd1a",
+    "sig_2276bc9472eca8"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -422,7 +428,8 @@
     "Horrific health scare! 🚨\n\nEngland batter Asa Tribe underwent emergency surgery on Christmas Eve in South Africa after being at risk of losing some of his sight.\n\nCould you imagine facing that kind of emergency right before Christmas?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "From rock bottom to back-to-back clean sheets! 🔴📈\n\nMauricio Pochettino has sparked a sudden turnaround at Manchester United following two consecutive wins to close out 2026.\n\nCan the Red Devils maintain this momentum into the new year?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Roster revamp underway! 🏈\n\n247Sports has launched the official Louisville Football Transfer Portal Headquarters tracker for 2027 updates.\n\nHow will these roster changes impact Louisville's upcoming season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Bowl season chaos is officially here! 🏈🔥\n\nThe Action Network's 2026 bowl tracker is keeping fans updated on all opt-outs, transfer portal moves, coaching changes, and injury updates.\n\nHow will these roster shakeups impact your favorite team's postseason run?\n\n#TransferNews #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Bowl season chaos is officially here! 🏈🔥\n\nThe Action Network's 2026 bowl tracker is keeping fans updated on all opt-outs, transfer portal moves, coaching changes, and injury updates.\n\nHow will these roster shakeups impact your favorite team's postseason run?\n\n#TransferNews #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "🚨 MASSIVE ROSTER UPDATE!\n\nAn Alabama starting tackle is officially set to enter the transfer portal, according to Touchdown Alabama reports.\n\nHow much will this departure impact the Crimson Tide upfront next season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -3411,12 +3418,73 @@
         "football"
       ],
       "ts": 1798749900.0
+    },
+    {
+      "title": "BREAKING: Alabama starting tackle to enter transfer portal - Touchdown Alabama",
+      "entities": [
+        "breaking",
+        "alabama",
+        "touchdown alabama",
+        "touchdown alabama breaking"
+      ],
+      "tokens": [
+        "transfer",
+        "portal",
+        "breaking",
+        "touchdown",
+        "starting",
+        "nbsp",
+        "tackle",
+        "alabama",
+        "enter"
+      ],
+      "ts": 1798773035.0
+    },
+    {
+      "title": "Alabama transfer portal tracker 4 days before opening of portal - Touchdown Alabama",
+      "entities": [
+        "alabama",
+        "touchdown alabama alabama",
+        "touchdown alabama"
+      ],
+      "tokens": [
+        "days",
+        "transfer",
+        "tracker",
+        "portal",
+        "touchdown",
+        "nbsp",
+        "opening",
+        "alabama"
+      ],
+      "ts": 1798724657.0
+    },
+    {
+      "title": "BREAKING: Alabama starting tackle to enter transfer portal - Touchdown Alabama",
+      "entities": [
+        "breaking",
+        "alabama",
+        "touchdown alabama",
+        "touchdown alabama breaking"
+      ],
+      "tokens": [
+        "transfer",
+        "portal",
+        "breaking",
+        "touchdown",
+        "starting",
+        "nbsp",
+        "tackle",
+        "alabama",
+        "enter"
+      ],
+      "ts": 1798773035.0
     }
   ],
-  "last_news_ts": 1798764311.0,
-  "last_post_ts": 1798773426.6995351,
+  "last_news_ts": 1798773035.0,
+  "last_post_ts": 1798775209.7568948,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798773426.9327111,
+  "last_news_post_ts": 1798775209.9750972,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
