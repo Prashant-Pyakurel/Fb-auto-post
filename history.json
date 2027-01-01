@@ -327,7 +327,10 @@
     "sig_80825b1ad1926f",
     "news_https://news.google.com/rss/articles/CBMiygFBVV95cUxNUmNQV08wRWNXYWRYUTBvaEtoVGptMEc4WU1GX01US2hCQ2FNc3JtUzJoOG1hYlh6RjVZdWVIRmREeEp3aU5lbHA1el9CZXNOV1NoZlVTZ3M3eW1JWFlEd0d5aldfa1hCMHpXS3ZaQUFXR3dFdDUzT2NTRjlSbFpnT2dTVThhY0pHRUxQOTVKa08yMW8zWmpXZFppQnVvZXVsTFFRTmVYZzF1cGFPTkphZ1pHTXJSNzlBcVVDbG9zS1FTVmFqNHdKNmpn",
     "title_7eb989378aff",
-    "sig_f68d4f4a164a86"
+    "sig_f68d4f4a164a86",
+    "news_https://news.google.com/rss/articles/CBMizwFBVV95cUxNemJYbElMaTJtNDl0UzdCQUdnel9BdEpUVWl3cV9BYXRxSzkxa042YjRuanNiWWZjMTlfYjVjMDBLTWJmWjdDZE93MU0ySWxYZ1BtcTlKc2JualowUllDNmhpU19sem16eHROaUtjcjlTUzZmYWNKcl9TYUFHZWNBNVAzMzM2aTZCcEhNbnBmN19CdVphcURjaWpudkliV25wVEZjZTV1dU9MMS0tN056OUFqY0lrTl9ROVF3emlHclhBTl9uX0xZLXh2NGpXM28",
+    "title_83a77aaebee6",
+    "sig_4887113bacbd7f"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -418,7 +421,8 @@
     "Bag the bag! 💰🏈\n\nChicago quarterback Caleb Williams secured a lucrative contract boost following his first Pro Bowl selection on Wednesday, joining nine San Francisco 49ers players in a league-leading contingent.\n\nWould you pay this star top dollar?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Horrific health scare! 🚨\n\nEngland batter Asa Tribe underwent emergency surgery on Christmas Eve in South Africa after being at risk of losing some of his sight.\n\nCould you imagine facing that kind of emergency right before Christmas?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "From rock bottom to back-to-back clean sheets! 🔴📈\n\nMauricio Pochettino has sparked a sudden turnaround at Manchester United following two consecutive wins to close out 2026.\n\nCan the Red Devils maintain this momentum into the new year?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Roster revamp underway! 🏈\n\n247Sports has launched the official Louisville Football Transfer Portal Headquarters tracker for 2027 updates.\n\nHow will these roster changes impact Louisville's upcoming season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Roster revamp underway! 🏈\n\n247Sports has launched the official Louisville Football Transfer Portal Headquarters tracker for 2027 updates.\n\nHow will these roster changes impact Louisville's upcoming season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Bowl season chaos is officially here! 🏈🔥\n\nThe Action Network's 2026 bowl tracker is keeping fans updated on all opt-outs, transfer portal moves, coaching changes, and injury updates.\n\nHow will these roster shakeups impact your favorite team's postseason run?\n\n#TransferNews #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -3343,12 +3347,76 @@
         "roster"
       ],
       "ts": 1798755535.0
+    },
+    {
+      "title": "2026 College Football Bowl News Tracker: Opt-Outs, Transfer Portal Moves, Coaching Changes, Injury Updates - Action Network",
+      "entities": [
+        "opt-outs",
+        "transfer portal moves",
+        "coaching changes",
+        "injury updates",
+        "college football bowl news tracker",
+        "action network"
+      ],
+      "tokens": [
+        "changes",
+        "injury",
+        "action",
+        "transfer",
+        "moves",
+        "college",
+        "news",
+        "coaching",
+        "nbsp",
+        "outs",
+        "network",
+        "2026",
+        "portal",
+        "bowl",
+        "updates",
+        "tracker",
+        "opt",
+        "football"
+      ],
+      "ts": 1798749900.0
+    },
+    {
+      "title": "2026 College Football Bowl News Tracker: Opt-Outs, Transfer Portal Moves, Coaching Changes, Injury Updates - Action Network",
+      "entities": [
+        "opt-outs",
+        "transfer portal moves",
+        "coaching changes",
+        "injury updates",
+        "college football bowl news tracker",
+        "action network"
+      ],
+      "tokens": [
+        "changes",
+        "injury",
+        "action",
+        "transfer",
+        "moves",
+        "college",
+        "news",
+        "coaching",
+        "nbsp",
+        "outs",
+        "network",
+        "2026",
+        "portal",
+        "bowl",
+        "updates",
+        "tracker",
+        "opt",
+        "football"
+      ],
+      "ts": 1798749900.0
     }
   ],
   "last_news_ts": 1798764311.0,
-  "last_post_ts": 1798771630.6673844,
+  "last_post_ts": 1798773426.6995351,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798771631.0615919,
+  "last_news_post_ts": 1798773426.9327111,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
