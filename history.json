@@ -417,7 +417,13 @@
     "sig_b47d955d57e398",
     "news_https://www.skysports.com/f1/news/12040/13625328/f1-2027-car-and-livery-launch-dates-and-schedule-for-new-formula-1-season-including-f1-the-show-in-milan",
     "title_722368162e20",
-    "sig_3b3f7efbb0dbed"
+    "sig_3b3f7efbb0dbed",
+    "news_https://news.google.com/rss/articles/CBMinwFBVV95cUxQRVdacDl2bHZUd3h5bUUtSEF1cmQzNk04Wnk5Nk1aYzdiU29YaEllS1hrQnZPbFdpQVd2bnFTcVgyUExIYWZEYk51b0JycU9DZGh2WU5lcm8xaVRsSU9DOXhYd24tWXhQVE5KeExSUmZ3Q3VRM1NvUmkzZnBpUXlpbzRjMV9zT3hzMGJWN2w4UXYyOFdILUZwckhTVFk2dXM",
+    "title_8b7b9af2a31e",
+    "sig_8a73f56d9d3781",
+    "news_https://news.google.com/rss/articles/CBMiiwFBVV95cUxPd3J6MmMtZ0U1U1pvcHEyYXRtN25aQU11bDBtNHRWeTdOeHhDTllJWGQ0eG1ldVlpS2JObTlEeWViUzZ3RGZRalZXUzNJeHd6YVpIQzZIaFFmR0tMbzY2V1gyaXRMdmo4T2NMWVFmNEZXMzlfdlZsMVc1REF2UDVhckthYURUWU4yUVNZ",
+    "title_e4ab3543e623",
+    "sig_7134277fcf7caa"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -517,7 +523,8 @@
     "Major changes hit Ann Arbor! 🏈\n\nThe Jake Dickert era officially begins alongside the latest Michigan transfer portal and coaching movement tracker updates.\n\nHow will this reshape their squad?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Ten matches in, the magic is finally working! 🔴✨\n\nKobbie Mainoo reveals Manchester United have finally clicked under head coach Mauricio Pochettino's tactical methods.\n\nCan they maintain this momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Long-awaited breakthrough! ⏳⚽\n\nGiovanni Leoni has finally made his Premier League debut almost a year and a half after his €35m transfer from Parma.\n\nCan the defender finally cement his starting spot now?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Wrong sport, but let's shift gears! 🏎️💨\n\nSky Sports Football brings you the latest confirmed dates for Formula 1 pre-season as teams prepare to reveal their new cars and liveries for the 2027 campaign.\n\nAre you ready for the 2027 F1 launch season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Wrong sport, but let's shift gears! 🏎️💨\n\nSky Sports Football brings you the latest confirmed dates for Formula 1 pre-season as teams prepare to reveal their new cars and liveries for the 2027 campaign.\n\nAre you ready for the 2027 F1 launch season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Future stars rising! 🌟🔵\n\nChelsea Football Club has officially highlighted their upcoming Academy senior debuts for the 2026 season.\n\nWhich young prospect are you most excited to see break into the first team this year?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -4447,12 +4454,64 @@
         "liveries"
       ],
       "ts": 1798786800.0
+    },
+    {
+      "title": "January 2027 transfer window: Everything you need to know | News | Official Site - Chelsea Football Club",
+      "entities": [
+        "chelsea football club january",
+        "chelsea football club",
+        "official site",
+        "january",
+        "everything",
+        "news"
+      ],
+      "tokens": [
+        "football",
+        "january",
+        "2027",
+        "transfer",
+        "window",
+        "know",
+        "official",
+        "need",
+        "site",
+        "club",
+        "everything",
+        "nbsp",
+        "news",
+        "chelsea"
+      ],
+      "ts": 1798732800.0
+    },
+    {
+      "title": "The Chelsea Academy senior debuts in 2026 | News | Official Site - Chelsea Football Club",
+      "entities": [
+        "chelsea football club",
+        "official site",
+        "chelsea football club the chelsea academy",
+        "the chelsea academy",
+        "news"
+      ],
+      "tokens": [
+        "news",
+        "football",
+        "debuts",
+        "official",
+        "senior",
+        "academy",
+        "site",
+        "club",
+        "nbsp",
+        "2026",
+        "chelsea"
+      ],
+      "ts": 1798783200.0
     }
   ],
   "last_news_ts": 1798786800.0,
-  "last_post_ts": 1798787834.8618076,
+  "last_post_ts": 1798789644.909177,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798787835.2706294,
+  "last_news_post_ts": 1798789645.2338724,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
