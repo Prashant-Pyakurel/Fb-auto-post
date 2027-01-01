@@ -447,11 +447,13 @@
     "sig_26a9ba8d57903f",
     "news_https://www.skysports.com/watch/video/13629040/darts-rob-cross-unfazed-by-luke-littler-pressure-ahead-of-ally-pally-showdown",
     "title_9e871128288c",
-    "sig_c5a53e77797534"
+    "sig_c5a53e77797534",
+    "news_https://www.skysports.com/darts/live-blog/12040/13628868/world-darts-championship-live-luke-littler-luke-humphries-gary-anderson-in-quarter-final-action-at-alexandra-palace",
+    "title_fe2438fe6bfd",
+    "sig_2a71c06d464fae"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Massive year ahead! 🚨🌍\n\nThe 2027 calendar features the Women's Football World Cup alongside the first-ever Women's British and Irish Lions tour.\n\nWhich historic event are you most excited to watch?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Reflecting on a massive year in the English Football League! 🎙️⚽\n\nThe latest episode of 72+: The EFL Podcast discusses the greatest EFL story of the year.\n\nWhat was your standout moment from the lower leagues this season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Still got it! 🎯\n\nGary Anderson powered into his 11th PDC World Darts Championship quarter-final with a dominant 4-0 victory over Daryl Gurney.\n\nCan the legend go all the way to the title?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "London derby under the lights! ⚡⚽\n\nFulham FC and Arsenal FC kick off at Craven Cottage in under two hours with crucial Premier League points on the line.\n\nWho takes the bragging rights tonight? 👇\n\n**Fulham FC 1-2 Arsenal FC**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -550,7 +552,8 @@
     "Can the surprise packages maintain their momentum? 🚨\n\nLazio, Paris FC, Bayer Leverkusen, and Sevilla are hunting titles and Champions League places, though many consider them overperformers.\n\nWill these clubs keep this pace going into 2027?\n\n#UCL #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "January window moves! 🚨\n\nSignificant signings and departures are now confirmed across the Premier League, Scottish Premiership, EFL, and Women's Super League.\n\nWhich club secured the best business so far?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Big autumn tests ahead! 🏉\n\nEngland will host Ireland, France and Italy at the Allianz Stadium later this year to prepare for the 2027 Men's Rugby World Cup in Australia.\n\nCan the squad build enough momentum on home turf?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Darts meets the oche spotlight! 🎯🔥\n\nRob Cross insists he is completely unfazed by the immense pressure surrounding Luke Littler ahead of their massive PDC World Darts Championship quarter-finals showdown tonight.\n\nWho is backing Cross to cause an upset tonight?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Darts meets the oche spotlight! 🎯🔥\n\nRob Cross insists he is completely unfazed by the immense pressure surrounding Luke Littler ahead of their massive PDC World Darts Championship quarter-finals showdown tonight.\n\nWho is backing Cross to cause an upset tonight?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Ally Pally drama! 🎯\n\nSoutar, Anderson, Smith, and Joyce feature in quarter-final action at the World Darts Championship.\n\nWho reaches the semi-finals?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -4796,12 +4799,36 @@
         "pressure"
       ],
       "ts": 1798791240.0
+    },
+    {
+      "title": "World Darts Championship LIVE! Soutar, Anderson, Smith, Joyce in quarter-final action",
+      "entities": [
+        "smith",
+        "soutar",
+        "joyce",
+        "world darts championship live",
+        "anderson"
+      ],
+      "tokens": [
+        "quarter",
+        "smith",
+        "world",
+        "action",
+        "final",
+        "live",
+        "soutar",
+        "darts",
+        "joyce",
+        "anderson",
+        "championship"
+      ],
+      "ts": 1798804800.0
     }
   ],
-  "last_news_ts": 1798800600.0,
-  "last_post_ts": 1798804015.6535769,
+  "last_news_ts": 1798804800.0,
+  "last_post_ts": 1798805821.8187332,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798804015.9030945,
+  "last_news_post_ts": 1798805822.0659,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
