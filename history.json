@@ -490,11 +490,16 @@
     "news_https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no",
     "title_1480f9aa0e3c",
     "sig_23d4d37a83810f",
-    "pre_560724"
+    "pre_560724",
+    "news_https://www.skysports.com/football/leeds-united-vs-everton/live/559629",
+    "title_6e00e1f1cc1e",
+    "sig_086e747ca73a18",
+    "news_https://news.google.com/rss/articles/CBMi4gFBVV95cUxQeDF6b3lsRG9ZSWNkQ2NQT1hGWlRnRlNpaXVjSmlzeHdIZ2oyYWx5YVkzOWNHdzJSTHNCSktRYUZQQWNkcExkSDhZYW02cW55WXNjQ25MWWV4cExmX3VicEJGMUgzMmVsRkUwYkVhV3ptdS1qejFNdGRObDlFZWdlR21UazczbG41VWZtQmdYNWlfUnhUb19PeklpQWlsM3Bwd09HaFBpN08tQlFaa0FMNGpJbXRQd050Smt4LWxFcThSTWhHWEtlUkV1VV9Tb2xtcTRqY29vMkZ0STVpVUJoNnFR",
+    "title_c916f2adf599",
+    "sig_469b44c19a4cee"
   ],
   "last_index": 0,
   "recent_captions": [
-    "All square at Craven Cottage! ⚽⚡\n\nFulham and Arsenal are currently deadlocked at 1-1 in a tense Premier League encounter.\n\nCan either side find a late winner?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Stalemate at Villa Park! 🛑\n\nAston Villa and Liverpool are still searching for the opener as the minutes tick by.\n\nWho breaks the deadlock first?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Estoril take the lead! ⚡⚽\n\nGD Estoril Praia currently hold a 1-0 advantage over FC Alverca in the Primeira Liga.\n\nCan Alverca find a way back into this match?\n\n#PrimeiraLiga #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Blues ahead in Suffolk! 🔵⚡\n\nChelsea currently lead Ipswich Town one-nil in this Premier League encounter.\n\nCan the Tractor Boys find an equaliser before the break?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -593,60 +598,10 @@
     "Another turbulent year in Turin! 🦓\n\nJuventus finished sixth, missed the Champions League, and endured major boardroom changes alongside a December revival.\n\nCan the Bianconeri finally secure a top-four finish next term?\n\n#UEL #Juventus #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Rough welcome to management! 📉\n\nAaron Ramsey suffered a losing start as Bristol City boss after Mohamadou Kante struck late to secure a hard-fought 2-1 Championship victory for West Ham at Ashton Gate.\n\nCan the Robins bounce back quickly under their new manager?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Tragic news hits the football world 💔\n\nBrazilian striker Arthur Sales has tragically died at 24 following a serious head injury sustained during a training session last month.\n\nHow will his former teammates and fans cope with this devastating loss?\n\n#InjuryNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Elland Road lights are burning bright tonight! 🏟️⚡\n\nLeeds United host Everton in under two hours with both sides eager for a fast start in the Premier League.\n\nWho takes the opening points?\n\n**Prediction: Leeds United 1-1 Everton**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Elland Road lights are burning bright tonight! 🏟️⚡\n\nLeeds United host Everton in under two hours with both sides eager for a fast start in the Premier League.\n\nWho takes the opening points?\n\n**Prediction: Leeds United 1-1 Everton**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Team news drops now! 🚨⚡\n\nSky Sports Football confirms the latest lineups ahead of the Leeds and Everton fixture.\n\nHow do you rate these starting XIs?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Freedman leaves role amid Premier League return links",
-      "entities": [
-        "freedman",
-        "dougie freedman",
-        "diriyah",
-        "saudi arabian"
-      ],
-      "tokens": [
-        "league",
-        "him",
-        "linking",
-        "saudi",
-        "move",
-        "return",
-        "premier",
-        "links",
-        "leaves",
-        "arabian",
-        "side",
-        "dougie",
-        "diriyah",
-        "reports",
-        "back",
-        "amid",
-        "freedman",
-        "role"
-      ],
-      "ts": 1798631276.0
-    },
-    {
-      "title": "Freedman leaves role amid Premier League return links - BBC",
-      "entities": [
-        "bbc",
-        "freedman",
-        "bbc freedman"
-      ],
-      "tokens": [
-        "league",
-        "return",
-        "premier",
-        "links",
-        "leaves",
-        "nbsp",
-        "bbc",
-        "amid",
-        "freedman",
-        "role"
-      ],
-      "ts": 1798631276.0
-    },
     {
       "title": "A huge year of women's sport awaits in 2027! The key storylines to follow",
       "entities": [
@@ -4850,12 +4805,58 @@
         "training"
       ],
       "ts": 1798824308.0
+    },
+    {
+      "title": "Leeds vs Everton team news LIVE!",
+      "entities": [
+        "everton",
+        "live",
+        "leeds"
+      ],
+      "tokens": [
+        "leeds",
+        "everton",
+        "live",
+        "team",
+        "news"
+      ],
+      "ts": 1798828080.0
+    },
+    {
+      "title": "Premier League predictions & Jones Knows' best bets: Leeds vs Everton live on Friday Night Football - Sky Sports",
+      "entities": [
+        "leeds",
+        "sky sports premier league",
+        "jones knows'",
+        "everton",
+        "sky sports",
+        "friday night football"
+      ],
+      "tokens": [
+        "sky",
+        "jones",
+        "leeds",
+        "friday",
+        "knows",
+        "best",
+        "everton",
+        "nbsp",
+        "sports",
+        "night",
+        "bets",
+        "live",
+        "predictions",
+        "premier",
+        "league",
+        "football"
+      ],
+      "ts": 1798819223.0
     }
   ],
-  "last_news_ts": 1798824308.0,
-  "last_post_ts": 1798826532.677607,
+  "last_news_ts": 1798828080.0,
+  "last_post_ts": 1798828346.0929291,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798826532.6783793,
+  "last_news_post_ts": 1798828346.36814,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
