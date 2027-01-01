@@ -423,7 +423,10 @@
     "sig_8a73f56d9d3781",
     "news_https://news.google.com/rss/articles/CBMiiwFBVV95cUxPd3J6MmMtZ0U1U1pvcHEyYXRtN25aQU11bDBtNHRWeTdOeHhDTllJWGQ0eG1ldVlpS2JObTlEeWViUzZ3RGZRalZXUzNJeHd6YVpIQzZIaFFmR0tMbzY2V1gyaXRMdmo4T2NMWVFmNEZXMzlfdlZsMVc1REF2UDVhckthYURUWU4yUVNZ",
     "title_e4ab3543e623",
-    "sig_7134277fcf7caa"
+    "sig_7134277fcf7caa",
+    "news_https://www.skysports.com/nfl/news/12040/13629032/nfl-cincinnati-bengals-win-afc-north-as-jamarr-chase-and-joe-burrow-star-in-overtime-win-over-baltimore-ravens",
+    "title_e37fc44db748",
+    "sig_af79eaa5df65f6"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -524,7 +527,8 @@
     "Ten matches in, the magic is finally working! 🔴✨\n\nKobbie Mainoo reveals Manchester United have finally clicked under head coach Mauricio Pochettino's tactical methods.\n\nCan they maintain this momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Long-awaited breakthrough! ⏳⚽\n\nGiovanni Leoni has finally made his Premier League debut almost a year and a half after his €35m transfer from Parma.\n\nCan the defender finally cement his starting spot now?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Wrong sport, but let's shift gears! 🏎️💨\n\nSky Sports Football brings you the latest confirmed dates for Formula 1 pre-season as teams prepare to reveal their new cars and liveries for the 2027 campaign.\n\nAre you ready for the 2027 F1 launch season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Future stars rising! 🌟🔵\n\nChelsea Football Club has officially highlighted their upcoming Academy senior debuts for the 2026 season.\n\nWhich young prospect are you most excited to see break into the first team this year?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Future stars rising! 🌟🔵\n\nChelsea Football Club has officially highlighted their upcoming Academy senior debuts for the 2026 season.\n\nWhich young prospect are you most excited to see break into the first team this year?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "AFC North crown secured! 🏈🔥\n\nJa'Marr Chase grabbed three of Joe Burrow's four touchdown passes as the Cincinnati Bengals clinched the division with a 37-30 overtime victory over the Baltimore Ravens on New Year's Eve.\n\nCan anyone stop this Bengals offense right now?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -4506,12 +4510,52 @@
         "chelsea"
       ],
       "ts": 1798783200.0
+    },
+    {
+      "title": "Bengals clinch AFC North title as Chase dominates the Ravens",
+      "entities": [
+        "bengals",
+        "baltimore ravens",
+        "chase",
+        "ravens the cincinnati bengals",
+        "joe burrow's",
+        "ja'marr chase",
+        "new year's eve",
+        "afc north"
+      ],
+      "tokens": [
+        "dominates",
+        "clinch",
+        "clinched",
+        "touchdown",
+        "baltimore",
+        "year",
+        "victory",
+        "overtime",
+        "which",
+        "chase",
+        "north",
+        "burrow",
+        "claimed",
+        "bengals",
+        "marr",
+        "eve",
+        "cincinnati",
+        "title",
+        "thrilling",
+        "passes",
+        "joe",
+        "four",
+        "afc",
+        "ravens"
+      ],
+      "ts": 1798787520.0
     }
   ],
-  "last_news_ts": 1798786800.0,
-  "last_post_ts": 1798789644.909177,
+  "last_news_ts": 1798787520.0,
+  "last_post_ts": 1798791421.811199,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798789645.2338724,
+  "last_news_post_ts": 1798791422.114463,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
