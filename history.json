@@ -387,7 +387,10 @@
     "sig_bb3b3ab215f500",
     "news_https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeDFTT200NTl5VFVxdW5KM282YVRVaVlBRkx6OHZmRTE1cmRXRjF2TlFHOUl0RjVWSjdZdDh6S1JmM3YzYWRDQnlCaWp4WXRGenB5MG9ueElhRzVkU0NRdDNOSkx0azk4ZzhFRGlpMng5X193WEVEdFBuMG94V2VUQ3NNQ0x0R0ZwbUN6T0paaFE3T01GbXJnYXQ2QllKMWtmd040NFVGd2M",
     "title_de0177ade368",
-    "sig_2a2778def0b9a2"
+    "sig_2a2778def0b9a2",
+    "news_https://www.bbc.co.uk/sport/football/articles/cq622g7znjrjo",
+    "title_906252805fed",
+    "sig_b1da13a0cfb99d"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -482,7 +485,8 @@
     "Bowl season chaos is officially here! 🏈🔥\n\nThe Action Network's 2026 bowl tracker is keeping fans updated on all opt-outs, transfer portal moves, coaching changes, and injury updates.\n\nHow will these roster shakeups impact your favorite team's postseason run?\n\n#TransferNews #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "🚨 MASSIVE ROSTER UPDATE!\n\nAn Alabama starting tackle is officially set to enter the transfer portal, according to Touchdown Alabama reports.\n\nHow much will this departure impact the Crimson Tide upfront next season?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "January window heating up! 🔥\n\nRecent transfer rumors link Camara, Scott, Estevao, and Rudiger as sources circulate updates ahead of the market opening.\n\nWhich of these players would you want your club to sign?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Transfer battle incoming! 🚨\n\nArsenal are ready to rival Chelsea for Alex Scott, while RB Leipzig raise their asking price for Antonio Nusa and Bayern Munich approach Liverpool over Rio Ngumoha.\n\nWho wins this race?\n\n#Arsenal #Chelsea #Liverpool #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Transfer battle incoming! 🚨\n\nArsenal are ready to rival Chelsea for Alex Scott, while RB Leipzig raise their asking price for Antonio Nusa and Bayern Munich approach Liverpool over Rio Ngumoha.\n\nWho wins this race?\n\n#Arsenal #Chelsea #Liverpool #Football #TheGoalPost\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "New era loading at Ashton Gate! 🔴⚪\n\nAaron Ramsey has expressed his excitement regarding the squad's quality and his desire to reconnect with Bristol City supporters.\n\nHow will the new head coach fare in his latest challenge?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -4135,12 +4139,41 @@
         "echo"
       ],
       "ts": 1798734056.0
+    },
+    {
+      "title": "New boss Ramsey excited by quality in Bristol City ranks",
+      "entities": [
+        "bristol city",
+        "new bristol city",
+        "city's",
+        "aaron ramsey",
+        "new",
+        "ramsey"
+      ],
+      "tokens": [
+        "challenge",
+        "reconnecting",
+        "coach",
+        "head",
+        "fans",
+        "boss",
+        "ramsey",
+        "city",
+        "getting",
+        "aaron",
+        "stuck",
+        "bristol",
+        "ranks",
+        "excited",
+        "quality"
+      ],
+      "ts": 1798732428.0
     }
   ],
   "last_news_ts": 1798775700.0,
-  "last_post_ts": 1798778820.359106,
+  "last_post_ts": 1798780621.676301,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798778820.6729813,
+  "last_news_post_ts": 1798780621.8968918,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
