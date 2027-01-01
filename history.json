@@ -432,11 +432,13 @@
     "sig_a8d5d61a7371a5",
     "news_https://www.bbc.co.uk/sport/football/articles/cknvv58z779mo",
     "title_6478f2c87238",
-    "sig_b63f63cde73ff9"
+    "sig_b63f63cde73ff9",
+    "news_https://football-italia.net/capello-previews-2027-serie-a-biggest-clubs",
+    "title_b31c70a5fb8c",
+    "sig_fed1cecdb42590"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Derby dominance secured! 🦅🦁\n\nSport Lisboa e Benfica claim a 3-1 victory over Sporting Clube de Portugal in the Primeira Liga.\n\nHow far can Benfica go this season?\n\n#PrimeiraLiga #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Stalemate at Goodison Park! 🔵⚽\n\nEverton FC and Manchester City FC share the points after a scoreless Premier League draw.\n\nWere City robbed of the title momentum, or did the Toffees earn a massive defensive point?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Frustration on Merseyside! 🧤⚽\n\nManchester City goalkeeper Geronimo Rulli kept a clean sheet on his Premier League debut, frustrating Everton as the match at the Hill Dickinson Stadium ended goalless after missed chances.\n\nDid the Toffees throw away two vital points?\n\n#PremierLeague #ManCity #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Tragic news from Brazil 🕯️💔\n\nBrazilian club Santos have announced the death of goalkeeper Diogenes Vinicius da Silva following a boating accident.\n\nHow are you remembering the young goalkeeper today?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -535,7 +537,8 @@
     "Future stars rising! 🌟🔵\n\nChelsea Football Club has officially highlighted their upcoming Academy senior debuts for the 2026 season.\n\nWhich young prospect are you most excited to see break into the first team this year?\n\n#Chelsea #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "AFC North crown secured! 🏈🔥\n\nJa'Marr Chase grabbed three of Joe Burrow's four touchdown passes as the Cincinnati Bengals clinched the division with a 37-30 overtime victory over the Baltimore Ravens on New Year's Eve.\n\nCan anyone stop this Bengals offense right now?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The quiet engine of the Red Dragons! 🏴󠁧󠁢󠁷󠁬󠁳󠁿⚽\n\nBen Whiteman is loving life as one of Wrexham's most-selected players this season.\n\nIs he the most important name on the team sheet?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "FPL managers face major decisions for gameweek 19! ⚽🔥\n\nBBC Sport FPL expert Holly Shand examines the biggest dilemmas, including which striker is top priority.\n\nWho are you captaining this weekend?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "FPL managers face major decisions for gameweek 19! ⚽🔥\n\nBBC Sport FPL expert Holly Shand examines the biggest dilemmas, including which striker is top priority.\n\nWho are you captaining this weekend?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "🔮 Capello’s crystal ball is out! 🦅\n\nFabio Capello has predicted what lies ahead for Serie A's biggest clubs through 2027 and claims only one specific factor can stop Lazio.\n\nCan Lazio actually maintain this momentum?\n\n#SerieA #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -4617,12 +4620,39 @@
         "top"
       ],
       "ts": 1798793427.0
+    },
+    {
+      "title": "Capello previews 2027 for Serie A’s biggest clubs and says only one thing can stop Lazio",
+      "entities": [
+        "serie",
+        "capello",
+        "lazio fabio capello"
+      ],
+      "tokens": [
+        "lazio",
+        "ahead",
+        "look",
+        "biggest",
+        "capello",
+        "serie",
+        "2027",
+        "only",
+        "clubs",
+        "stop",
+        "predicted",
+        "what",
+        "remainder",
+        "fabio",
+        "previews",
+        "thing"
+      ],
+      "ts": 1798794000.0
     }
   ],
-  "last_news_ts": 1798793427.0,
-  "last_post_ts": 1798795018.005413,
+  "last_news_ts": 1798794000.0,
+  "last_post_ts": 1798796827.5336983,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798795018.3805451,
+  "last_news_post_ts": 1798796827.9978452,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
