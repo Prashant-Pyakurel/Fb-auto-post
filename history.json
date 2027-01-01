@@ -514,11 +514,16 @@
     "sig_f463575f3b2bbc",
     "news_https://www.skysports.com/watch/video/13629221/goal-s-longstaff-24-leeds-2-0-everton",
     "title_fe08aacfd376",
-    "sig_d4c1ae510d31ce"
+    "sig_d4c1ae510d31ce",
+    "news_https://www.skysports.com/football/swansea-city-vs-charlton-athletic/report/560794",
+    "title_060673780b14",
+    "sig_56af4135f733d3",
+    "news_https://news.google.com/rss/articles/CBMid0FVX3lxTE1MSVZZSlRmLS00TmVLb3l5bFVSSS0tSWRJc2wxR2VXZDZtRnBYLWJRbHlqcThVaHVwMnNzWE9QXzNBdHZ6bzZacjllYjVvLWR2RUFDcDNLd1RRdzNZZWt3MUQ5TU1oVy1LMXVrX05TOEJSUlBjWHFz",
+    "title_28f4f4aa9908",
+    "sig_b4f03de8cdea33"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Blues in control at Portman Road! 🔵⚽️\n\nChelsea lead Ipswich Town two goals to nil as the match continues.\n\nCan the hosts find a way back into this?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "All square in Portugal! 🇵🇹⚽\n\nEstoril Praia and Alverca are deadlocked at 1-1 as the live action continues.\n\nWho finds the winner?\n\n#PrimeiraLiga #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Blues dominating on the road! 🔵🔥\n\nChelsea lead Ipswich Town 4-0 as the match continues.\n\nCan the hosts find a late consolation goal?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Goals galore at Villa Park! ⚽🔥\n\nLiverpool lead Aston Villa 5-2 in a frantic Premier League encounter.\n\nCan the hosts find an unlikely late comeback?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -617,63 +622,10 @@
     "Stepping into giant shoes! 🔵🚶‍♂️\n\nManchester City manager Enzo Maresca revealed he spoke to Everton counterpart David Moyes about the massive challenge of succeeding a club legend, admitting it is very difficult to do better than predecessor Pep Guardiola.\n\nCan anyone ever truly replace Pep at the Etihad?\n\n#ManCity #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Unbelievable fightback! 🤯⚽\n\nBurnley came from two goals down to defeat Sheffield United in the Sky Bet Championship.\n\nCan the Clarets maintain this winning momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Pure arrows on the oche! 🎯🔥\n\nLuke Humphries landed a brilliant Big Fish finish against Andrew Gilding to claim the opening leg of the third set.\n\nDid you enjoy that checkout?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Absolute beauty! 🚀\n\nSean Longstaff has scored a stunning strike to double Leeds' Premier League lead over Everton.\n\nCan the Toffees find a way back into this?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Absolute beauty! 🚀\n\nSean Longstaff has scored a stunning strike to double Leeds' Premier League lead over Everton.\n\nCan the Toffees find a way back into this?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "New Year joy in South Wales! 🦢\n\nSwansea City secured a 3-1 victory over Charlton to hand new manager Freyr Alexandersson his first home win since taking charge.\n\nCan the Swans keep this momentum going under their new boss?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Papers: Arsenal encouraged by Leipzig to wait until summer for Nusa",
-      "entities": [
-        "leipzig",
-        "papers",
-        "nusa the",
-        "thursday's"
-      ],
-      "tokens": [
-        "rumours",
-        "newspapers",
-        "wait",
-        "nusa",
-        "thursday",
-        "stories",
-        "top",
-        "papers",
-        "transfer",
-        "arsenal",
-        "until",
-        "encouraged",
-        "leipzig",
-        "summer"
-      ],
-      "ts": 1798672800.0
-    },
-    {
-      "title": "Arsenal encouraged by RB Leipzig to wait until summer transfer window for Antonio Nusa - Paper Talk - Sky Sports",
-      "entities": [
-        "rb leipzig",
-        "antonio nusa",
-        "sky sports arsenal",
-        "paper talk",
-        "sky sports"
-      ],
-      "tokens": [
-        "paper",
-        "wait",
-        "window",
-        "antonio",
-        "nusa",
-        "sky",
-        "transfer",
-        "sports",
-        "talk",
-        "arsenal",
-        "nbsp",
-        "until",
-        "encouraged",
-        "leipzig",
-        "summer"
-      ],
-      "ts": 1798674066.0
-    },
     {
       "title": "'I was furious' - Jaissle criticises fourth official over throw-in decision",
       "entities": [
@@ -4849,12 +4801,64 @@
         "advantage"
       ],
       "ts": 1798835580.0
+    },
+    {
+      "title": "Swansea see off Charlton",
+      "entities": [
+        "freyr alexandersson",
+        "swansea",
+        "new year's",
+        "charlton swansea city's",
+        "charlton"
+      ],
+      "tokens": [
+        "delivered",
+        "win",
+        "patched",
+        "side",
+        "took",
+        "gift",
+        "boss",
+        "off",
+        "freyr",
+        "swansea",
+        "alexandersson",
+        "see",
+        "month",
+        "perfect",
+        "home",
+        "since",
+        "year",
+        "city",
+        "beat",
+        "charlton"
+      ],
+      "ts": 1798822800.0
+    },
+    {
+      "title": "Swansea see off Charlton • BCE Football News - b-c-e.us",
+      "entities": [
+        "charlton",
+        "swansea",
+        "bce football news"
+      ],
+      "tokens": [
+        "news",
+        "football",
+        "off",
+        "bce",
+        "swansea",
+        "nbsp",
+        "see",
+        "charlton"
+      ],
+      "ts": 1798822800.0
     }
   ],
   "last_news_ts": 1798835580.0,
-  "last_post_ts": 1798836448.8734782,
+  "last_post_ts": 1798838230.0141625,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798836449.2132156,
+  "last_news_post_ts": 1798838230.4297943,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
