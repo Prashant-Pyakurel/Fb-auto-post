@@ -309,7 +309,10 @@
     "sig_17e33fbb41f821",
     "news_https://www.skysports.com/cricket/news/12040/13628837/asa-tribe-england-batter-reveals-he-was-at-risk-of-losing-some-sight-before-emergency-surgery-on-christmas-eve-during-tour-of-south-africa",
     "title_aed4920b2bf1",
-    "sig_11e498478c5d67"
+    "sig_11e498478c5d67",
+    "news_https://www.skysports.com/football/news/12040/13628859/how-mauricio-pochettino-has-reawakened-marcus-rashford-and-other-man-utd-difference-makers-to-ease-relegation-fears",
+    "title_3e9d0a95413d",
+    "sig_53c1cf66468a35"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -398,7 +401,8 @@
     "Legendary status incoming! 📈👑\n\nWrexham manager Phil Parkinson will enter the League Managers Association Hall of Fame 1,000 Club following Friday's match against Bolton.\n\nCan the boss celebrate his milestone with a massive win this weekend?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Unai Emery stunned! 🚨📉\n\nJamie Carragher admitted he remains worried about Liverpool despite their 5-2 comeback victory against Aston Villa.\n\nAre defensive errors going to cost them the title?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Bag the bag! 💰🏈\n\nChicago quarterback Caleb Williams secured a lucrative contract boost following his first Pro Bowl selection on Wednesday, joining nine San Francisco 49ers players in a league-leading contingent.\n\nWould you pay this star top dollar?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Horrific health scare! 🚨\n\nEngland batter Asa Tribe underwent emergency surgery on Christmas Eve in South Africa after being at risk of losing some of his sight.\n\nCould you imagine facing that kind of emergency right before Christmas?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Horrific health scare! 🚨\n\nEngland batter Asa Tribe underwent emergency surgery on Christmas Eve in South Africa after being at risk of losing some of his sight.\n\nCould you imagine facing that kind of emergency right before Christmas?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "From rock bottom to back-to-back clean sheets! 🔴📈\n\nMauricio Pochettino has sparked a sudden turnaround at Manchester United following two consecutive wins to close out 2026.\n\nCan the Red Devils maintain this momentum into the new year?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -3174,12 +3178,57 @@
         "surgery"
       ],
       "ts": 1798704000.0
+    },
+    {
+      "title": "How Pochettino has reawakened Man Utd's difference-makers",
+      "entities": [
+        "manchester united",
+        "man utd's",
+        "rock",
+        "christmas day",
+        "two",
+        "how pochettino"
+      ],
+      "tokens": [
+        "day",
+        "man",
+        "arguably",
+        "utd",
+        "difference",
+        "confounding",
+        "reawakened",
+        "pochettino",
+        "rather",
+        "rock",
+        "manchester",
+        "wins",
+        "sheets",
+        "2026",
+        "sudden",
+        "makers",
+        "standings",
+        "troubled",
+        "extreme",
+        "how",
+        "united",
+        "other",
+        "rise",
+        "christmas",
+        "clean",
+        "fitting",
+        "lurching",
+        "later",
+        "such",
+        "end",
+        "bottom"
+      ],
+      "ts": 1798718400.0
     }
   ],
   "last_news_ts": 1798746503.0,
-  "last_post_ts": 1798768021.4186084,
+  "last_post_ts": 1798769826.6076164,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798768021.9278913,
+  "last_news_post_ts": 1798769826.7514,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
