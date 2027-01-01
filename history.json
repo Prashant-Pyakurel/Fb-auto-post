@@ -483,11 +483,13 @@
     "sig_ad37869ddc4b0b",
     "news_https://football-italia.net/juventus-2026-in-review-boardroom-europa",
     "title_226ca0c35df2",
-    "sig_abf4548539c17c"
+    "sig_abf4548539c17c",
+    "news_https://www.skysports.com/football/bristol-city-vs-west-ham-united/report/560787",
+    "title_2c28fe1c0ccb",
+    "sig_3726e3d5a5fb32"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Primeira Liga action is almost here! 🚨\n\nGD Estoril Praia host FC Alverca tonight with kickoff in less than two hours at 20:15 UTC.\n\nWho takes the three points?\n\n**GD Estoril Praia 1-1 FC Alverca**\n\n#PrimeiraLiga #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Can the Sky Blues turn this around? ⚽\n\nBrentford currently lead Coventry City 0-1 in this live Premier League fixture.\n\nCan Coventry find an equalizer before the final whistle?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Magpies in complete control! 🦅🔥\n\nNewcastle United hold a solid two-goal advantage against Nottingham Forest as the match continues.\n\nCan Forest find a way back into this?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "All square at Craven Cottage! ⚽⚡\n\nFulham and Arsenal are currently deadlocked at 1-1 in a tense Premier League encounter.\n\nCan either side find a late winner?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -586,41 +588,10 @@
     "Nightmare start for Ramsey! 📉🔥\n\nWest Ham take the lead against Bristol City.\n\nCan Bristol City find a way back into this tie?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The Champions League is back in Rome! 🏛️⚽\n\nGian Piero Gasperini’s first year at Roma delivered a top-four finish, securing the return to Europe's elite competition that the Friedkins wanted.\n\nCan Gasperini make an impact in Europe next season?\n\n#UCL #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Matchday breakdown incoming! 🚨⚽\n\nSky Sports tipster Lewis Jones delivers his Premier League analysis and betting insights for tonight's fixtures.\n\nHow will your club fare in tonight's action?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Another turbulent year in Turin! 🦓\n\nJuventus finished sixth, missed the Champions League, and endured major boardroom changes alongside a December revival.\n\nCan the Bianconeri finally secure a top-four finish next term?\n\n#UEL #Juventus #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Another turbulent year in Turin! 🦓\n\nJuventus finished sixth, missed the Champions League, and endured major boardroom changes alongside a December revival.\n\nCan the Bianconeri finally secure a top-four finish next term?\n\n#UEL #Juventus #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Rough welcome to management! 📉\n\nAaron Ramsey suffered a losing start as Bristol City boss after Mohamadou Kante struck late to secure a hard-fought 2-1 Championship victory for West Ham at Ashton Gate.\n\nCan the Robins bounce back quickly under their new manager?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Santos goalkeeper and baby son die in speedboat accident",
-      "entities": [
-        "diogenes vinicius",
-        "santos",
-        "rio",
-        "janeiro",
-        "silva"
-      ],
-      "tokens": [
-        "among",
-        "santos",
-        "son",
-        "old",
-        "accident",
-        "died",
-        "rio",
-        "month",
-        "four",
-        "die",
-        "people",
-        "baby",
-        "goalkeeper",
-        "janeiro",
-        "vinicius",
-        "diogenes",
-        "speedboat",
-        "east",
-        "silva"
-      ],
-      "ts": 1798618989.0
-    },
     {
       "title": "Santos goalkeeper dies after boating accident",
       "entities": [
@@ -4837,12 +4808,50 @@
         "2026"
       ],
       "ts": 1798819200.0
+    },
+    {
+      "title": "West Ham battle to late win at Bristol City",
+      "entities": [
+        "west ham",
+        "bristol city aaron ramsey",
+        "mohamadou kante's",
+        "sky bet championship",
+        "ashton gate",
+        "bristol city"
+      ],
+      "tokens": [
+        "start",
+        "strike",
+        "hard",
+        "west",
+        "made",
+        "bet",
+        "championship",
+        "fought",
+        "win",
+        "battle",
+        "kante",
+        "mohamadou",
+        "sky",
+        "gave",
+        "aaron",
+        "losing",
+        "late",
+        "ramsey",
+        "city",
+        "boss",
+        "ham",
+        "ashton",
+        "gate",
+        "bristol"
+      ],
+      "ts": 1798822800.0
     }
   ],
-  "last_news_ts": 1798819200.0,
-  "last_post_ts": 1798822045.3121953,
+  "last_news_ts": 1798822800.0,
+  "last_post_ts": 1798823824.4978206,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798822045.6054008,
+  "last_news_post_ts": 1798823824.6848915,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
