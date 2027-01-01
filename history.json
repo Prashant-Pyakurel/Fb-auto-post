@@ -520,11 +520,13 @@
     "sig_56af4135f733d3",
     "news_https://news.google.com/rss/articles/CBMid0FVX3lxTE1MSVZZSlRmLS00TmVLb3l5bFVSSS0tSWRJc2wxR2VXZDZtRnBYLWJRbHlqcThVaHVwMnNzWE9QXzNBdHZ6bzZacjllYjVvLWR2RUFDcDNLd1RRdzNZZWt3MUQ5TU1oVy1LMXVrX05TOEJSUlBjWHFz",
     "title_28f4f4aa9908",
-    "sig_b4f03de8cdea33"
+    "sig_b4f03de8cdea33",
+    "news_https://www.bbc.co.uk/sport/football/articles/cmy88dpn8g7po",
+    "title_67b20767ff80",
+    "sig_6e490a609e17e4"
   ],
   "last_index": 0,
   "recent_captions": [
-    "All square in Portugal! 🇵🇹⚽\n\nEstoril Praia and Alverca are deadlocked at 1-1 as the live action continues.\n\nWho finds the winner?\n\n#PrimeiraLiga #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Blues dominating on the road! 🔵🔥\n\nChelsea lead Ipswich Town 4-0 as the match continues.\n\nCan the hosts find a late consolation goal?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Goals galore at Villa Park! ⚽🔥\n\nLiverpool lead Aston Villa 5-2 in a frantic Premier League encounter.\n\nCan the hosts find an unlikely late comeback?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Clinical on the road! 🔵⚽\n\nChelsea secure a commanding 4-0 victory against Ipswich Town in the Premier League.\n\nHow far can the Blues go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -623,56 +625,10 @@
     "Unbelievable fightback! 🤯⚽\n\nBurnley came from two goals down to defeat Sheffield United in the Sky Bet Championship.\n\nCan the Clarets maintain this winning momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Pure arrows on the oche! 🎯🔥\n\nLuke Humphries landed a brilliant Big Fish finish against Andrew Gilding to claim the opening leg of the third set.\n\nDid you enjoy that checkout?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Absolute beauty! 🚀\n\nSean Longstaff has scored a stunning strike to double Leeds' Premier League lead over Everton.\n\nCan the Toffees find a way back into this?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "New Year joy in South Wales! 🦢\n\nSwansea City secured a 3-1 victory over Charlton to hand new manager Freyr Alexandersson his first home win since taking charge.\n\nCan the Swans keep this momentum going under their new boss?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "New Year joy in South Wales! 🦢\n\nSwansea City secured a 3-1 victory over Charlton to hand new manager Freyr Alexandersson his first home win since taking charge.\n\nCan the Swans keep this momentum going under their new boss?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Transfer gossip heating up! 🚨\n\nManchester United are reportedly eyeing England defender Jarell Quansah, while Rayan Ait-Nouri is set to leave Manchester City and Harvey Elliott could move to Hull.\n\nWould these moves improve their squads?\n\n#ManCity #ManUtd #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "'I was furious' - Jaissle criticises fourth official over throw-in decision",
-      "entities": [
-        "dan burn",
-        "newcastle united",
-        "jaissle",
-        "nottingham forest's ryan yates",
-        "matthias jaissle"
-      ],
-      "tokens": [
-        "coach",
-        "added",
-        "award",
-        "dan",
-        "wrong",
-        "throw",
-        "official",
-        "side",
-        "challenge",
-        "furious",
-        "believes",
-        "play",
-        "criticises",
-        "continuing",
-        "jaissle",
-        "high",
-        "decision",
-        "yates",
-        "nottingham",
-        "burn",
-        "time",
-        "forest",
-        "fourth",
-        "sent",
-        "made",
-        "head",
-        "newcastle",
-        "united",
-        "third",
-        "ryan",
-        "not",
-        "minute",
-        "matthias",
-        "off"
-      ],
-      "ts": 1798672521.0
-    },
     {
       "title": "Bristol City appoint Oxford's Ramsey as head coach",
       "entities": [
@@ -4853,12 +4809,52 @@
         "charlton"
       ],
       "ts": 1798822800.0
+    },
+    {
+      "title": "Man Utd's Quansah interest dismissed - Saturday's gossip",
+      "entities": [
+        "manchester united's",
+        "man utd's quansah",
+        "hull",
+        "jarell quansah",
+        "harvey elliott",
+        "manchester city",
+        "england",
+        "rayan ait-nouri",
+        "saturday's"
+      ],
+      "tokens": [
+        "man",
+        "utd",
+        "rayan",
+        "dismissed",
+        "defender",
+        "england",
+        "leave",
+        "radar",
+        "nouri",
+        "saturday",
+        "jarell",
+        "move",
+        "hull",
+        "united",
+        "quansah",
+        "ait",
+        "city",
+        "gossip",
+        "manchester",
+        "harvey",
+        "elliott",
+        "set",
+        "interest"
+      ],
+      "ts": 1798834678.0
     }
   ],
   "last_news_ts": 1798835580.0,
-  "last_post_ts": 1798838230.0141625,
+  "last_post_ts": 1798840344.498772,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798838230.4297943,
+  "last_news_post_ts": 1798840345.171329,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
