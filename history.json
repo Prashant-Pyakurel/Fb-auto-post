@@ -414,7 +414,10 @@
     "sig_5a36ec85be3aae",
     "news_https://football-italia.net/leoni-finally-earns-premier-league-debut",
     "title_a637a4e9ea74",
-    "sig_b47d955d57e398"
+    "sig_b47d955d57e398",
+    "news_https://www.skysports.com/f1/news/12040/13625328/f1-2027-car-and-livery-launch-dates-and-schedule-for-new-formula-1-season-including-f1-the-show-in-milan",
+    "title_722368162e20",
+    "sig_3b3f7efbb0dbed"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -513,7 +516,8 @@
     "New era loading at Ashton Gate! 🔴⚪\n\nAaron Ramsey has expressed his excitement regarding the squad's quality and his desire to reconnect with Bristol City supporters.\n\nHow will the new head coach fare in his latest challenge?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Major changes hit Ann Arbor! 🏈\n\nThe Jake Dickert era officially begins alongside the latest Michigan transfer portal and coaching movement tracker updates.\n\nHow will this reshape their squad?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Ten matches in, the magic is finally working! 🔴✨\n\nKobbie Mainoo reveals Manchester United have finally clicked under head coach Mauricio Pochettino's tactical methods.\n\nCan they maintain this momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Long-awaited breakthrough! ⏳⚽\n\nGiovanni Leoni has finally made his Premier League debut almost a year and a half after his €35m transfer from Parma.\n\nCan the defender finally cement his starting spot now?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Long-awaited breakthrough! ⏳⚽\n\nGiovanni Leoni has finally made his Premier League debut almost a year and a half after his €35m transfer from Parma.\n\nCan the defender finally cement his starting spot now?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Wrong sport, but let's shift gears! 🏎️💨\n\nSky Sports Football brings you the latest confirmed dates for Formula 1 pre-season as teams prepare to reveal their new cars and liveries for the 2027 campaign.\n\nAre you ready for the 2027 F1 launch season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -4416,12 +4420,39 @@
         "months"
       ],
       "ts": 1798712306.0
+    },
+    {
+      "title": "When are F1 teams launching 2027 cars and liveries?",
+      "entities": [
+        "when",
+        "formula",
+        "keep"
+      ],
+      "tokens": [
+        "season",
+        "pre",
+        "cars",
+        "launching",
+        "2027",
+        "teams",
+        "dates",
+        "reveal",
+        "campaign",
+        "confirmed",
+        "keep",
+        "all",
+        "when",
+        "formula",
+        "latest",
+        "liveries"
+      ],
+      "ts": 1798786800.0
     }
   ],
-  "last_news_ts": 1798775700.0,
-  "last_post_ts": 1798786024.4344437,
+  "last_news_ts": 1798786800.0,
+  "last_post_ts": 1798787834.8618076,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798786024.875915,
+  "last_news_post_ts": 1798787835.2706294,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
