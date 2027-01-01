@@ -441,11 +441,13 @@
     "sig_032b781ae8e28c",
     "news_https://www.bbc.co.uk/sport/football/articles/cwm225yv557eo",
     "title_f5463aa8fdbb",
-    "sig_2d21aeaa076fd7"
+    "sig_2d21aeaa076fd7",
+    "news_https://www.skysports.com/rugby-union/news/12040/13629058/england-to-host-ireland-france-and-italy-at-twickenhams-allianz-stadium-this-year-ahead-of-2027-rugby-world-cup",
+    "title_e9ba5f294d28",
+    "sig_26a9ba8d57903f"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Tragic news from Brazil 🕯️💔\n\nBrazilian club Santos have announced the death of goalkeeper Diogenes Vinicius da Silva following a boating accident.\n\nHow are you remembering the young goalkeeper today?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Premier League return on the cards? 🚨👀\n\nDougie Freedman has departed his role at Saudi Arabian side Diriyah amid swirling reports linking him with a comeback to the English top flight.\n\nIs he the right man to shake up your club's dugout?\n\n#PremierLeague #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Massive year ahead! 🚨🌍\n\nThe 2027 calendar features the Women's Football World Cup alongside the first-ever Women's British and Irish Lions tour.\n\nWhich historic event are you most excited to watch?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Reflecting on a massive year in the English Football League! 🎙️⚽\n\nThe latest episode of 72+: The EFL Podcast discusses the greatest EFL story of the year.\n\nWhat was your standout moment from the lower leagues this season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -544,7 +546,8 @@
     "FPL managers face major decisions for gameweek 19! ⚽🔥\n\nBBC Sport FPL expert Holly Shand examines the biggest dilemmas, including which striker is top priority.\n\nWho are you captaining this weekend?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "🔮 Capello’s crystal ball is out! 🦅\n\nFabio Capello has predicted what lies ahead for Serie A's biggest clubs through 2027 and claims only one specific factor can stop Lazio.\n\nCan Lazio actually maintain this momentum?\n\n#SerieA #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Can the surprise packages maintain their momentum? 🚨\n\nLazio, Paris FC, Bayer Leverkusen, and Sevilla are hunting titles and Champions League places, though many consider them overperformers.\n\nWill these clubs keep this pace going into 2027?\n\n#UCL #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "January window moves! 🚨\n\nSignificant signings and departures are now confirmed across the Premier League, Scottish Premiership, EFL, and Women's Super League.\n\nWhich club secured the best business so far?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "January window moves! 🚨\n\nSignificant signings and departures are now confirmed across the Premier League, Scottish Premiership, EFL, and Women's Super League.\n\nWhich club secured the best business so far?\n\n#PremierLeague #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Big autumn tests ahead! 🏉\n\nEngland will host Ireland, France and Italy at the Allianz Stadium later this year to prepare for the 2027 Men's Rugby World Cup in Australia.\n\nCan the squad build enough momentum on home turf?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -4717,12 +4720,50 @@
         "january"
       ],
       "ts": 1798799586.0
+    },
+    {
+      "title": "England to host Ireland, France and Italy ahead of 2027 Rugby World Cup",
+      "entities": [
+        "france",
+        "rugby world cup england",
+        "italy",
+        "men's rugby world cup",
+        "allianz stadium",
+        "australia",
+        "ireland",
+        "england"
+      ],
+      "tokens": [
+        "france",
+        "home",
+        "preparations",
+        "ahead",
+        "cup",
+        "fixtures",
+        "part",
+        "play",
+        "ireland",
+        "2027",
+        "year",
+        "later",
+        "host",
+        "stadium",
+        "rugby",
+        "australia",
+        "world",
+        "italy",
+        "against",
+        "allianz",
+        "england",
+        "men"
+      ],
+      "ts": 1798800600.0
     }
   ],
-  "last_news_ts": 1798799586.0,
-  "last_post_ts": 1798800440.6398563,
+  "last_news_ts": 1798800600.0,
+  "last_post_ts": 1798802251.2443585,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798800441.0502906,
+  "last_news_post_ts": 1798802251.6712086,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
