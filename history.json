@@ -532,11 +532,13 @@
     "sig_c38f2b34e61c97",
     "news_https://www.bbc.co.uk/sport/football/videos/cm9wwk4nnle5o",
     "title_75eb608cfa10",
-    "sig_51a43dd21b2a02"
+    "sig_51a43dd21b2a02",
+    "news_https://www.bbc.co.uk/sport/football/articles/cm200xdy25yzo",
+    "title_35992b2a5eff",
+    "sig_eda271a7eeabbd"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Clinical on the road! 🔵⚽\n\nChelsea secure a commanding 4-0 victory against Ipswich Town in the Premier League.\n\nHow far can the Blues go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Seven-goal thriller on the Midlands! ⚽🔥\n\nLiverpool FC secured a dominant 5-2 victory away against Aston Villa FC in the Premier League.\n\nHow far can the Reds go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Stalemate in Portugal! ⚖️\n\nGD Estoril Praia and FC Alverca have to settle for a point apiece following a cagey 1-1 draw in the Primeira Liga.\n\nDid either side do enough to deserve the win today?\n\n#PrimeiraLiga #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Derby day delight at Craven Cottage! 🚨⚽\n\nArsenal secured a 2-1 victory over Fulham in the Premier League to bounce back into winning form.\n\nDid the Gunners do enough to keep their title momentum alive?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -635,41 +637,10 @@
     "New Year joy in South Wales! 🦢\n\nSwansea City secured a 3-1 victory over Charlton to hand new manager Freyr Alexandersson his first home win since taking charge.\n\nCan the Swans keep this momentum going under their new boss?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Transfer gossip heating up! 🚨\n\nManchester United are reportedly eyeing England defender Jarell Quansah, while Rayan Ait-Nouri is set to leave Manchester City and Harvey Elliott could move to Hull.\n\nWould these moves improve their squads?\n\n#ManCity #ManUtd #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "🚨 Gunners boost! ⚽\n\nArsenal forward Bukayo Saka could return from injury when the team faces Ipswich on Saturday, according to manager Mikel Arteta.\n\nIs Saka ready to fire Arsenal straight back to winning ways this weekend?\n\n#Arsenal #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Dark side of the game. 🚨📉\n\nLeeds United striker Dominic Calvert-Lewin has revealed his family received death threats after he left Everton in 2025.\n\nWhere does football draw the line with online abuse?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Dark side of the game. 🚨📉\n\nLeeds United striker Dominic Calvert-Lewin has revealed his family received death threats after he left Everton in 2025.\n\nWhere does football draw the line with online abuse?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "The engine room masterclass! 🧠🔥\n\nArsenal manager Mikel Arteta has described midfielder Declan Rice as the \"thermostat\" of the team.\n\nHow crucial is he to their title ambitions?\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Loughnane breaks record for most winners in a calendar year",
-      "entities": [
-        "loughnane",
-        "wednesday",
-        "sir ap mccoy's",
-        "billy loughnane"
-      ],
-      "tokens": [
-        "mccoy",
-        "billy",
-        "wednesday",
-        "breaks",
-        "ended",
-        "pursuit",
-        "milestones",
-        "year",
-        "calendar",
-        "2026",
-        "loughnane",
-        "winners",
-        "total",
-        "finally",
-        "306",
-        "personal",
-        "passing",
-        "sir",
-        "2002",
-        "record"
-      ],
-      "ts": 1798623840.0
-    },
     {
       "title": "Man Utd beat Sunderland to earn consecutive wins",
       "entities": [
@@ -4867,12 +4838,37 @@
         "daniel"
       ],
       "ts": 1798843609.0
+    },
+    {
+      "title": "Key man Rice is Arsenal's 'thermostat', says Arteta",
+      "entities": [
+        "rice",
+        "declan rice",
+        "arteta arsenal",
+        "mikel arteta",
+        "key",
+        "arsenal's"
+      ],
+      "tokens": [
+        "rice",
+        "declan",
+        "arsenal",
+        "mikel",
+        "midfielder",
+        "thermostat",
+        "key",
+        "man",
+        "arteta",
+        "manager",
+        "team"
+      ],
+      "ts": 1798845476.0
     }
   ],
-  "last_news_ts": 1798844455.0,
-  "last_post_ts": 1798844577.4552252,
+  "last_news_ts": 1798845476.0,
+  "last_post_ts": 1798846323.5499864,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798844577.77932,
+  "last_news_post_ts": 1798846323.789358,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
