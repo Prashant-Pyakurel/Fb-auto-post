@@ -306,7 +306,10 @@
     "sig_fc03135dcf8ae1",
     "news_https://www.skysports.com/nfl/news/12040/13628843/nfl-pro-bowl-chicago-bears-qb-caleb-williams-gets-lucrative-contract-boost-from-selection-as-10-san-francisco-49ers-picked",
     "title_b952787cefcf",
-    "sig_17e33fbb41f821"
+    "sig_17e33fbb41f821",
+    "news_https://www.skysports.com/cricket/news/12040/13628837/asa-tribe-england-batter-reveals-he-was-at-risk-of-losing-some-sight-before-emergency-surgery-on-christmas-eve-during-tour-of-south-africa",
+    "title_aed4920b2bf1",
+    "sig_11e498478c5d67"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -394,7 +397,8 @@
     "North London contrasted! 🔴⚪\n\nArsenal top the 2026 calendar year Premier League table, while Tottenham sit 15th.\n\nWould your club take this position for the full year?\n\n#PremierLeague #Arsenal #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Legendary status incoming! 📈👑\n\nWrexham manager Phil Parkinson will enter the League Managers Association Hall of Fame 1,000 Club following Friday's match against Bolton.\n\nCan the boss celebrate his milestone with a massive win this weekend?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Unai Emery stunned! 🚨📉\n\nJamie Carragher admitted he remains worried about Liverpool despite their 5-2 comeback victory against Aston Villa.\n\nAre defensive errors going to cost them the title?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Bag the bag! 💰🏈\n\nChicago quarterback Caleb Williams secured a lucrative contract boost following his first Pro Bowl selection on Wednesday, joining nine San Francisco 49ers players in a league-leading contingent.\n\nWould you pay this star top dollar?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Bag the bag! 💰🏈\n\nChicago quarterback Caleb Williams secured a lucrative contract boost following his first Pro Bowl selection on Wednesday, joining nine San Francisco 49ers players in a league-leading contingent.\n\nWould you pay this star top dollar?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Horrific health scare! 🚨\n\nEngland batter Asa Tribe underwent emergency surgery on Christmas Eve in South Africa after being at risk of losing some of his sight.\n\nCould you imagine facing that kind of emergency right before Christmas?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -3137,12 +3141,45 @@
         "san"
       ],
       "ts": 1798706400.0
+    },
+    {
+      "title": "Tribe reveals he was at risk of losing some sight before emergency surgery",
+      "entities": [
+        "england",
+        "south africa",
+        "asa tribe",
+        "christmas eve",
+        "tribe"
+      ],
+      "tokens": [
+        "reveals",
+        "side",
+        "eve",
+        "sight",
+        "tour",
+        "during",
+        "asa",
+        "england",
+        "revealed",
+        "some",
+        "south",
+        "losing",
+        "africa",
+        "christmas",
+        "undergoing",
+        "emergency",
+        "tribe",
+        "batter",
+        "risk",
+        "surgery"
+      ],
+      "ts": 1798704000.0
     }
   ],
   "last_news_ts": 1798746503.0,
-  "last_post_ts": 1798766231.1129417,
+  "last_post_ts": 1798768021.4186084,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798766231.390239,
+  "last_news_post_ts": 1798768021.9278913,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
