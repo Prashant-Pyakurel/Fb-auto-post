@@ -526,11 +526,16 @@
     "sig_6e490a609e17e4",
     "news_https://www.skysports.com/football/news/12040/13628882/bukayo-saka-arsenal-boss-mikel-arteta-reveals-england-forward-could-return-from-injury-against-ipswich-on-saturday",
     "title_e6f10ef73d9a",
-    "sig_9132a3d4da9b23"
+    "sig_9132a3d4da9b23",
+    "news_https://www.bbc.co.uk/sport/football/articles/crgqq3ny2q4no",
+    "title_a3276fd6886f",
+    "sig_c38f2b34e61c97",
+    "news_https://www.bbc.co.uk/sport/football/videos/cm9wwk4nnle5o",
+    "title_75eb608cfa10",
+    "sig_51a43dd21b2a02"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Goals galore at Villa Park! ⚽🔥\n\nLiverpool lead Aston Villa 5-2 in a frantic Premier League encounter.\n\nCan the hosts find an unlikely late comeback?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Clinical on the road! 🔵⚽\n\nChelsea secure a commanding 4-0 victory against Ipswich Town in the Premier League.\n\nHow far can the Blues go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Seven-goal thriller on the Midlands! ⚽🔥\n\nLiverpool FC secured a dominant 5-2 victory away against Aston Villa FC in the Premier League.\n\nHow far can the Reds go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Stalemate in Portugal! ⚖️\n\nGD Estoril Praia and FC Alverca have to settle for a point apiece following a cagey 1-1 draw in the Primeira Liga.\n\nDid either side do enough to deserve the win today?\n\n#PrimeiraLiga #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -629,69 +634,10 @@
     "Absolute beauty! 🚀\n\nSean Longstaff has scored a stunning strike to double Leeds' Premier League lead over Everton.\n\nCan the Toffees find a way back into this?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "New Year joy in South Wales! 🦢\n\nSwansea City secured a 3-1 victory over Charlton to hand new manager Freyr Alexandersson his first home win since taking charge.\n\nCan the Swans keep this momentum going under their new boss?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Transfer gossip heating up! 🚨\n\nManchester United are reportedly eyeing England defender Jarell Quansah, while Rayan Ait-Nouri is set to leave Manchester City and Harvey Elliott could move to Hull.\n\nWould these moves improve their squads?\n\n#ManCity #ManUtd #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "🚨 Gunners boost! ⚽\n\nArsenal forward Bukayo Saka could return from injury when the team faces Ipswich on Saturday, according to manager Mikel Arteta.\n\nIs Saka ready to fire Arsenal straight back to winning ways this weekend?\n\n#Arsenal #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "🚨 Gunners boost! ⚽\n\nArsenal forward Bukayo Saka could return from injury when the team faces Ipswich on Saturday, according to manager Mikel Arteta.\n\nIs Saka ready to fire Arsenal straight back to winning ways this weekend?\n\n#Arsenal #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Dark side of the game. 🚨📉\n\nLeeds United striker Dominic Calvert-Lewin has revealed his family received death threats after he left Everton in 2025.\n\nWhere does football draw the line with online abuse?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Bristol City appoint Ramsey as head coach",
-      "entities": [
-        "aaron ramsey",
-        "ramsey",
-        "bristol city",
-        "wales",
-        "oxford united"
-      ],
-      "tokens": [
-        "coach",
-        "former",
-        "ramsey",
-        "oxford",
-        "united",
-        "boss",
-        "aaron",
-        "year",
-        "wales",
-        "named",
-        "head",
-        "half",
-        "appoint",
-        "contract",
-        "city",
-        "bristol",
-        "captain"
-      ],
-      "ts": 1798650000.0
-    },
-    {
-      "title": "A sliding doors moment - so will the real Liverpool now stand up?",
-      "entities": [
-        "tyrone mings'",
-        "aston villa"
-      ],
-      "tokens": [
-        "persistent",
-        "sliding",
-        "moment",
-        "win",
-        "comeback",
-        "card",
-        "mings",
-        "villa",
-        "aston",
-        "real",
-        "helps",
-        "doors",
-        "liverpool",
-        "flaws",
-        "stand",
-        "improbable",
-        "tyrone",
-        "red",
-        "concerns",
-        "remain"
-      ],
-      "ts": 1798678689.0
-    },
     {
       "title": "Loughnane breaks record for most winners in a calendar year",
       "entities": [
@@ -4862,12 +4808,71 @@
         "closing"
       ],
       "ts": 1798842600.0
+    },
+    {
+      "title": "My family received death threats - Calvert-Lewin",
+      "entities": [
+        "calvert-lewin leeds united",
+        "everton",
+        "dominic calvert-lewin"
+      ],
+      "tokens": [
+        "striker",
+        "death",
+        "united",
+        "calvert",
+        "threats",
+        "family",
+        "dominic",
+        "everton",
+        "when",
+        "2025",
+        "leeds",
+        "lewin",
+        "left",
+        "received"
+      ],
+      "ts": 1798844455.0
+    },
+    {
+      "title": "I'm happy to have Calvert-Lewin - Farke",
+      "entities": [
+        "i'm",
+        "daniel farke",
+        "calvert-lewin",
+        "everton",
+        "dominic calvert-lewin",
+        "farke leeds united"
+      ],
+      "tokens": [
+        "happy",
+        "performance",
+        "united",
+        "calvert",
+        "everton",
+        "farke",
+        "manager",
+        "club",
+        "striker",
+        "dominic",
+        "praises",
+        "win",
+        "scored",
+        "assisted",
+        "who",
+        "against",
+        "former",
+        "leeds",
+        "lewin",
+        "daniel"
+      ],
+      "ts": 1798843609.0
     }
   ],
-  "last_news_ts": 1798842600.0,
-  "last_post_ts": 1798842748.7537537,
+  "last_news_ts": 1798844455.0,
+  "last_post_ts": 1798844577.4552252,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798842749.0002358,
+  "last_news_post_ts": 1798844577.77932,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
