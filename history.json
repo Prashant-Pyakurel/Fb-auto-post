@@ -508,11 +508,13 @@
     "sig_767ff35aaad2dc",
     "news_https://www.skysports.com/watch/video/13629207/burnley-4-2-sheffield-united-championship-highlights",
     "title_c883925351c1",
-    "sig_5d3b21036dd197"
+    "sig_5d3b21036dd197",
+    "news_https://www.skysports.com/watch/video/13629214/world-darts-championship-luke-humphries-lands-brilliant-big-fish-vs-andrew-gilding",
+    "title_d8b2210af47e",
+    "sig_f463575f3b2bbc"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Blues ahead in Suffolk! 🔵⚡\n\nChelsea currently lead Ipswich Town one-nil in this Premier League encounter.\n\nCan the Tractor Boys find an equaliser before the break?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Villa lead at the break! 🦁🔥\n\nAston Villa currently hold a 2-1 advantage over Liverpool in this Premier League encounter.\n\nCan the Reds turn this around in the second half?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Blues in control at Portman Road! 🔵⚽️\n\nChelsea lead Ipswich Town two goals to nil as the match continues.\n\nCan the hosts find a way back into this?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "All square in Portugal! 🇵🇹⚽\n\nEstoril Praia and Alverca are deadlocked at 1-1 as the live action continues.\n\nWho finds the winner?\n\n#PrimeiraLiga #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -611,43 +613,10 @@
     "Elland Road lights are burning bright tonight! 🏟️⚡\n\nLeeds United host Everton in under two hours with both sides eager for a fast start in the Premier League.\n\nWho takes the opening points?\n\n**Prediction: Leeds United 1-1 Everton**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Team news drops now! 🚨⚡\n\nSky Sports Football confirms the latest lineups ahead of the Leeds and Everton fixture.\n\nHow do you rate these starting XIs?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Stepping into giant shoes! 🔵🚶‍♂️\n\nManchester City manager Enzo Maresca revealed he spoke to Everton counterpart David Moyes about the massive challenge of succeeding a club legend, admitting it is very difficult to do better than predecessor Pep Guardiola.\n\nCan anyone ever truly replace Pep at the Etihad?\n\n#ManCity #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Unbelievable fightback! 🤯⚽\n\nBurnley came from two goals down to defeat Sheffield United in the Sky Bet Championship.\n\nCan the Clarets maintain this winning momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Unbelievable fightback! 🤯⚽\n\nBurnley came from two goals down to defeat Sheffield United in the Sky Bet Championship.\n\nCan the Clarets maintain this winning momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Pure arrows on the oche! 🎯🔥\n\nLuke Humphries landed a brilliant Big Fish finish against Andrew Gilding to claim the opening leg of the third set.\n\nDid you enjoy that checkout?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Why Man Utd's January agenda hangs on Rashford's future",
-      "entities": [
-        "marcus rashford's",
-        "why man utd's january",
-        "january",
-        "manchester united",
-        "rashford's"
-      ],
-      "tokens": [
-        "changed",
-        "rashford",
-        "stays",
-        "utd",
-        "dictate",
-        "mood",
-        "him",
-        "january",
-        "whether",
-        "united",
-        "manchester",
-        "hangs",
-        "marcus",
-        "agenda",
-        "strategy",
-        "future",
-        "recent",
-        "around",
-        "man",
-        "why",
-        "form"
-      ],
-      "ts": 1798675729.0
-    },
     {
       "title": "Manchester United have inquired about both Antonio Rudiger and Eder Militao ahead of a potential January move - Yahoo Sports",
       "entities": [
@@ -4853,12 +4822,42 @@
         "come"
       ],
       "ts": 1798831620.0
+    },
+    {
+      "title": "'He enjoyed that!' - Humphries lands brilliant Big Fish vs Gilding",
+      "entities": [
+        "humphries",
+        "gilding",
+        "big fish",
+        "andrew gilding",
+        "luke humphries"
+      ],
+      "tokens": [
+        "humphries",
+        "gilding",
+        "third",
+        "andrew",
+        "luke",
+        "big",
+        "set",
+        "finish",
+        "claim",
+        "fish",
+        "saw",
+        "against",
+        "enjoyed",
+        "brilliant",
+        "lands",
+        "leg",
+        "him"
+      ],
+      "ts": 1798833360.0
     }
   ],
-  "last_news_ts": 1798831620.0,
-  "last_post_ts": 1798832811.810686,
+  "last_news_ts": 1798833360.0,
+  "last_post_ts": 1798834628.640569,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798832811.966851,
+  "last_news_post_ts": 1798834628.8910956,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
