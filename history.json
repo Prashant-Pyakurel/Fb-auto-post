@@ -459,11 +459,13 @@
     "sig_7266d1c5d122fe",
     "news_https://www.skysports.com/watch/video/13629076/millwall-open-scoring-with-stunner-against-wolves",
     "title_c68833833023",
-    "sig_39bdbed9aab1df"
+    "sig_39bdbed9aab1df",
+    "news_https://www.skysports.com/football/live-blog/12040/13025491/aston-villa-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+    "title_70d0ff87d29e",
+    "sig_6cdb2b9ac43d7b"
   ],
   "last_index": 0,
   "recent_captions": [
-    "London derby under the lights! ⚡⚽\n\nFulham FC and Arsenal FC kick off at Craven Cottage in under two hours with crucial Premier League points on the line.\n\nWho takes the bragging rights tonight? 👇\n\n**Fulham FC 1-2 Arsenal FC**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Selhurst Park awaits! 🦅🍒\n\nCrystal Palace and AFC Bournemouth kick off in under two hours under the Tuesday night lights.\n\nHow does this one end tonight?\n\n**Crystal Palace FC 1-1 AFC Bournemouth**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The Theatre of Dreams awaits! 🏟️✨\n\nManchester United face Sunderland tonight at 19:30 UTC in Premier League action.\n\nHow does this matchup end?\n\n**Manchester United 2-0 Sunderland**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Under the lights tonight! 🏟️✨\n\nCoventry City FC and Brentford FC lock horns in the Premier League at 19:30 UTC.\n\nWho takes the points? 🤔\n\n**Coventry City FC 1-2 Brentford FC**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -562,53 +564,10 @@
     "Darts meets the oche spotlight! 🎯🔥\n\nRob Cross insists he is completely unfazed by the immense pressure surrounding Luke Littler ahead of their massive PDC World Darts Championship quarter-finals showdown tonight.\n\nWho is backing Cross to cause an upset tonight?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Ally Pally drama! 🎯\n\nSoutar, Anderson, Smith, and Joyce feature in quarter-final action at the World Darts Championship.\n\nWho reaches the semi-finals?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Matchday action! ⚽🔥\n\nSky Sports Football brings live coverage of the Millwall versus Wolves fixture.\n\nWho takes the win today? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Unstoppable at The Den! 🦁🔥\n\nMathis Servais slots home an easy penalty to double Millwall's lead against Wolves with his second goal in under ten minutes.\n\nCan Wolves find a way back into this Championship match?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Unstoppable at The Den! 🦁🔥\n\nMathis Servais slots home an easy penalty to double Millwall's lead against Wolves with his second goal in under ten minutes.\n\nCan Wolves find a way back into this Championship match?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Aston Villa rising! 🦁⚽\n\nSky Sports Football reports that Unai Emery remains hopeful the club can continue its strong progression into 2027.\n\nCan Villa secure silverware this season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Rulli justifies Donnarumma call but Man City fail to put pressure on Arsenal",
-      "entities": [
-        "enzo maresca's",
-        "man city",
-        "everton",
-        "tuesday's",
-        "arsenal geronimo rulli",
-        "gianluigi donnarumma",
-        "rulli",
-        "donnarumma",
-        "manchester city"
-      ],
-      "tokens": [
-        "justified",
-        "goalless",
-        "man",
-        "maresca",
-        "number",
-        "rulli",
-        "manager",
-        "decision",
-        "keeping",
-        "fail",
-        "call",
-        "justifies",
-        "arsenal",
-        "donnarumma",
-        "pressure",
-        "geronimo",
-        "put",
-        "drop",
-        "city",
-        "tuesday",
-        "clean",
-        "draw",
-        "enzo",
-        "everton",
-        "gianluigi",
-        "sheet",
-        "manchester"
-      ],
-      "ts": 1798574414.0
-    },
     {
       "title": "Everton left to rue missed chances in goalless draw against Man City",
       "entities": [
@@ -4853,12 +4812,30 @@
         "stunner"
       ],
       "ts": 1798807680.0
+    },
+    {
+      "title": "Villa latest: Emery hopeful club can continue progression in 2027",
+      "entities": [
+        "villa",
+        "emery"
+      ],
+      "tokens": [
+        "villa",
+        "club",
+        "hopeful",
+        "2027",
+        "progression",
+        "emery",
+        "continue",
+        "latest"
+      ],
+      "ts": 1798810260.0
     }
   ],
-  "last_news_ts": 1798808160.0,
-  "last_post_ts": 1798809422.1859756,
+  "last_news_ts": 1798810260.0,
+  "last_post_ts": 1798811245.2967808,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798809422.456294,
+  "last_news_post_ts": 1798811245.6460054,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
