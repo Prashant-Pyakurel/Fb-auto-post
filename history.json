@@ -462,11 +462,13 @@
     "sig_39bdbed9aab1df",
     "news_https://www.skysports.com/football/live-blog/12040/13025491/aston-villa-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
     "title_70d0ff87d29e",
-    "sig_6cdb2b9ac43d7b"
+    "sig_6cdb2b9ac43d7b",
+    "news_https://www.bbc.co.uk/sport/football/articles/c6geenzn487zo",
+    "title_268210e76d42",
+    "sig_5485f264618f75"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Selhurst Park awaits! 🦅🍒\n\nCrystal Palace and AFC Bournemouth kick off in under two hours under the Tuesday night lights.\n\nHow does this one end tonight?\n\n**Crystal Palace FC 1-1 AFC Bournemouth**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The Theatre of Dreams awaits! 🏟️✨\n\nManchester United face Sunderland tonight at 19:30 UTC in Premier League action.\n\nHow does this matchup end?\n\n**Manchester United 2-0 Sunderland**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Under the lights tonight! 🏟️✨\n\nCoventry City FC and Brentford FC lock horns in the Premier League at 19:30 UTC.\n\nWho takes the points? 🤔\n\n**Coventry City FC 1-2 Brentford FC**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "St James' Park lights are glowing! 🚨⚽\n\nNewcastle United FC host Nottingham Forest FC under the Tuesday night lights with kickoff in less than two hours.\n\nWho takes the points tonight?\n\n**Newcastle United FC 2-1 Nottingham Forest FC**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -565,49 +567,10 @@
     "Ally Pally drama! 🎯\n\nSoutar, Anderson, Smith, and Joyce feature in quarter-final action at the World Darts Championship.\n\nWho reaches the semi-finals?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Matchday action! ⚽🔥\n\nSky Sports Football brings live coverage of the Millwall versus Wolves fixture.\n\nWho takes the win today? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Unstoppable at The Den! 🦁🔥\n\nMathis Servais slots home an easy penalty to double Millwall's lead against Wolves with his second goal in under ten minutes.\n\nCan Wolves find a way back into this Championship match?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Aston Villa rising! 🦁⚽\n\nSky Sports Football reports that Unai Emery remains hopeful the club can continue its strong progression into 2027.\n\nCan Villa secure silverware this season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Aston Villa rising! 🦁⚽\n\nSky Sports Football reports that Unai Emery remains hopeful the club can continue its strong progression into 2027.\n\nCan Villa secure silverware this season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Contract talks on hold! 🛑⌛\n\nManchester United manager Mauricio Pochettino has praised Harry Maguire and Luke Shaw, though he insists new deals are not currently a priority.\n\nShould United extend their contracts?\n\n#ManUtd #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Everton left to rue missed chances in goalless draw against Man City",
-      "entities": [
-        "man city geronimo rulli",
-        "hill dickinson stadium",
-        "everton",
-        "manchester city"
-      ],
-      "tokens": [
-        "goalless",
-        "man",
-        "frustrates",
-        "premier",
-        "chances",
-        "goalkeeper",
-        "rulli",
-        "between",
-        "dickinson",
-        "sides",
-        "left",
-        "stadium",
-        "match",
-        "geronimo",
-        "rue",
-        "city",
-        "missed",
-        "clean",
-        "draw",
-        "debut",
-        "everton",
-        "finishes",
-        "enjoys",
-        "league",
-        "sheet",
-        "against",
-        "manchester",
-        "hill"
-      ],
-      "ts": 1798585110.0
-    },
     {
       "title": "'Class act' Garner, Cherki struggles - player ratings for Everton v Man City",
       "entities": [
@@ -4830,12 +4793,43 @@
         "latest"
       ],
       "ts": 1798810260.0
+    },
+    {
+      "title": "Now not the time for Shaw and Maguire contract talks - Pochettino",
+      "entities": [
+        "now",
+        "luke shaw",
+        "mauricio pochettino",
+        "maguire",
+        "pochettino manchester united",
+        "shaw",
+        "harry maguire"
+      ],
+      "tokens": [
+        "not",
+        "pochettino",
+        "praises",
+        "time",
+        "contract",
+        "mauricio",
+        "talks",
+        "maguire",
+        "united",
+        "priority",
+        "harry",
+        "shaw",
+        "moment",
+        "manchester",
+        "boss",
+        "luke"
+      ],
+      "ts": 1798812568.0
     }
   ],
-  "last_news_ts": 1798810260.0,
-  "last_post_ts": 1798811245.2967808,
+  "last_news_ts": 1798812568.0,
+  "last_post_ts": 1798813031.5588584,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798811245.6460054,
+  "last_news_post_ts": 1798813031.7326488,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
