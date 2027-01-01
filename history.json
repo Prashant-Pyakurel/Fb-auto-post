@@ -471,11 +471,16 @@
     "sig_92bd17582d3a91",
     "news_https://www.skysports.com/football/bristol-city-vs-west-ham-united/live/560787",
     "title_16329487b4a6",
-    "sig_22c7a148ba382a"
+    "sig_22c7a148ba382a",
+    "news_https://football-italia.net/roma-2026-in-review-gasperini-ucl",
+    "title_b00a2b3c05d3",
+    "sig_778d76701d2a64",
+    "news_https://news.google.com/rss/articles/CBMikwFBVV95cUxObHFuRzFCWS1RUmUyUkYzd3VJSWlkeWxFMklsY1pBWXdQcllPRTI3dDBGeGljRG8xUGVEbGo0QTU5aEZOVEZTVWt4SldJZ2dzWlVIZW9oVkFOQktWMlRjWUlpbG1BVmZ3SDdxZ0NZcHBTNmtQLVlmSFVwQm5yaWlwWHRhTzhOX21ZQlE1TDRhMVFYUGs",
+    "title_009102dadc18",
+    "sig_2838038e780535"
   ],
   "last_index": 0,
   "recent_captions": [
-    "St James' Park lights are glowing! 🚨⚽\n\nNewcastle United FC host Nottingham Forest FC under the Tuesday night lights with kickoff in less than two hours.\n\nWho takes the points tonight?\n\n**Newcastle United FC 2-1 Nottingham Forest FC**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Under the Portman Road lights tonight! ⚽🔥\n\nIpswich Town host Chelsea in Premier League action kicking off at 20:15 UTC.\n\nCan Ipswich pull off a massive upset against the Blues?\n\n**Prediction: Ipswich Town 1-2 Chelsea**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Under the lights tonight! ⚽🔥\n\nAston Villa host Liverpool in a massive Premier League showdown kicking off in less than two hours at 20:15 UTC.\n\nWho takes all three points?\n\n**Aston Villa 1-2 Liverpool**\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Primeira Liga action is almost here! 🚨\n\nGD Estoril Praia host FC Alverca tonight with kickoff in less than two hours at 20:15 UTC.\n\nWho takes the three points?\n\n**GD Estoril Praia 1-1 FC Alverca**\n\n#PrimeiraLiga #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -574,65 +579,10 @@
     "Aston Villa rising! 🦁⚽\n\nSky Sports Football reports that Unai Emery remains hopeful the club can continue its strong progression into 2027.\n\nCan Villa secure silverware this season?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Contract talks on hold! 🛑⌛\n\nManchester United manager Mauricio Pochettino has praised Harry Maguire and Luke Shaw, though he insists new deals are not currently a priority.\n\nShould United extend their contracts?\n\n#ManUtd #TransferNews #Football #TheGoalPost #Soccer\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "New signing incoming! 🚨\n\nCharlton Athletic have officially signed former Brighton winger Solly March on a short-term deal.\n\nHow will this experienced winger impact their squad? 👇\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Nightmare start for Ramsey! 📉🔥\n\nWest Ham take the lead against Bristol City.\n\nCan Bristol City find a way back into this tie?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Nightmare start for Ramsey! 📉🔥\n\nWest Ham take the lead against Bristol City.\n\nCan Bristol City find a way back into this tie?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "The Champions League is back in Rome! 🏛️⚽\n\nGian Piero Gasperini’s first year at Roma delivered a top-four finish, securing the return to Europe's elite competition that the Friedkins wanted.\n\nCan Gasperini make an impact in Europe next season?\n\n#UCL #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Donnarumma’s Man City benching fuels Inter transfer speculation in Italy",
-      "entities": [
-        "man city",
-        "gianluigi donnarumma",
-        "italy",
-        "january",
-        "donnarumma",
-        "manchester city"
-      ],
-      "tokens": [
-        "speculation",
-        "yet",
-        "gianluigi",
-        "fuels",
-        "not",
-        "man",
-        "cards",
-        "city",
-        "benching",
-        "manchester",
-        "italy",
-        "inter",
-        "january",
-        "donnarumma",
-        "transfer",
-        "deal"
-      ],
-      "ts": 1798631982.0
-    },
-    {
-      "title": "Maresca: Donnarumma ‘very professional’ after Man City benching",
-      "entities": [
-        "donnarumma",
-        "gianluigi donnarumma",
-        "maresca",
-        "enzo maresca",
-        "man city",
-        "manchester city"
-      ],
-      "tokens": [
-        "enzo",
-        "professional",
-        "gianluigi",
-        "man",
-        "city",
-        "coach",
-        "benching",
-        "tried",
-        "manchester",
-        "maresca",
-        "donnarumma",
-        "help"
-      ],
-      "ts": 1798626137.0
-    },
     {
       "title": "Italy captain Donnarumma dropped by Manchester City after howlers",
       "entities": [
@@ -4815,12 +4765,66 @@
         "nightmare"
       ],
       "ts": 1798804800.0
+    },
+    {
+      "title": "Roma: 2026 in review – Gasperini brings the Champions League back to the capital",
+      "entities": [
+        "gasperini",
+        "friedkins",
+        "rome",
+        "gian piero gasperini"
+      ],
+      "tokens": [
+        "gasperini",
+        "roma",
+        "year",
+        "review",
+        "friedkins",
+        "league",
+        "rome",
+        "champions",
+        "wanted",
+        "piero",
+        "brings",
+        "what",
+        "capital",
+        "exactly",
+        "return",
+        "back",
+        "delivered",
+        "gian",
+        "2026"
+      ],
+      "ts": 1798815600.0
+    },
+    {
+      "title": "Roma: 2026 in review – Gasperini brings the Champions League back to the capital - Yahoo Sports",
+      "entities": [
+        "gasperini",
+        "yahoo sports roma",
+        "yahoo sports"
+      ],
+      "tokens": [
+        "gasperini",
+        "sports",
+        "roma",
+        "yahoo",
+        "brings",
+        "review",
+        "back",
+        "league",
+        "capital",
+        "nbsp",
+        "champions",
+        "2026"
+      ],
+      "ts": 1798815600.0
     }
   ],
-  "last_news_ts": 1798812568.0,
-  "last_post_ts": 1798816637.9970357,
+  "last_news_ts": 1798815600.0,
+  "last_post_ts": 1798818420.1791708,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798816638.4780195,
+  "last_news_post_ts": 1798818420.436305,
   "standings_snapshot": {},
   "last_token_check": "2027-01-01"
 }
