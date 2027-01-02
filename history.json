@@ -544,11 +544,13 @@
     "sig_504a876be9df5d",
     "news_https://www.skysports.com/football/live-blog/12040/13353569/leeds-united-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
     "title_5f81f2f2b304",
-    "sig_2928c15b38b5b7"
+    "sig_2928c15b38b5b7",
+    "news_https://www.skysports.com/darts/news/12040/13629061/world-darts-championship-ross-smith-hammers-gary-anderson-as-ryan-joyce-defeats-alan-soutar-to-reach-semi-finals",
+    "title_7b7a6847ee89",
+    "sig_a37baf4be3dc55"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Derby day delight at Craven Cottage! 🚨⚽\n\nArsenal secured a 2-1 victory over Fulham in the Premier League to bounce back into winning form.\n\nDid the Gunners do enough to keep their title momentum alive?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Stalemate on Tyneside! 🤝\n\nNewcastle United and Nottingham Forest share the spoils following a scoreless draw at St James' Park.\n\nCan either side find their clinical edge before their next fixture?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Bournemouth take the spoils on the road! 🍒⚽\n\nAFC Bournemouth secured a 2-0 victory against Crystal Palace FC in this Premier League fixture.\n\nHow impressed were you with the Cherries' away performance today?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Red Devils secure a solid home victory! 🔴⚽\n\nManchester United take all three points against Sunderland with a clean sheet at Old Trafford.\n\nHow far can United go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -647,42 +649,10 @@
     "Dark side of the game. 🚨📉\n\nLeeds United striker Dominic Calvert-Lewin has revealed his family received death threats after he left Everton in 2025.\n\nWhere does football draw the line with online abuse?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The engine room masterclass! 🧠🔥\n\nArsenal manager Mikel Arteta has described midfielder Declan Rice as the \"thermostat\" of the team.\n\nHow crucial is he to their title ambitions?\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Transfer race heats up! 🚨\n\nManchester United have opened talks for a defender amidst serious interest from Paris Saint-Germain, according to Saturday's papers.\n\nWould this signing fix their defensive woes?\n\n#PSG #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Champions League football? 👀\n\nSky Sports reports that Leeds United achieving Champions League qualification is now viewed as a reality.\n\nWhere will Leeds finish this season?\n\n#UCL #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Champions League football? 👀\n\nSky Sports reports that Leeds United achieving Champions League qualification is now viewed as a reality.\n\nWhere will Leeds finish this season?\n\n#UCL #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "What a New Year's Day statement! 🎯\n\nRoss Smith booked his maiden World Championship semi-final after securing a dominant victory over two-time world champion Gary Anderson.\n\nCan anyone stop him now?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "'I'm so happy' - Pochettino praises Man Utd after Sunderland win",
-      "entities": [
-        "manchester united",
-        "pochettino",
-        "i'm",
-        "man utd",
-        "mauricio pochettino",
-        "sunderland"
-      ],
-      "tokens": [
-        "victory",
-        "manchester",
-        "man",
-        "pochettino",
-        "expresses",
-        "completing",
-        "praises",
-        "happy",
-        "united",
-        "win",
-        "utd",
-        "following",
-        "back",
-        "premier",
-        "mauricio",
-        "league",
-        "happiness",
-        "sunderland",
-        "wins"
-      ],
-      "ts": 1798672087.0
-    },
     {
       "title": "Man Utd transfer target spotted in directors’ box during Sunderland game days before window opens - SPORTbible",
       "entities": [
@@ -4841,12 +4811,44 @@
         "champions"
       ],
       "ts": 1798842600.0
+    },
+    {
+      "title": "Smith 'over the moon' to book debut World Championship semi-final",
+      "entities": [
+        "world championship",
+        "smith",
+        "ross smith",
+        "new year's day",
+        "gary anderson"
+      ],
+      "tokens": [
+        "day",
+        "time",
+        "maiden",
+        "final",
+        "win",
+        "moon",
+        "championship",
+        "debut",
+        "world",
+        "anderson",
+        "semi",
+        "ross",
+        "gary",
+        "year",
+        "stormed",
+        "champion",
+        "smith",
+        "book",
+        "dominant"
+      ],
+      "ts": 1798819200.0
     }
   ],
   "last_news_ts": 1798845476.0,
-  "last_post_ts": 1798849939.775609,
+  "last_post_ts": 1798851770.9618332,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798849939.9876873,
+  "last_news_post_ts": 1798851771.0870974,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
