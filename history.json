@@ -19,7 +19,10 @@
     "news_https://www.skysports.com/cricket/news/12040/13629301/india-urged-to-give-vaibhav-sooryavanshi-15-test-debut-vs-australia-with-greg-chappell-saying-he-could-win-match-on-his-own",
     "title_c726c188f431",
     "sig_f678383a9caf0a",
-    "pre_558473"
+    "pre_558473",
+    "news_https://www.bbc.co.uk/sport/football/articles/cvlyy45gxr77o",
+    "title_c866c14abca1",
+    "sig_cef533fa03551b"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -27,7 +30,8 @@
     "🚨 Bukayo Saka return on the horizon!\n\nMikel Arteta confirms Arsenal forward Bukayo Saka is closing in on a comeback from injury and could feature when the Gunners face Ipswich on Saturday.\n\nWill this boost Arsenal's attack?\n\n#Arsenal #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "💥 Shot of the tournament! 🎾\n\nEmma Raducanu delivered a stunning moment of brilliance with a sensational forehand winner during her victory against Diane Parry at the United Cup in Sydney, getting Team GB completely on their feet.\n\nDid you catch this incredible piece of skill?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "🏏 Shock Test Call!\n\nFormer Australia captain Greg Chappell has reportedly urged India to hand 15-year-old batting star Vaibhav Sooryavanshi a Test debut during the upcoming five-match home series against Australia.\n\nShould the teenager be thrown into the international spotlight so early?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Cagliari vs Genoa Kickoff Fast Approaches! 🏟️\n\nSerie A action arrives in under two hours as Cagliari Calcio prepares to host Genoa CFC. Both sides look to secure vital league points today.\n\n**Prediction: Cagliari 1-1 Genoa**\n\nHow will this tactical battle unfold? Drop your scoreline predictions below! 👇\n\n#SerieA #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 Football Data\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Cagliari vs Genoa Kickoff Fast Approaches! 🏟️\n\nSerie A action arrives in under two hours as Cagliari Calcio prepares to host Genoa CFC. Both sides look to secure vital league points today.\n\n**Prediction: Cagliari 1-1 Genoa**\n\nHow will this tactical battle unfold? Drop your scoreline predictions below! 👇\n\n#SerieA #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 Football Data\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "🚨 Transfer Window Disruption!\n\nTony Pulis explains how clubs face total chaos when rival teams target their star player in January, leaving everyone unsettled and players encouraged to ask for a move.\n\nHow does your club handle January transfer pressure? Let us know below! 👇\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -224,12 +228,47 @@
         "five"
       ],
       "ts": 1798879500.0
+    },
+    {
+      "title": "'He is encouraged to ask to leave' - the disruption when clubs target your star player",
+      "entities": [
+        "tony pulis",
+        "january"
+      ],
+      "tokens": [
+        "players",
+        "leave",
+        "other",
+        "target",
+        "how",
+        "unsettled",
+        "ask",
+        "january",
+        "disruption",
+        "don",
+        "everyone",
+        "explains",
+        "pulis",
+        "want",
+        "encouraged",
+        "sell",
+        "player",
+        "tony",
+        "key",
+        "star",
+        "teams",
+        "club",
+        "clubs",
+        "when",
+        "even"
+      ],
+      "ts": 1798881967.0
     }
   ],
-  "last_news_ts": 1798879500.0,
-  "last_post_ts": 1798882325.8782487,
+  "last_news_ts": 1798881967.0,
+  "last_post_ts": 1798884159.049367,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798882325.879028,
+  "last_news_post_ts": 1798884159.2394335,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
