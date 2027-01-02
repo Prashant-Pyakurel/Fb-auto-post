@@ -1144,7 +1144,10 @@ def group_story_clusters(items):
 
 def select_top_trending_news():
     now = time.time()
-    items = get_cached_rss()
+    items = [
+        c for c in get_cached_rss()
+        if is_football_story(c.get("title", "") + " " + c.get("desc", ""), c.get("source"))
+    ]
     fresh = [c for c in items if c.get("pub_ts", 0) and now - c["pub_ts"] <= 24 * 3600 and not is_used_story(c)]
     if not fresh:
         fresh = [c for c in items if c.get("pub_ts", 0) and now - c["pub_ts"] <= 48 * 3600 and not is_used_story(c)]
