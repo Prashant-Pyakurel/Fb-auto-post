@@ -541,11 +541,13 @@
     "sig_cfee651c2bb931",
     "news_https://news.google.com/rss/articles/CBMi4gFBVV95cUxQZU9ROXJlQklHRlIyNlEwZ0VHNncwc3Zsa0lWWjQyNWFzZ2pxLWZpLWMzLUhCX0pLenlqem4yYlpVZkR5SEZhSmxUaUVrWF8zbWNfRHBjMjhtQlF5MW9tWDZna0tHU19kSjJuRWI1dVpzTHlVYV9xZUtmeElZcUtLaFRheEpmOGlUeXJuNmpVZWRBeVF1SnB2T2p4Y2Z6WDhHSWE5VFZ1S0Vwdi04SWtVWlVRN2RxTXY5OFZRcm56eXhfT3JpTWUzZjNkOGp5UE9Rby03SzdvTnVmbXZJaTlrbzFB",
     "title_f55bb2b635d0",
-    "sig_504a876be9df5d"
+    "sig_504a876be9df5d",
+    "news_https://www.skysports.com/football/live-blog/12040/13353569/leeds-united-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+    "title_5f81f2f2b304",
+    "sig_2928c15b38b5b7"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Stalemate in Portugal! ⚖️\n\nGD Estoril Praia and FC Alverca have to settle for a point apiece following a cagey 1-1 draw in the Primeira Liga.\n\nDid either side do enough to deserve the win today?\n\n#PrimeiraLiga #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Derby day delight at Craven Cottage! 🚨⚽\n\nArsenal secured a 2-1 victory over Fulham in the Premier League to bounce back into winning form.\n\nDid the Gunners do enough to keep their title momentum alive?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Stalemate on Tyneside! 🤝\n\nNewcastle United and Nottingham Forest share the spoils following a scoreless draw at St James' Park.\n\nCan either side find their clinical edge before their next fixture?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Bournemouth take the spoils on the road! 🍒⚽\n\nAFC Bournemouth secured a 2-0 victory against Crystal Palace FC in this Premier League fixture.\n\nHow impressed were you with the Cherries' away performance today?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -644,33 +646,10 @@
     "🚨 Gunners boost! ⚽\n\nArsenal forward Bukayo Saka could return from injury when the team faces Ipswich on Saturday, according to manager Mikel Arteta.\n\nIs Saka ready to fire Arsenal straight back to winning ways this weekend?\n\n#Arsenal #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Dark side of the game. 🚨📉\n\nLeeds United striker Dominic Calvert-Lewin has revealed his family received death threats after he left Everton in 2025.\n\nWhere does football draw the line with online abuse?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The engine room masterclass! 🧠🔥\n\nArsenal manager Mikel Arteta has described midfielder Declan Rice as the \"thermostat\" of the team.\n\nHow crucial is he to their title ambitions?\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Transfer race heats up! 🚨\n\nManchester United have opened talks for a defender amidst serious interest from Paris Saint-Germain, according to Saturday's papers.\n\nWould this signing fix their defensive woes?\n\n#PSG #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Transfer race heats up! 🚨\n\nManchester United have opened talks for a defender amidst serious interest from Paris Saint-Germain, according to Saturday's papers.\n\nWould this signing fix their defensive woes?\n\n#PSG #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Champions League football? 👀\n\nSky Sports reports that Leeds United achieving Champions League qualification is now viewed as a reality.\n\nWhere will Leeds finish this season?\n\n#UCL #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Man Utd beat Sunderland for back-to-back wins",
-      "entities": [
-        "sunderland",
-        "man utd"
-      ],
-      "tokens": [
-        "arsenal",
-        "liverpool",
-        "utd",
-        "back",
-        "beat",
-        "clear",
-        "comeback",
-        "man",
-        "points",
-        "produce",
-        "stunning",
-        "sunderland",
-        "six",
-        "wins"
-      ],
-      "ts": 1798672980.0
-    },
     {
       "title": "'I'm so happy' - Pochettino praises Man Utd after Sunderland win",
       "entities": [
@@ -4845,12 +4824,29 @@
         "paris"
       ],
       "ts": 1798842027.0
+    },
+    {
+      "title": "Leeds latest: Champions League hopes 'a reality' - but where will Leeds finish?",
+      "entities": [
+        "leeds"
+      ],
+      "tokens": [
+        "league",
+        "reality",
+        "hopes",
+        "where",
+        "finish",
+        "latest",
+        "leeds",
+        "champions"
+      ],
+      "ts": 1798842600.0
     }
   ],
   "last_news_ts": 1798845476.0,
-  "last_post_ts": 1798848147.2699506,
+  "last_post_ts": 1798849939.775609,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798848147.5366836,
+  "last_news_post_ts": 1798849939.9876873,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
