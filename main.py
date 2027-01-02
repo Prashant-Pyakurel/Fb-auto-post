@@ -78,9 +78,9 @@ NEWS_FEEDS = [
     ("Sky Sports Football", "https://www.skysports.com/rss/12040"),
     ("Football Italia", "https://www.football-italia.net/feed"),
     ("Football España", "https://www.football-espana.net/feed"),
-    ("Google News Transfers", "https://news.google.com/rss/search?q=football+transfer+news+when:2d&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News Fabrizio Romano", "https://news.google.com/rss/search?q=Fabrizio+Romano+transfer&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News Football", "https://news.google.com/rss/search?q=football+news+when:1d&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News Transfers", "https://news.google.com/rss/search?q=(soccer+OR+Premier+League+OR+Champions+League)+transfer+when:2d&hl=en-GB&gl=GB&ceid=GB:en"),
+    ("Google News Fabrizio Romano", "https://news.google.com/rss/search?q=Fabrizio+Romano+transfer+football+when:3d&hl=en-GB&gl=GB&ceid=GB:en"),
+    ("Google News Football", "https://news.google.com/rss/search?q=(UEFA+OR+Premier+League+OR+La+Liga+OR+Serie+A+OR+Bundesliga+OR+Ligue+1+OR+soccer)+when:1d&hl=en-GB&gl=GB&ceid=GB:en"),
 ]
 ANALYSIS_FEEDS = [("These Football Times", "https://thesefootballtimes.co/feed/")]
 
@@ -253,11 +253,37 @@ def normalize_link(url):
 def token_set(text):
     return {w for w in re.findall(r"[a-z0-9]+", normalize_text(text)) if len(w) > 2 and w not in STOPWORDS}
 
-def extract_entities(text):
+NON_FOOTBALL_RE = re.compile(
+    r"\b(nfl|nba|mlb|nhl|wnba|cfl|college football|american football|super bowl|quarterback|touchdown|"
+    r"basketball|baseball|hockey|cricket|rugby|tennis|golf|formula 1|formula one|f1|motogp|"
+    r"boxing|ufc|mma|wrestling|darts|snooker|cycling|athletics|olympics?|wicket|innings|home run|"
+    r"slam dunk|march madness|world series|stanley cup|grand slam|wimbledon|us open)\b",
+    re.I,
+)
+
+FOOTBALL_RE = re.compile(
+    r"\b(premier league|la liga|laliga|bundesliga|serie a|ligue 1|champions league|europa league|"
+    r"conference league|ucl|uel|uefa|fifa|world cup|euros?|copa america|libertadores|eredivisie|"
+    r"primeira liga|fa cup|carabao cup|efl|championship|soccer|football|striker|midfielder|defender|"
+    r"goalkeeper|winger|full-back|centre-back|manager|head coach|boss|transfer|signing|signs|loan|"
+    r"goal|goals|scorer|penalty|derby|matchday|fixture|kick-off|kickoff|squad|club|defeat|victory|"
+    r"draw|loss|win|wins|clean sheet|hat-trick|red card|yellow card|var|referee|stadium|fans|"
+    r"manchester city|manchester united|arsenal|chelsea|liverpool|tottenham|spurs|real madrid|"
+    r"barcelona|atletico|bayern|dortmund|juventus|inter|milan|napoli|psg|paris saint-germain|"
+    r"newcastle|aston villa|everton|west ham|brighton|wolves|fulham|crystal palace|brentford|"
+    r"nottingham forest|bournemouth|leeds|burnley|sunderland|wrexham|blackburn|rangers|celtic|"
+    r"ajax|benfica|porto|sporting|sevilla|valencia|villarreal|real sociedad|athletic bilbao|"
+    r"roma|lazio|atalanta|fiorentina|leverkusen|leipzig|frankfurt|stuttgart|marseille|lyon|monaco|lille)\b",
+    re.I,
+)
+
+
+def is_football_story(text):
     if not text:
-        return set()
-    raw = re.findall(r"\b(?:[A-Z][a-zA-Z0-9'\-]+(?:\s+[A-Z][a-zA-Z0-9'\-]+)*)", text)
-    return {r.lower().strip() for r in raw if r.lower().strip() not in GENERIC_ENTITIES and len(r.strip()) >= 3}
+        return False
+    if NON_FOOTBALL_RE.search(text):
+        return False
+    return bool(FOOTBALL_RE.search(text))
 
 def jaccard(a_set, b_set):
     if not a_set or not b_set:
