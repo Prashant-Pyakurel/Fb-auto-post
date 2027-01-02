@@ -548,11 +548,13 @@
     "news_https://www.skysports.com/darts/news/12040/13629061/world-darts-championship-ross-smith-hammers-gary-anderson-as-ryan-joyce-defeats-alan-soutar-to-reach-semi-finals",
     "title_7b7a6847ee89",
     "sig_a37baf4be3dc55",
-    "post_560724"
+    "post_560724",
+    "news_https://www.skysports.com/rugby-union/gloucester-vs-bristol/report/113871",
+    "title_329a51b2594d",
+    "sig_e9351373de735d"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Bournemouth take the spoils on the road! 🍒⚽\n\nAFC Bournemouth secured a 2-0 victory against Crystal Palace FC in this Premier League fixture.\n\nHow impressed were you with the Cherries' away performance today?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Red Devils secure a solid home victory! 🔴⚽\n\nManchester United take all three points against Sunderland with a clean sheet at Old Trafford.\n\nHow far can United go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Bees claim three points on the road! 🐝⚽\n\nBrentford secured a 3-1 victory against Coventry City in Premier League action.\n\nCan the Bees carry this winning momentum into their next fixture?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Marcus Rashford's resurgence changes everything! 🚨⚽\n\nHis recent form completely dictates Manchester United's January transfer window strategy and future squad plans.\n\nWill the forward stay at Old Trafford?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -651,36 +653,10 @@
     "Transfer race heats up! 🚨\n\nManchester United have opened talks for a defender amidst serious interest from Paris Saint-Germain, according to Saturday's papers.\n\nWould this signing fix their defensive woes?\n\n#PSG #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Champions League football? 👀\n\nSky Sports reports that Leeds United achieving Champions League qualification is now viewed as a reality.\n\nWhere will Leeds finish this season?\n\n#UCL #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "What a New Year's Day statement! 🎯\n\nRoss Smith booked his maiden World Championship semi-final after securing a dominant victory over two-time world champion Gary Anderson.\n\nCan anyone stop him now?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Elland Road roars tonight! 🏟️🔥\n\nLeeds United secure a comfortable 3-1 victory over Everton in the Premier League.\n\nCan the Whites really push for a Champions League finish this season? 🤔\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Elland Road roars tonight! 🏟️🔥\n\nLeeds United secure a comfortable 3-1 victory over Everton in the Premier League.\n\nCan the Whites really push for a Champions League finish this season? 🤔\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "❄️ West Country derby demolition!\n\nGloucester winger Will Knight scored four tries to seal a convincing rout against Bristol in front of a sold-out Kingsholm crowd following a snow delay.\n\nCan anyone stop Knight after this performance?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Man Utd transfer target spotted in directors’ box during Sunderland game days before window opens - SPORTbible",
-      "entities": [
-        "sportbible man utd",
-        "sportbible",
-        "sunderland",
-        "man utd"
-      ],
-      "tokens": [
-        "utd",
-        "transfer",
-        "days",
-        "nbsp",
-        "opens",
-        "man",
-        "sunderland",
-        "box",
-        "directors",
-        "target",
-        "window",
-        "sportbible",
-        "during",
-        "spotted",
-        "game"
-      ],
-      "ts": 1798664497.0
-    },
     {
       "title": "Kilmarnock 2-1 Falkirk",
       "entities": [
@@ -4844,12 +4820,51 @@
         "dominant"
       ],
       "ts": 1798819200.0
+    },
+    {
+      "title": "Teenager Knight scores four as Gloucester rout Bristol after snow delay",
+      "entities": [
+        "gloucester",
+        "bristol",
+        "teenager knight",
+        "will knight",
+        "west country",
+        "kingsholm"
+      ],
+      "tokens": [
+        "side",
+        "scores",
+        "crowd",
+        "against",
+        "teenager",
+        "knight",
+        "gloucester",
+        "front",
+        "remember",
+        "wing",
+        "tries",
+        "delay",
+        "bristol",
+        "derby",
+        "out",
+        "country",
+        "night",
+        "sold",
+        "kingsholm",
+        "four",
+        "won",
+        "convincingly",
+        "rout",
+        "snow",
+        "west"
+      ],
+      "ts": 1798817700.0
     }
   ],
   "last_news_ts": 1798845476.0,
-  "last_post_ts": 1798852589.722464,
+  "last_post_ts": 1798854445.3500223,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798852589.7232506,
+  "last_news_post_ts": 1798854445.7161233,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
