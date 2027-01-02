@@ -551,11 +551,13 @@
     "post_560724",
     "news_https://www.skysports.com/rugby-union/gloucester-vs-bristol/report/113871",
     "title_329a51b2594d",
-    "sig_e9351373de735d"
+    "sig_e9351373de735d",
+    "news_https://www.skysports.com/football/live-blog/12040/13548674/hull-city-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "title_86150a674a3a",
+    "sig_c362dc4fad3925"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Red Devils secure a solid home victory! 🔴⚽\n\nManchester United take all three points against Sunderland with a clean sheet at Old Trafford.\n\nHow far can United go this season?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Bees claim three points on the road! 🐝⚽\n\nBrentford secured a 3-1 victory against Coventry City in Premier League action.\n\nCan the Bees carry this winning momentum into their next fixture?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Marcus Rashford's resurgence changes everything! 🚨⚽\n\nHis recent form completely dictates Manchester United's January transfer window strategy and future squad plans.\n\nWill the forward stay at Old Trafford?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Summer switch on the cards? 🚨\n\nSky Sports reports that Leipzig have encouraged Arsenal to wait until the summer transfer window for Nusa.\n\nWould he be a strong addition for the Gunners?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -654,29 +656,10 @@
     "Champions League football? 👀\n\nSky Sports reports that Leeds United achieving Champions League qualification is now viewed as a reality.\n\nWhere will Leeds finish this season?\n\n#UCL #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "What a New Year's Day statement! 🎯\n\nRoss Smith booked his maiden World Championship semi-final after securing a dominant victory over two-time world champion Gary Anderson.\n\nCan anyone stop him now?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Elland Road roars tonight! 🏟️🔥\n\nLeeds United secure a comfortable 3-1 victory over Everton in the Premier League.\n\nCan the Whites really push for a Champions League finish this season? 🤔\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "❄️ West Country derby demolition!\n\nGloucester winger Will Knight scored four tries to seal a convincing rout against Bristol in front of a sold-out Kingsholm crowd following a snow delay.\n\nCan anyone stop Knight after this performance?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "❄️ West Country derby demolition!\n\nGloucester winger Will Knight scored four tries to seal a convincing rout against Bristol in front of a sold-out Kingsholm crowd following a snow delay.\n\nCan anyone stop Knight after this performance?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Could Harvey Elliott be heading to the Championship? 🐅\n\nSky Sports reports that Hull City have shown interest in Liverpool's midfielder.\n\nWould this be a good move for his development?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Kilmarnock 2-1 Falkirk",
-      "entities": [
-        "kilmarnock",
-        "falkirk watch premiership",
-        "falkirk",
-        "scottish premiership"
-      ],
-      "tokens": [
-        "falkirk",
-        "watch",
-        "premiership",
-        "match",
-        "between",
-        "highlights",
-        "kilmarnock",
-        "scottish"
-      ],
-      "ts": 1798676460.0
-    },
     {
       "title": "Kilmarnock off the bottom as Hugill's double sees off Falkirk",
       "entities": [
@@ -4859,12 +4842,29 @@
         "west"
       ],
       "ts": 1798817700.0
+    },
+    {
+      "title": "Hull latest: Tigers interested in Liverpool's Elliott",
+      "entities": [
+        "hull",
+        "liverpool's elliott",
+        "tigers"
+      ],
+      "tokens": [
+        "interested",
+        "elliott",
+        "tigers",
+        "liverpool",
+        "latest",
+        "hull"
+      ],
+      "ts": 1798824900.0
     }
   ],
   "last_news_ts": 1798845476.0,
-  "last_post_ts": 1798854445.3500223,
+  "last_post_ts": 1798856254.9288864,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798854445.7161233,
+  "last_news_post_ts": 1798856255.0503714,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
