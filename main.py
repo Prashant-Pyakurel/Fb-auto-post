@@ -253,11 +253,26 @@ def normalize_link(url):
 def token_set(text):
     return {w for w in re.findall(r"[a-z0-9]+", normalize_text(text)) if len(w) > 2 and w not in STOPWORDS}
 
+
+def extract_entities(text):
+    if not text:
+        return set()
+    raw = re.findall(r"\b(?:[A-Z][a-zA-Z0-9'\-]+(?:\s+[A-Z][a-zA-Z0-9'\-]+)*)", text)
+    ents = set()
+    for r in raw:
+        low = r.lower().strip()
+        if low in GENERIC_ENTITIES or len(low) < 3:
+            continue
+        ents.add(low)
+    return ents
+
+
 NON_FOOTBALL_RE = re.compile(
     r"\b(nfl|nba|mlb|nhl|wnba|cfl|college football|american football|super bowl|quarterback|touchdown|"
     r"basketball|baseball|hockey|cricket|rugby|tennis|golf|formula 1|formula one|f1|motogp|"
     r"boxing|ufc|mma|wrestling|darts|snooker|cycling|athletics|olympics?|wicket|innings|home run|"
-    r"slam dunk|march madness|world series|stanley cup|grand slam|wimbledon|us open)\b",
+    r"slam dunk|march madness|world series|stanley cup|grand slam|wimbledon|us open|"
+    r"nba draft|nfl draft|super bowl|playoffs?\s+nba|playoffs?\s+nfl|mvp\s+nba|mvp\s+nfl)\b",
     re.I,
 )
 
@@ -277,12 +292,19 @@ FOOTBALL_RE = re.compile(
     re.I,
 )
 
+DEDICATED_FOOTBALL_SOURCES = {
+    "BBC Football", "Sky Sports Football", "Football Italia",
+    "Football España", "These Football Times",
+}
 
-def is_football_story(text):
+
+def is_football_story(text, source_name=None):
     if not text:
         return False
     if NON_FOOTBALL_RE.search(text):
         return False
+    if source_name in DEDICATED_FOOTBALL_SOURCES:
+        return True
     return bool(FOOTBALL_RE.search(text))
 
 def jaccard(a_set, b_set):
@@ -1048,13 +1070,16 @@ def fetch_rss_items(feeds):
                 desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", desc_raw)).strip()[:800]
                 if not title or not link:
                     continue
+                combined = title + " " + desc
+                if not is_football_story(combined, source_name):
+                    continue
                 candidates.append({
                     "source": source_name, "title": title, "desc": desc,
                     "link": link, "norm_link": normalize_link(link),
                     "title_hash": hashlib.md5(normalize_text(title).encode()).hexdigest()[:12],
                     "sig": story_signature(title, desc),
-                    "entities": extract_entities(title + " " + desc),
-                    "tokens": token_set(title + " " + desc),
+                    "entities": extract_entities(combined),
+                    "tokens": token_set(combined),
                     "pub_ts": parse_feed_date(pub_raw), "image": img,
                 })
         except Exception as e:
