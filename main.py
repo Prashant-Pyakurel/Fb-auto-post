@@ -1115,331 +1115,625 @@ def select_top_trending_news():
 
 # ===== THEGOALPOST PREMIUM EDITORIAL GRAPHIC ENGINE =====
 
-def paste_watermark(img, max_size=90, margin=24):
+def paste_watermark(img, max_size=112, margin=34):
+    """Places the original THEGOALPOST crown logo at TOP-RIGHT ONLY."""
     if not os.path.exists(LOGO_PATH):
+        print("Logo missing:", LOGO_PATH)
         return img
     try:
         logo = Image.open(LOGO_PATH).convert("RGBA")
         logo.thumbnail((max_size, max_size), Image.Resampling.LANCZOS)
-        img.paste(logo, (img.size[0] - logo.width - margin, margin), logo)
+        x = img.size[0] - logo.width - margin
+        y = margin
+        img.paste(logo, (x, y), logo)
     except Exception as e:
         print("Watermark failed:", e)
     return img
+
 
 def to_png_bytes(img):
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
 
+
 def draw_editorial_bg(W=1080, H=1350):
+    """Premium dark navy/charcoal cinematic background with subtle editorial texture."""
     img = Image.new("RGB", (W, H), BG_BLACK)
     draw = ImageDraw.Draw(img, "RGBA")
-    # Deep navy/charcoal diagonal studio gradients
+
+    # Cinematic vertical gradient (deep navy -> charcoal -> black)
     for y in range(H):
         t = y / float(H)
-        r = int(8 + 10 * (1 - t))
-        g = int(10 + 14 * (1 - t))
-        b = int(16 + 22 * (1 - t))
+        r = int(8 + 14 * (1 - t))
+        g = int(12 + 18 * (1 - t))
+        b = int(22 + 28 * (1 - t))
         draw.line([(0, y), (W, y)], fill=(r, g, b))
-    # Subtle tactical pitch lines & gold diagonal accent
-    grid_col = (235, 185, 45, 22)
-    for x in range(-H, W + H, 140):
-        draw.line([(x, 0), (x + H, H)], fill=grid_col, width=1)
-    draw.rectangle([20, 20, W - 20, H - 20], outline=(235, 185, 45, 45), width=2)
-    draw.ellipse([W // 2 - 190, H // 2 - 190, W // 2 + 190, H // 2 + 190], outline=(255, 255, 255, 16), width=2)
-    # Left-side dark vignette so typography pops
-    for x in range(int(W * 0.72)):
-        alpha = int(215 * (1 - x / float(W * 0.72)))
-        draw.line([(x, 0), (x, H)], fill=(8, 10, 14, alpha))
+
+    # Subtle diagonal editorial light beams
+    for x in range(-H, W + H, 180):
+        draw.line([(x, 0), (x + H, H)], fill=(235, 185, 45, 14), width=2)
+
+    # Very subtle pitch geometry
+    draw.rectangle([24, 24, W - 24, H - 24], outline=(255, 255, 255, 16), width=2)
+    draw.ellipse([W // 2 - 180, H // 2 - 180, W // 2 + 180, H // 2 + 180], outline=(235, 185, 45, 18), width=2)
+
+    # Left-side dark vignette for typography contrast
+    for x in range(int(W * 0.68)):
+        alpha = int(220 * (1 - x / float(W * 0.68)))
+        draw.line([(x, 0), (x, H)], fill=(6, 8, 14, alpha))
+
     return img, draw
 
-def extract_visual_subject(title, desc=""):
-    """Find best real player cutout or team photo for the graphic."""
-    text = f"{title} {desc[:220]}"
-    ents = sorted(extract_entities(text), key=len, reverse=True)
-    player_img, player_name = None, None
-    for e in ents[:6]:
-        if e in GENERIC_ENTITIES or len(e) < 4:
-            continue
-        im, pinfo = get_real_player_photo(e)
-        if im:
-            player_img, player_name = im, (pinfo.get("strPlayer") or e)
-            break
-    team_crest = None
-    for e in ents[:5]:
-        for club in TOP_CLUB_TAGS:
-            if club in e or e in club:
-                _, tinfo = get_real_team_images(club)
-                if tinfo.get("strTeamBadge"):
-                    team_crest = sportsdb_hd(tinfo["strTeamBadge"])
-                    break
-        if team_crest:
-            break
-    return player_img, player_name, team_crest
 
-def draw_headline_multicolor(draw, text, x, y, max_w=620, size=72, max_lines=4, highlight_entities=None):
-    font = get_font(size, True)
-    words = re.sub(r"\s+", " ", (text or "HEADLINE").strip().upper()).split()
-    if not words:
-        words = ["THEGOALPOST"]
-    highlight_entities = [h.lower() for h in (highlight_entities or [])]
-    gold_terms = {"BREAKING", "CONFIRMED", "OFFICIAL", "TRANSFER", "SIGN", "SIGNS", "JOINS", "DEAL",
-                  "WIN", "LOSS", "DRAW", "VS", "GOAL", "GOALS", "FT", "LIVE", "REAL MADRID",
-                  "BARCELONA", "ARSENAL", "CHELSEA", "LIVERPOOL", "MANCHESTER", "UNITED", "CITY",
-                  "BAYERN", "JUVENTUS", "INTER", "MILAN", "PSG", "NAPOLI"}
-    lines, cur = [], []
-    def width_of(ws):
-        return draw.textlength(" ".join(ws), font=font) if ws else 0
-    for w in words:
-        if cur and width_of(cur + [w]) > max_w:
-            lines.append(cur)
-            cur = [w]
-        else:
-            cur.append(w)
-        if len(lines) >= max_lines:
-            break
-    if cur and len(lines) < max_lines:
-        lines.append(cur)
-    cy = y
-    line_h = int(size * 1.12)
-    for ws in lines:
-        cx = x
-        for w in ws:
-            clean_w = re.sub(r"[^A-Z0-9]", "", w)
-            is_gold = (w in gold_terms) or any(g in clean_w.lower() for g in highlight_entities)
-            color = YELLOW if is_gold else WHITE
-            # Subtle drop shadow
-            draw.text((cx + 4, cy + 4), w, font=font, fill=(0, 0, 0, 200))
-            draw.text((cx, cy), w, font=font, fill=color)
-            cx += int(draw.textlength(w + " ", font=font))
-        cy += line_h
-    return cy
+def _has_alpha(im):
+    return im and (im.mode in ("RGBA", "LA") or "transparency" in im.info)
 
-def composite_player_dominant(img, player_rgba, box=(430, 260, 1040, 1220)):
+
+def composite_player_dominant(img, player_rgba, box=(400, 210, 1060, 1230)):
+    """Puts a REAL player cutout/photo as the dominant hero on the right side."""
     if not player_rgba:
         return img
     try:
         p = player_rgba.copy()
-        max_w = box[2] - box[0]
-        max_h = box[3] - box[1]
-        p.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
-        px = box[2] - p.width
-        py = box[3] - p.height
-        # Soft dark-gold glow behind player
-        glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        gd = ImageDraw.Draw(glow)
-        gd.ellipse([px - 40, py + 120, px + p.width + 40, py + p.height + 60], fill=(235, 185, 45, 38))
-        glow = glow.filter(ImageFilter.GaussianBlur(45))
-        img = Image.alpha_composite(img.convert("RGBA"), glow)
-        img.paste(p, (px, py), p)
-        return img.convert("RGB")
+        if _has_alpha(p):
+            p = p.convert("RGBA")
+            p.thumbnail((box[2] - box[0], box[3] - box[1]), Image.Resampling.LANCZOS)
+            px = box[2] - p.width
+            py = box[3] - p.height
+
+            # Subtle golden rim glow behind player
+            glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            gd = ImageDraw.Draw(glow)
+            gd.ellipse([px - 30, py + 120, px + p.width + 30, py + p.height + 40],
+                       fill=(235, 185, 45, 42))
+            glow = glow.filter(ImageFilter.GaussianBlur(40))
+            img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
+
+            # Soft shadow under player
+            sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            sd = ImageDraw.Draw(sh)
+            sd.ellipse([px + 20, box[3] - 70, px + p.width - 20, box[3] + 25],
+                       fill=(0, 0, 0, 190))
+            sh = sh.filter(ImageFilter.GaussianBlur(25))
+            img = Image.alpha_composite(img.convert("RGBA"), sh).convert("RGB")
+
+            img.paste(p, (px, py), p)
+            return img
+        else:
+            # Real photograph without transparency: fit cinematically on right
+            p = p.convert("RGB")
+            target_w = box[2] - box[0]
+            target_h = box[3] - box[1]
+            fitted = ImageOps.fit(p, (target_w, target_h), method=Image.Resampling.LANCZOS)
+            # Feather left edge to blend into typography area
+            mask = Image.new("L", (target_w, target_h), 255)
+            md = ImageDraw.Draw(mask)
+            for x in range(160):
+                md.line([(x, 0), (x, target_h)], fill=int(255 * (x / 160.0)))
+            img.paste(fitted, (box[0], box[1]), mask)
+            return img
     except Exception as e:
         print("Player composite failed:", e)
         return img
 
-def make_editorial_news_graphic(category, title, subtitle, source="THEGOALPOST", player_img=None, club_crest=None):
+
+def composite_scene_photo(img, photo_bytes, box=(390, 190, 1060, 1220)):
+    """Fallback hero visual: real article/team photo blended into right panel so no empty space."""
+    if not photo_bytes:
+        return img
+    try:
+        im = open_pil_raw(photo_bytes)
+        if not im:
+            return img
+        im = im.convert("RGB")
+        tw, th = box[2] - box[0], box[3] - box[1]
+        fitted = ImageOps.fit(im, (tw, th), method=Image.Resampling.LANCZOS)
+        # Dark cinematic overlay
+        overlay = Image.new("RGBA", (tw, th), (6, 8, 14, 110))
+        fitted = Image.alpha_composite(fitted.convert("RGBA"), overlay).convert("RGB")
+        # Feather left/top edges
+        mask = Image.new("L", (tw, th), 255)
+        md = ImageDraw.Draw(mask)
+        for x in range(170):
+            md.line([(x, 0), (x, th)], fill=int(255 * (x / 170.0)))
+        for y in range(90):
+            md.line([(0, y), (tw, y)], fill=int(255 * (y / 90.0)))
+        img.paste(fitted, (box[0], box[1]), mask)
+        return img
+    except Exception as e:
+        print("Scene photo composite failed:", e)
+        return img
+
+
+def draw_category_label(draw, category, x=56, y=58):
+    """Small golden-yellow category badge at TOP-LEFT."""
+    font = get_font(26, True)
+    text = (category or "BREAKING NEWS").upper()[:32]
+    tw = int(draw.textlength(text, font=font))
+    draw.rectangle([x, y, x + tw + 32, y + 44], fill=GOLD)
+    draw.text((x + 16, y + 8), text, fill=BG_BLACK, font=font)
+
+
+def draw_headline_multicolor(draw, text, x, y, max_w=590, size=74, max_lines=4,
+                             highlight_terms=None):
+    """Oversized bold uppercase headline. White main + golden-yellow highlighted keywords."""
+    font = get_font(size, True)
+    raw = re.sub(r"\s+", " ", (text or "FOOTBALL NEWS").strip().upper())
+    words = raw.split() or ["FOOTBALL NEWS"]
+
+    highlight_terms = [h.lower() for h in (highlight_terms or [])]
+    gold_terms = {
+        "BREAKING", "CONFIRMED", "OFFICIAL", "TRANSFER", "SIGN", "SIGNS", "SIGNING",
+        "JOINS", "DEAL", "LOAN", "BID", "FEE", "WIN", "WINS", "LOSS", "DRAW", "VS",
+        "GOAL", "GOALS", "FT", "LIVE", "FULL-TIME", "PREVIEW", "REPORT", "INJURY",
+        "SACKED", "APPOINTED", "RETURN", "EXIT", "DEADLINE", "RECORD", "HAT-TRICK",
+        "REAL", "MADRID", "BARCELONA", "ARSENAL", "CHELSEA", "LIVERPOOL", "MANCHESTER",
+        "UNITED", "CITY", "BAYERN", "JUVENTUS", "INTER", "MILAN", "NAPOLI", "PSG",
+        "TOTTENHAM", "DORTMUND", "ATLETICO",
+    }
+
+    # Fit text into max_lines without cutting important words
+    if len(" ".join(words)) > 120:
+        words = words[:18]
+
+    lines, cur = [], []
+
+    def line_width(ws):
+        return draw.textlength(" ".join(ws), font=font) if ws else 0
+
+    for w in words:
+        if cur and line_width(cur + [w]) > max_w:
+            lines.append(cur)
+            cur = [w]
+        else:
+            cur.append(w)
+
+    if cur:
+        lines.append(cur)
+
+    # If too many lines, shrink font
+    if len(lines) > max_lines:
+        size = max(46, int(size * 0.82))
+        font = get_font(size, True)
+        lines, cur = [], []
+        for w in words:
+            if cur and line_width(cur + [w]) > max_w:
+                lines.append(cur)
+                cur = [w]
+            else:
+                cur.append(w)
+        if cur:
+            lines.append(cur)
+        lines = lines[:max_lines]
+
+    cy = y
+    line_h = int(size * 1.14)
+
+    for ws in lines:
+        cx = x
+        for w in ws:
+            clean = re.sub(r"[^A-Z0-9]", "", w)
+            is_gold = (
+                w in gold_terms
+                or any(g and g in clean.lower() for g in highlight_terms)
+            )
+            color = YELLOW if is_gold else WHITE
+            draw.text((cx + 4, cy + 4), w, font=font, fill=(0, 0, 0, 220))
+            draw.text((cx, cy), w, font=font, fill=color)
+            cx += int(draw.textlength(w + " ", font=font))
+        cy += line_h
+
+    return cy
+
+
+def draw_supporting_text(draw, text, x=56, y=720, max_w=540, size=30, max_lines=4):
+    """Clean readable editorial explanation."""
+    font = get_font(size, False)
+    lines = wrap_text((text or "").strip(), max_chars=38 if max_w < 620 else 60, max_lines=max_lines)
+    cy = y
+    for ln in lines:
+        draw.text((x + 2, cy + 2), ln, fill=(0, 0, 0, 180), font=font)
+        draw.text((x, cy), ln, fill=(235, 238, 245), font=font)
+        cy += int(size * 1.38)
+    return cy
+
+
+def draw_bottom_footer(img, draw, source="", W=1080, H=1350):
+    """Thin gold divider + tagline + source attribution. NO brand name text (logo is top-right only)."""
+    div_y = H - 96
+    draw.rectangle([56, div_y, W - 56, div_y + 3], fill=GOLD)
+
+    tag_font = get_font(22, True)
+    src_font = get_font(21, False)
+
+    draw.text((56, div_y + 26), BRAND_TAGLINE, fill=(225, 230, 240), font=tag_font)
+    src_line = f"SOURCE: {source.upper()}" if source else "THEGOALPOST REPORT"
+    draw.text((W - 56, div_y + 26), src_line[:42], fill=(190, 198, 212), font=src_font, anchor="ra")
+
+
+def extract_visual_subject(title, desc=""):
+    """Find real player photo (cutout/render/thumb) and club crest from article text."""
+    text = f"{title} {desc[:300]}"
+    ents = sorted(extract_entities(text), key=len, reverse=True)
+
+    # 1) Try real player cutout via TheSportsDB / Wikimedia
+    player_img, player_name = None, None
+    for e in ents[:8]:
+        if e in GENERIC_ENTITIES or len(e) < 4:
+            continue
+        # Skip obvious non-player phrases
+        if any(stop in e for stop in ("premier league", "champions league", "transfer news", "paper talk")):
+            continue
+        im, pinfo = get_real_player_photo(e)
+        if im:
+            player_img = im
+            player_name = (pinfo.get("strPlayer") if pinfo else e) or e
+            break
+
+    # 2) Try well-known player names from title directly
+    if not player_img:
+        for club_name in TOP_CLUB_TAGS:
+            if club_name in normalize_text(text):
+                pass
+        # Fallback: search first capitalized 2-word person-like entity
+        for e in ents[:5]:
+            if len(e.split()) in (2, 3) and e not in GENERIC_ENTITIES:
+                im, pinfo = get_real_player_photo(e)
+                if im:
+                    player_img = im
+                    player_name = (pinfo.get("strPlayer") if pinfo else e) or e
+                    break
+
+    # 3) Club crest for secondary identity
+    club_crest, club_name = None, None
+    low_text = normalize_text(text)
+    for club in TOP_CLUB_TAGS:
+        if club in low_text:
+            club_name = club
+            try:
+                _, tinfo = get_real_team_images(club)
+                if tinfo and tinfo.get("strTeamBadge"):
+                    club_crest = sportsdb_hd(tinfo["strTeamBadge"])
+            except Exception:
+                pass
+            break
+
+    return player_img, player_name, club_crest, club_name
+
+
+def make_editorial_news_graphic(category, title, subtitle, source="THEGOALPOST",
+                                player_img=None, club_crest=None,
+                                scene_photo_bytes=None, bg_bytes=None):
+    """
+    1080x1350 4:5 premium editorial card:
+    - Top-right: crown logo ONLY (no brand text)
+    - Top-left: yellow category label
+    - Hero: real player cutout / real photo + oversized white/gold headline
+    - Supporting: short explanation
+    - Bottom: gold divider + tagline + source
+    """
     W, H = 1080, 1350
     img, draw = draw_editorial_bg(W, H)
+
+    # Hero visual layer (behind typography vignette)
+    hero_added = False
     if player_img:
-        img = composite_player_dominant(img, player_img, (410, 250, 1050, 1220))
-    elif club_crest:
+        img = composite_player_dominant(img, player_img, box=(390, 215, 1060, 1235))
+        hero_added = True
+    elif scene_photo_bytes:
+        img = composite_scene_photo(img, scene_photo_bytes, box=(370, 210, 1060, 1230))
+        hero_added = True
+    elif bg_bytes:
+        img = composite_scene_photo(img, bg_bytes, box=(370, 210, 1060, 1230))
+        hero_added = True
+
+    # Re-create draw after compositing
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # Additional dark left gradient so headline is always crisp
+    for x in range(610):
+        alpha = int(185 * (1 - x / 610.0))
+        draw.line([(x, 0), (x, H)], fill=(6, 8, 14, alpha))
+
+    # Top-left category badge
+    draw_category_label(draw, category, x=56, y=62)
+
+    # Optional subtle club crest if no player cutout
+    if not hero_added and club_crest:
         try:
             c = Image.open(io.BytesIO(download_image_bytes(club_crest))).convert("RGBA")
-            c.thumbnail((420, 420), Image.Resampling.LANCZOS)
-            img.paste(c, (W - c.width - 60, 420), c)
+            c.thumbnail((360, 360), Image.Resampling.LANCZOS)
+            img.paste(c, (W - c.width - 70, 420), c)
+            draw = ImageDraw.Draw(img, "RGBA")
         except Exception:
             pass
-    draw = ImageDraw.Draw(img, "RGBA")
-    # Top gold bar & category badge
-    draw.rectangle([0, 0, W, 16], fill=GOLD)
-    badge_font = get_font(28, True)
-    cat_text = category.upper()[:30]
-    bw = int(draw.textlength(cat_text, font=badge_font)) + 36
-    draw.rectangle([56, 62, 56 + bw, 112], fill=GOLD)
-    draw.text((74, 71), cat_text, fill=BG_BLACK, font=badge_font)
-    draw.text((W - 56, 84), BRAND, fill=WHITE, font=get_font(30, True), anchor="rm")
-    # Oversized headline
-    ents = list(extract_entities(title))[:4]
-    end_y = draw_headline_multicolor(draw, title, 56, 190, max_w=600, size=72, max_lines=4, highlight_entities=ents)
-    # Gold divider
-    draw.rectangle([56, max(end_y + 25, 620), 240, max(end_y + 33, 628)], fill=GOLD)
-    # Short summary / context box
-    summary_lines = wrap_text(subtitle, 38, 3)
-    sy = max(end_y + 65, 675)
-    for ln in summary_lines:
-        draw.text((56, sy), ln, fill=MUTED, font=get_font(32, False))
-        sy += 44
-    # Bottom branding bar
-    draw.rectangle([0, H - 105, W, H], fill=(6, 8, 12, 235))
-    draw.line([(0, H - 105), (W, H - 105)], fill=GOLD, width=3)
-    draw.text((56, H - 68), BRAND, fill=GOLD, font=get_font(32, True), anchor="lm")
-    draw.text((56 + 240, H - 68), BRAND_TAGLINE, fill=MUTED, font=get_font(24, False), anchor="lm")
-    draw.text((W - 56, H - 68), f"📸 {source}"[:34], fill=WHITE, font=get_font(22, False), anchor="rm")
-    img = paste_watermark(img, max_size=96, margin=24)
+
+    # Headline width: narrower when hero photo occupies right side
+    max_w = 560 if hero_added else 950
+    head_size = 76 if hero_added else 86
+    ents = [e.upper() for e in list(extract_entities(title))[:5]]
+    # Also highlight club token if detected
+    low = normalize_text(title + " " + subtitle)
+    for club, tag in TOP_CLUB_TAGS.items():
+        if club in low:
+            ents.append(club.upper())
+
+    end_y = draw_headline_multicolor(
+        draw, title, x=56, y=150, max_w=max_w, size=head_size, max_lines=4,
+        highlight_terms=ents,
+    )
+
+    # Short gold accent line under headline
+    acc_y = min(max(end_y + 20, 560), 850)
+    draw.rectangle([56, acc_y, 220, acc_y + 6], fill=GOLD)
+
+    # Supporting explanation
+    supp_y = acc_y + 34
+    # Keep explanation compact so bottom footer isn't crowded
+    draw_supporting_text(
+        draw, subtitle, x=56, y=supp_y,
+        max_w=545 if hero_added else 920, size=29, max_lines=4,
+    )
+
+    # Bottom footer (tagline + source, NO brand text)
+    draw_bottom_footer(img, draw, source=source, W=W, H=H)
+
+    # Top-right crown logo ONLY
+    img = paste_watermark(img, max_size=118, margin=34)
+
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=95, optimize=True, subsampling=0)
     return buf.getvalue()
 
-def make_editorial_match_graphic(comp, home, away, score_line, status_label, home_crest, away_crest, subtitle="", goals=None, minute_text=""):
+
+def make_editorial_match_graphic(comp, home, away, score_line, status_label,
+                                 home_crest, away_crest, subtitle="", goals=None,
+                                 minute_text="", source="FOOTBALL DATA"):
     W, H = 1080, 1350
     img, draw = draw_editorial_bg(W, H)
-    draw.rectangle([0, 0, W, 16], fill=GOLD)
-    draw.text((56, 66), comp.upper()[:42], fill=GOLD, font=get_font(30, True))
-    draw.text((W - 56, 66), BRAND, fill=WHITE, font=get_font(30, True), anchor="ra")
+
+    # Top-left category/competition
+    cat = f"{comp} • {status_label}"
+    draw_category_label(draw, cat, x=56, y=62)
+
     # Headline
     title = f"{home} {score_line} {away}" if score_line != "VS" else f"{home} VS {away}"
-    draw_headline_multicolor(draw, title, 56, 140, max_w=960, size=58, max_lines=2, highlight_entities=[home, away])
+    draw_headline_multicolor(draw, title, x=56, y=145, max_w=960, size=62, max_lines=2,
+                             highlight_terms=[home.upper(), away.upper()])
+
     # Crests
-    def paste_crest(url, pos, size=180):
-        if not url: return
+    def paste_crest(url, pos, size=200):
+        if not url:
+            return
         try:
             r = requests.get(url, timeout=15)
+            r.raise_for_status()
             c = Image.open(io.BytesIO(r.content)).convert("RGBA")
             c.thumbnail((size, size), Image.Resampling.LANCZOS)
             img.paste(c, pos, c)
         except Exception:
             pass
-    paste_crest(home_crest, (130, 330), 190)
-    paste_crest(away_crest, (W - 320, 330), 190)
-    # Huge central score
-    draw.text((W // 2, 430), score_line, fill=WHITE, font=get_font(120, True), anchor="mm")
-    draw.text((W // 2, 535), (status_label + (f" • {minute_text}" if minute_text else "")).upper(),
-              fill=GOLD, font=get_font(34, True), anchor="mm")
-    draw.text((220, 565), home.upper()[:16], fill=WHITE, font=get_font(34, True), anchor="mm")
-    draw.text((W - 220, 565), away.upper()[:16], fill=WHITE, font=get_font(34, True), anchor="mm")
-    # Goals card
-    gl = format_goals_line(goals or [], limit=5)
-    y = 670
-    if gl:
-        draw.rectangle([56, y - 20, W - 56, y + 210], fill=(14, 18, 26, 210), outline=(235, 185, 45, 90), width=2)
-        for ln in wrap_text(gl, 62, 4):
-            draw.text((W // 2, y + 30), ln, fill=WHITE, font=get_font(30, True), anchor="mm")
-            y += 46
-    if subtitle:
-        draw.text((W // 2, 980), subtitle.upper()[:56], fill=MUTED, font=get_font(28, True), anchor="mm")
-    draw.rectangle([0, H - 105, W, H], fill=(6, 8, 12, 235))
-    draw.line([(0, H - 105), (W, H - 105)], fill=GOLD, width=3)
-    draw.text((56, H - 68), BRAND, fill=GOLD, font=get_font(32, True), anchor="lm")
-    draw.text((W - 56, H - 68), BRAND_TAGLINE, fill=MUTED, font=get_font(24, False), anchor="rm")
-    img = paste_watermark(img, max_size=96, margin=24)
-    buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=95, optimize=True, subsampling=0)
-    return buf.getvalue()
 
-def make_editorial_debate_graphic(topic, question, img1_b, img2_b, n1="", n2=""):
-    W, H = 1080, 1350
-    img, draw = draw_editorial_bg(W, H)
-    draw.rectangle([0, 0, W, 16], fill=GOLD)
-    draw.text((56, 66), "THEGOALPOST • FAN DEBATE", fill=GOLD, font=get_font(30, True))
-    draw_headline_multicolor(draw, topic, 56, 140, max_w=960, size=66, max_lines=3)
-    for b, pos, name in ((img1_b, (70, 420), n1), (img2_b, (W - 430, 420), n2)):
-        if b:
-            try:
-                im = Image.open(io.BytesIO(b)).convert("RGBA")
-                im.thumbnail((360, 520), Image.Resampling.LANCZOS)
-                img.paste(im, pos, im)
-            except Exception:
-                pass
-    draw.text((W // 2, 690), "VS", fill=GOLD, font=get_font(96, True), anchor="mm")
-    draw.text((W // 2, 1020), question.upper()[:64], fill=WHITE, font=get_font(34, True), anchor="mm")
-    draw.rectangle([0, H - 105, W, H], fill=(6, 8, 12, 235))
-    draw.line([(0, H - 105), (W, H - 105)], fill=GOLD, width=3)
-    draw.text((56, H - 68), BRAND, fill=GOLD, font=get_font(32, True), anchor="lm")
-    draw.text((W - 56, H - 68), BRAND_TAGLINE, fill=MUTED, font=get_font(24, False), anchor="rm")
-    img = paste_watermark(img, max_size=96, margin=24)
-    buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=95, optimize=True, subsampling=0)
-    return buf.getvalue()
+    paste_crest(home_crest, (120, 330), 210)
+    paste_crest(away_crest, (W - 330, 330), 210)
 
-def make_editorial_player_graphic(player_name, team_name, league_name, goals, assists, photo_img=None):
-    W, H = 1080, 1350
-    img, draw = draw_editorial_bg(W, H)
-    if photo_img:
-        img = composite_player_dominant(img, photo_img, (420, 220, 1060, 1230))
+    # Big score in gold/white
     draw = ImageDraw.Draw(img, "RGBA")
-    draw.rectangle([0, 0, W, 16], fill=GOLD)
-    draw.text((56, 66), f"{league_name.upper()} • PLAYER SPOTLIGHT"[:42], fill=GOLD, font=get_font(28, True))
-    draw_headline_multicolor(draw, player_name, 56, 170, max_w=580, size=72, max_lines=3)
-    draw.text((56, 520), f"CLUB: {team_name.upper()}"[:32], fill=MUTED, font=get_font(32, True))
-    draw.rectangle([56, 610, 480, 760], fill=(14, 18, 26, 220), outline=GOLD, width=3)
-    draw.text((76, 645), f"⚽ GOALS: {goals}", fill=WHITE, font=get_font(36, True))
-    draw.text((76, 700), f"🎯 ASSISTS: {assists}", fill=GOLD, font=get_font(36, True))
-    draw.rectangle([0, H - 105, W, H], fill=(6, 8, 12, 235))
-    draw.line([(0, H - 105), (W, H - 105)], fill=GOLD, width=3)
-    draw.text((56, H - 68), BRAND, fill=GOLD, font=get_font(32, True), anchor="lm")
-    draw.text((W - 56, H - 68), BRAND_TAGLINE, fill=MUTED, font=get_font(24, False), anchor="rm")
-    img = paste_watermark(img, max_size=96, margin=24)
+    draw.text((W // 2, 430), score_line, fill=WHITE, font=get_font(128, True), anchor="mm")
+    draw.text((220, 585), home.upper()[:16], fill=WHITE, font=get_font(36, True), anchor="mm")
+    draw.text((W - 220, 585), away.upper()[:16], fill=WHITE, font=get_font(36, True), anchor="mm")
+    status_txt = (status_label + (f" • {minute_text}" if minute_text else "")).upper()
+    draw.text((W // 2, 585), status_txt, fill=GOLD, font=get_font(32, True), anchor="mm")
+
+    # Goals & assists panel
+    gl = format_goals_line(goals or [], limit=5)
+    y = 680
+    if gl:
+        draw.rectangle([56, y - 26, W - 56, y + 220], fill=(12, 16, 24, 215),
+                       outline=(235, 185, 45, 110), width=2)
+        draw.text((80, y - 8), "GOALS & ASSISTS", fill=GOLD, font=get_font(24, True))
+        gy = y + 46
+        for ln in wrap_text(gl, 64, 3):
+            draw.text((80, gy), ln, fill=WHITE, font=get_font(30, True))
+            gy += 48
+
+    if subtitle:
+        draw.text((W // 2, 1000), subtitle.upper()[:56], fill=MUTED, font=get_font(28, True), anchor="mm")
+
+    draw_bottom_footer(img, draw, source=source, W=W, H=H)
+    img = paste_watermark(img, max_size=118, margin=34)
+
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=95, optimize=True, subsampling=0)
     return buf.getvalue()
 
-def make_editorial_table_graphic(league_name, rows):
+
+def make_editorial_debate_graphic(topic, question, img1_b, img2_b, n1="", n2="",
+                                  source="THEGOALPOST"):
     W, H = 1080, 1350
     img, draw = draw_editorial_bg(W, H)
-    draw.rectangle([0, 0, W, 16], fill=GOLD)
-    draw_headline_multicolor(draw, f"{league_name} STANDINGS", 56, 90, max_w=960, size=56, max_lines=2)
-    y = 280
-    draw.rectangle([56, y - 30, W - 56, y + 340], fill=(14, 18, 26, 220), outline=(235, 185, 45, 90), width=2)
-    for i, r in enumerate(rows[:6], start=1):
-        draw.text((90, y), f"#{i}", fill=GOLD, font=get_font(34, True))
-        draw.text((180, y), r["team"][:20].upper(), fill=WHITE, font=get_font(34, True))
-        draw.text((W - 100, y), f"{r['pts']} PTS", fill=GOLD, font=get_font(34, True), anchor="ra")
-        y += 54
-    draw.rectangle([0, H - 105, W, H], fill=(6, 8, 12, 235))
-    draw.line([(0, H - 105), (W, H - 105)], fill=GOLD, width=3)
-    draw.text((56, H - 68), BRAND, fill=GOLD, font=get_font(32, True), anchor="lm")
-    draw.text((W - 56, H - 68), BRAND_TAGLINE, fill=MUTED, font=get_font(24, False), anchor="rm")
-    img = paste_watermark(img, max_size=96, margin=24)
+    draw_category_label(draw, "FAN DEBATE", x=56, y=62)
+
+    draw_headline_multicolor(draw, topic, x=56, y=150, max_w=950, size=70, max_lines=3,
+                             highlight_terms=[n1.upper(), n2.upper()])
+
+    # Two player portraits
+    def paste_side(b, pos, name):
+        if not b:
+            return
+        im = open_pil_raw(b)
+        if not im:
+            return
+        if _has_alpha(im):
+            im = im.convert("RGBA")
+            im.thumbnail((390, 560), Image.Resampling.LANCZOS)
+            img.paste(im, pos, im)
+        else:
+            im = ImageOps.fit(im.convert("RGB"), (380, 540), method=Image.Resampling.LANCZOS)
+            mask = Image.new("L", (380, 540), 255)
+            md = ImageDraw.Draw(mask)
+            for yy in range(90):
+                md.line([(0, yy), (380, yy)], fill=int(255 * (yy / 90.0)))
+            img.paste(im, pos, mask)
+
+    paste_side(img1_b, (50, 460), n1)
+    paste_side(img2_b, (W - 430, 460), n2)
+
+    draw = ImageDraw.Draw(img, "RGBA")
+    draw.text((W // 2, 700), "VS", fill=GOLD, font=get_font(104, True), anchor="mm")
+    if n1:
+        draw.text((240, 1015), n1.upper()[:15], fill=WHITE, font=get_font(32, True), anchor="mm")
+    if n2:
+        draw.text((W - 240, 1015), n2.upper()[:15], fill=WHITE, font=get_font(32, True), anchor="mm")
+
+    if question:
+        draw_supporting_text(draw, question.upper(), x=56, y=1085, max_w=960, size=28, max_lines=2)
+
+    draw_bottom_footer(img, draw, source=source, W=W, H=H)
+    img = paste_watermark(img, max_size=118, margin=34)
+
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=95, optimize=True, subsampling=0)
     return buf.getvalue()
+
+
+def make_editorial_player_graphic(player_name, team_name, league_name, goals, assists,
+                                  photo_img=None, source="THE SPORTS DB"):
+    W, H = 1080, 1350
+    img, draw = draw_editorial_bg(W, H)
+
+    if photo_img:
+        img = composite_player_dominant(img, photo_img, box=(380, 190, 1060, 1240))
+
+    draw = ImageDraw.Draw(img, "RGBA")
+    for x in range(600):
+        alpha = int(175 * (1 - x / 600.0))
+        draw.line([(x, 0), (x, H)], fill=(6, 8, 14, alpha))
+
+    draw_category_label(draw, f"{league_name} • PLAYER SPOTLIGHT", x=56, y=62)
+
+    draw_headline_multicolor(draw, player_name, x=56, y=165, max_w=550, size=80, max_lines=3,
+                             highlight_terms=[player_name.split()[-1].upper()])
+
+    draw.text((56, 540), f"CLUB: {team_name.upper()}"[:32], fill=MUTED, font=get_font(30, True))
+
+    # Stats box
+    draw.rectangle([56, 610, 470, 770], fill=(12, 16, 24, 225), outline=GOLD, width=3)
+    draw.text((80, 640), f"⚽ GOALS: {goals}", fill=WHITE, font=get_font(36, True))
+    draw.text((80, 700), f"🎯 ASSISTS: {assists}", fill=GOLD, font=get_font(36, True))
+
+    draw_supporting_text(
+        draw,
+        f"{player_name} continues to deliver standout performances in the {league_name} for {team_name}.",
+        x=56, y=820, max_w=540, size=29, max_lines=4,
+    )
+
+    draw_bottom_footer(img, draw, source=source, W=W, H=H)
+    img = paste_watermark(img, max_size=118, margin=34)
+
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=95, optimize=True, subsampling=0)
+    return buf.getvalue()
+
+
+def make_editorial_table_graphic(league_name, rows, source="FOOTBALL DATA"):
+    W, H = 1080, 1350
+    img, draw = draw_editorial_bg(W, H)
+    draw_category_label(draw, f"{league_name} STANDINGS", x=56, y=62)
+    draw_headline_multicolor(draw, f"{league_name} TABLE", x=56, y=145, max_w=950, size=68,
+                             max_lines=2, highlight_terms=[league_name.split()[0].upper()])
+
+    y = 330
+    draw.rectangle([56, y - 30, W - 56, y + 360], fill=(12, 16, 24, 225),
+                   outline=(235, 185, 45, 100), width=2)
+    for i, r in enumerate(rows[:6], start=1):
+        draw.text((92, y), f"#{i}", fill=GOLD, font=get_font(36, True))
+        draw.text((190, y), r["team"][:20].upper(), fill=WHITE, font=get_font(36, True))
+        draw.text((W - 96, y), f"{r['pts']} PTS", fill=GOLD, font=get_font(36, True), anchor="ra")
+        y += 56
+
+    draw_bottom_footer(img, draw, source=source, W=W, H=H)
+    img = paste_watermark(img, max_size=118, margin=34)
+
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=95, optimize=True, subsampling=0)
+    return buf.getvalue()
+
 
 def make_vertical_editorial_frame(title, subtitle="", photo_bytes=None):
+    """9:16 (1080x1920) Reel frame matching the same brand system."""
     W, H = 1080, 1920
     img, draw = draw_editorial_bg(W, H)
     if photo_bytes:
-        try:
-            bg = ImageOps.fit(Image.open(io.BytesIO(photo_bytes)).convert("RGB"), (W, H), method=Image.Resampling.LANCZOS)
-            img = Image.alpha_composite(bg.convert("RGBA"), Image.new("RGBA", (W, H), (4, 8, 16, 185))).convert("RGB")
-        except Exception:
-            pass
+        img = composite_scene_photo(img, photo_bytes, box=(260, 260, 1050, 1600))
     draw = ImageDraw.Draw(img, "RGBA")
-    draw.rectangle([0, 0, W, 24], fill=GOLD)
-    draw.text((W // 2, 110), BRAND, fill=GOLD, font=get_font(54, True), anchor="mm")
-    draw.text((W // 2, 175), BRAND_TAGLINE, fill=WHITE, font=get_font(28, False), anchor="mm")
-    draw_headline_multicolor(draw, title, 70, 640, max_w=940, size=88, max_lines=4)
+
+    draw_category_label(draw, "THEGOALPOST REEL", x=56, y=70)
+    draw_headline_multicolor(draw, title, x=56, y=620, max_w=940, size=88, max_lines=4)
+
     if subtitle:
-        draw.rectangle([70, 1280, W - 70, 1440], fill=(14, 18, 26, 220), outline=GOLD, width=3)
-        for i, ln in enumerate(wrap_text(subtitle.upper(), 32, 2)):
-            draw.text((W // 2, 1335 + i * 48), ln, fill=WHITE, font=get_font(38, True), anchor="mm")
-    draw.rectangle([0, H - 110, W, H], fill=(6, 8, 12, 235))
-    draw.line([(0, H - 110), (W, H - 110)], fill=GOLD, width=3)
-    draw.text((W // 2, H - 55), "⚽ FOLLOW THEGOALPOST FOR MORE", fill=GOLD, font=get_font(32, True), anchor="mm")
-    img = paste_watermark(img, max_size=110, margin=30)
+        draw.rectangle([56, 1320, W - 56, 1490], fill=(12, 16, 24, 225), outline=GOLD, width=3)
+        for i, ln in enumerate(wrap_text(subtitle.upper(), 30, 2)):
+            draw.text((W // 2, 1375 + i * 52), ln, fill=WHITE, font=get_font(40, True), anchor="mm")
+
+    # Footer
+    div_y = H - 130
+    draw.rectangle([56, div_y, W - 56, div_y + 3], fill=GOLD)
+    draw.text((56, div_y + 32), BRAND_TAGLINE, fill=(225, 230, 240), font=get_font(26, True))
+    draw.text((W - 56, div_y + 32), "⚽ FOLLOW FOR MORE", fill=GOLD, font=get_font(26, True), anchor="ra")
+
+    img = paste_watermark(img, max_size=124, margin=38)
     return to_png_bytes(img)
 
+
 def get_article_images(chosen, entity_queries=None):
-    caption_line = (chosen.get("title") or "").strip()
+    """Builds the 1080x1350 premium editorial card from a verified news story."""
+    title = (chosen.get("title") or "").strip()
+    desc = (chosen.get("desc") or "").strip()
+
     rss_raw = download_image_bytes(chosen.get("image"))
     og_url = fetch_og_image(chosen.get("link")) if chosen.get("link") else None
     og_raw = download_image_bytes(og_url) if og_url else None
-    p_img, _, club_crest = extract_visual_subject(chosen["title"], chosen.get("desc", ""))
-    if not p_img and og_raw:
-        # Fallback to real player photo if headline mentions one
-        for q in (entity_queries or [])[:2]:
-            p_img, _ = get_real_player_photo(q)
-            if p_img:
+    scene_raw = og_raw if og_raw and len(og_raw) > len(rss_raw or b"") else rss_raw
+
+    player_img, player_name, club_crest, club_name = extract_visual_subject(title, desc)
+
+    # If headline had no detected player name, try entity_queries
+    if not player_img and entity_queries:
+        for q in entity_queries[:2]:
+            im, _ = get_real_player_photo(q)
+            if im:
+                player_img = im
+                player_name = q
                 break
-    cat = "BREAKING NEWS"
-    text_low = (chosen["title"] + " " + chosen.get("desc", "")).lower()
-    if "transfer" in text_low or "sign" in text_low or "loan" in text_low:
-        cat = "TRANSFER NEWS"
-    elif "injur" in text_low:
-        cat = "INJURY UPDATE"
-    graphic = make_editorial_news_graphic(cat, chosen["title"], chosen.get("desc", "")[:160],
-                                          source=chosen.get("source", "THEGOALPOST"),
-                                          player_img=p_img, club_crest=club_crest)
-    return [(graphic, "editorial_news.jpg")], chosen.get("source", "THEGOALPOST")
+
+    low = (title + " " + desc).lower()
+    if any(k in low for k in ("transfer", "sign", "signs", "loan", "bid", "deal", "joins", "fee")):
+        category = "TRANSFER NEWS"
+    elif any(k in low for k in ("injury", "injur", "ruled out", "sidelined", "fitness")):
+        category = "INJURY NEWS"
+    elif any(k in low for k in ("official", "confirmed", "announced", "sacked", "appointed")):
+        category = "BREAKING NEWS"
+    else:
+        category = "BREAKING NEWS"
+
+    support = desc[:170] if desc else f"Latest confirmed development from {chosen.get('source', 'football sources')}."
+    graphic = make_editorial_news_graphic(
+        category=category,
+        title=title,
+        subtitle=support,
+        source=chosen.get("source", "THEGOALPOST"),
+        player_img=player_img,
+        club_crest=club_crest,
+        scene_photo_bytes=scene_raw,
+    )
+    credits = chosen.get("source", "RSS")
+    if player_img:
+        credits += " / TheSportsDB"
+    return [(graphic, "editorial_news.jpg")], credits
+
+
 
 # ===== REAL MATCH MOMENT REELS =====
 
