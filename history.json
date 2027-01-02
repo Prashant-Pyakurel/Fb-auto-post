@@ -9,12 +9,19 @@
     "sig_796936d9f28a96",
     "news_https://news.google.com/rss/articles/CBMiT0FVX3lxTFBDbjhtQk9MRDR6eUVuSXJMazBMQVByTk9ONHJNNzlKZmU5VWxWbERDM3lCekVfdDRjcEI4V091YnJTOVM4MzZQd1Y0VEVBanc",
     "title_19c3dfd18ee8",
-    "sig_7deb49482f8346"
+    "sig_7deb49482f8346",
+    "news_https://www.skysports.com/tennis/news/12040/13629276/emma-raducanu-makes-winning-return-for-great-britain-at-united-cup-before-arthur-fery-earns-6-0-6-0-victory",
+    "title_1e8fc38e345e",
+    "sig_1850e8d6620a8c",
+    "news_https://www.skysports.com/watch/video/13629294/united-cup-emma-raducanus-brilliant-shot-gets-team-gb-on-their-feet",
+    "title_d58b04606fbe",
+    "sig_8de7ccbe357f73"
   ],
   "last_index": 0,
   "recent_captions": [
     "Leeds Triumph Over Everton! ⚪🔵\n\nLeeds United secured a 3-1 victory against Everton in the Premier League.\n\nThe result changes current momentum, leaving Leeds with a win while Everton falls to a defeat.\n\nHow will this result impact the relegation battle?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 Football Data\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "🚨 Bukayo Saka return on the horizon!\n\nMikel Arteta confirms Arsenal forward Bukayo Saka is closing in on a comeback from injury and could feature when the Gunners face Ipswich on Saturday.\n\nWill this boost Arsenal's attack?\n\n#Arsenal #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "🚨 Bukayo Saka return on the horizon!\n\nMikel Arteta confirms Arsenal forward Bukayo Saka is closing in on a comeback from injury and could feature when the Gunners face Ipswich on Saturday.\n\nWill this boost Arsenal's attack?\n\n#Arsenal #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "💥 Shot of the tournament! 🎾\n\nEmma Raducanu delivered a stunning moment of brilliance with a sensational forehand winner during her victory against Diane Parry at the United Cup in Sydney, getting Team GB completely on their feet.\n\nDid you catch this incredible piece of skill?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -95,12 +102,87 @@
         "saka"
       ],
       "ts": 1798868940.0
+    },
+    {
+      "title": "Raducanu makes winning return as GB sweep France at United Cup",
+      "entities": [
+        "united cup",
+        "united cup an",
+        "great britain",
+        "arthur fery",
+        "raducanu",
+        "france",
+        "emma raducanu"
+      ],
+      "tokens": [
+        "incredibly",
+        "rout",
+        "seven",
+        "nearly",
+        "months",
+        "inflicted",
+        "sweep",
+        "fery",
+        "winning",
+        "britain",
+        "cup",
+        "emma",
+        "out",
+        "return",
+        "united",
+        "makes",
+        "match",
+        "won",
+        "opponent",
+        "happy",
+        "great",
+        "arthur",
+        "start",
+        "raducanu",
+        "france",
+        "flawless"
+      ],
+      "ts": 1798874100.0
+    },
+    {
+      "title": "'Shot of the tournament!' - Raducanu's brilliance gets Team GB on their feet!",
+      "entities": [
+        "united cup",
+        "diane parry",
+        "sydney",
+        "raducanu's",
+        "team gb",
+        "emma raducanu",
+        "shot"
+      ],
+      "tokens": [
+        "sydney",
+        "team",
+        "win",
+        "winner",
+        "brilliant",
+        "shot",
+        "during",
+        "brilliance",
+        "parry",
+        "cup",
+        "diane",
+        "emma",
+        "united",
+        "gets",
+        "forehand",
+        "produced",
+        "feet",
+        "tournament",
+        "raducanu"
+      ],
+      "ts": 1798876200.0
     }
   ],
   "last_news_ts": 1798876380.0,
-  "last_post_ts": 1798876960.2564437,
+  "last_post_ts": 1798878756.0381205,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798876960.6068685,
+  "last_news_post_ts": 1798878756.4545538,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
