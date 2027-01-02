@@ -569,11 +569,13 @@
     "sig_f796a97605830a",
     "news_https://news.google.com/rss/articles/CBMipAFBVV95cUxPQ3hkaUVZRWZZTnlzd0tGWWhmNWY4cUtPR1owWFZwV29MODltOVhHX1d3Z3FUUTZLbFFFdnJfRnR0M1ZzQnlySC1IWEh4TGIzSDVybWYwQmpvaFczX2ZMcFhfdnZTZlJ3dGlqNDRLeFhIR0tfVnlaaVNUX2lnR3Y1Y0hLZWJwcVpYenZ3SWIzNUFJWWhJS0FWaUJFLWJMVWszSUFTag",
     "title_a3831a26154d",
-    "sig_a923d8e59f4728"
+    "sig_a923d8e59f4728",
+    "news_https://football-italia.net/napoli-2026-in-review-contes-exit-centenary",
+    "title_d39cec5d4e57",
+    "sig_98b350e529d904"
   ],
   "last_index": 0,
   "recent_captions": [
-    "An improbable comeback! 🤯🔥\n\nTyrone Mings' red card helped Liverpool secure a 5-2 win at Aston Villa, though persistent flaws remain for the Reds.\n\nWill the real Liverpool now stand up?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "History rewritten! 🏇\n\nBilly Loughnane officially shattered Sir AP McCoy's 2002 record on Wednesday by securing his 307th winner, capping off a record-breaking 2026 campaign.\n\nCan anyone ever top this remarkable milestone?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Pochettino's blueprint at Old Trafford? 👀\n\nJoe Hart says Manchester United are starting to mirror Mauricio Pochettino's tactical style following their 2-0 victory against Sunderland.\n\nAre the Red Devils finally turning a corner under this system?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Drama in the Premiership! ⚽🔥\n\nKilmarnock secured a 2-1 victory against Falkirk in Scottish Premiership action.\n\nCan Kilmarnock maintain this winning momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -672,33 +674,10 @@
     "Nightmare start to 2027 for Los Blancos! 🚨📉\n\nThibaut Courtois has suffered a grade-two ankle sprain and Endrick faces foot surgery following training-ground injuries, leaving Real Madrid eight points behind Barcelona ahead of matches against Getafe and CE Europa.\n\nCan Carlo Ancelotti's squad overcome these massive injury blows?\n\n#RealMadrid #Barca #InjuryNews #Football #TheGoalPost\n\n📸 Football España\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "From empty seats to lifting silverware! 🦅🏟️\n\nGennaro Gattuso transformed Lazio’s 2026 campaign from an early crisis into a dramatic Serie A title race.\n\nCan the Biancocelesti maintain this momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Portal blues in Miami! 🚨📉\n\nMiami has received bad transfer portal news just days following their CFP loss to Utah.\n\nCan the Hurricanes bounce back from this double blow?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "The market never sleeps! 🚨\n\nEuropean clubs have officially completed the latest round of official transfers today according to FootballTransfers.com.\n\nWho is your club signing next?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "The market never sleeps! 🚨\n\nEuropean clubs have officially completed the latest round of official transfers today according to FootballTransfers.com.\n\nWho is your club signing next?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "A bitter centenary celebration for the Partenopei! 🔵🇮🇹\n\nNapoli's 2026 was marked by a difficult year and the departure of Antonio Conte.\n\nHow will the club recover from this turbulent period?\n\n#Napoli #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Who am I? Plus today's other quizzes",
-      "entities": [
-        "who",
-        "who am",
-        "brainteaser",
-        "five",
-        "test",
-        "plus"
-      ],
-      "tokens": [
-        "who",
-        "quizzes",
-        "knowledge",
-        "other",
-        "five",
-        "test",
-        "brainteaser",
-        "against",
-        "ball",
-        "plus"
-      ],
-      "ts": 1798698543.0
-    },
     {
       "title": "Archer out? Uncapped spinner in? How will England attack look in final Test?",
       "entities": [
@@ -4852,12 +4831,35 @@
         "done"
       ],
       "ts": 1798812060.0
+    },
+    {
+      "title": "Napoli: 2026 in review – Conte’s exit and a difficult centenary year",
+      "entities": [
+        "instead",
+        "conte"
+      ],
+      "tokens": [
+        "brought",
+        "departure",
+        "conte",
+        "napoli",
+        "difficult",
+        "celebration",
+        "centenary",
+        "instead",
+        "year",
+        "supposed",
+        "exit",
+        "review",
+        "2026"
+      ],
+      "ts": 1798826400.0
     }
   ],
   "last_news_ts": 1798845476.0,
-  "last_post_ts": 1798865224.5797918,
+  "last_post_ts": 1798867018.8303068,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798865224.9243011,
+  "last_news_post_ts": 1798867019.0365913,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
