@@ -557,11 +557,13 @@
     "sig_c362dc4fad3925",
     "news_https://www.bbc.co.uk/sport/football/articles/cmwyy7wlzd25o",
     "title_11885ca3c20b",
-    "sig_aedb9ebd6108c6"
+    "sig_aedb9ebd6108c6",
+    "news_https://www.football-espana.net/2027/01/01/real-madrid-start-2027-without-courtois-and-endrick-after-training-ground-injuries",
+    "title_a846dcc6147c",
+    "sig_2ea8c8b94d1a5a"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Marcus Rashford's resurgence changes everything! 🚨⚽\n\nHis recent form completely dictates Manchester United's January transfer window strategy and future squad plans.\n\nWill the forward stay at Old Trafford?\n\n#ManUtd #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Summer switch on the cards? 🚨\n\nSky Sports reports that Leipzig have encouraged Arsenal to wait until the summer transfer window for Nusa.\n\nWould he be a strong addition for the Gunners?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Furious on the touchline! 😡📉\n\nNewcastle head coach Matthias Jaissle claimed the fourth official made the wrong call on a throw-in moments before Dan Burn saw red for a high challenge against Nottingham Forest.\n\nDid the officials cost Newcastle here? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "New chapter begins! 🚨\n\nBristol City have officially appointed Oxford United boss Aaron Ramsey as their new head coach.\n\nCan he lead them to success?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -660,39 +662,10 @@
     "Elland Road roars tonight! 🏟️🔥\n\nLeeds United secure a comfortable 3-1 victory over Everton in the Premier League.\n\nCan the Whites really push for a Champions League finish this season? 🤔\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "❄️ West Country derby demolition!\n\nGloucester winger Will Knight scored four tries to seal a convincing rout against Bristol in front of a sold-out Kingsholm crowd following a snow delay.\n\nCan anyone stop Knight after this performance?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Could Harvey Elliott be heading to the Championship? 🐅\n\nSky Sports reports that Hull City have shown interest in Liverpool's midfielder.\n\nWould this be a good move for his development?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "The Scottish Premiership chaos is back! 🏴󠁧󠁢󠁳󠁣󠁴󠁿\n\nClubs are genuinely eyeing the top six while simultaneously facing relegation battles in the new year.\n\nCould your team pull off this wild double act?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "The Scottish Premiership chaos is back! 🏴󠁧󠁢󠁳󠁣󠁴󠁿\n\nClubs are genuinely eyeing the top six while simultaneously facing relegation battles in the new year.\n\nCould your team pull off this wild double act?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "Nightmare start to 2027 for Los Blancos! 🚨📉\n\nThibaut Courtois has suffered a grade-two ankle sprain and Endrick faces foot surgery following training-ground injuries, leaving Real Madrid eight points behind Barcelona ahead of matches against Getafe and CE Europa.\n\nCan Carlo Ancelotti's squad overcome these massive injury blows?\n\n#RealMadrid #Barca #InjuryNews #Football #TheGoalPost\n\n📸 Football España\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Brentford get back to winning ways after beating Coventry",
-      "entities": [
-        "coventry brentford",
-        "european",
-        "brentford",
-        "coventry city"
-      ],
-      "tokens": [
-        "premier",
-        "beating",
-        "reignite",
-        "league",
-        "get",
-        "ways",
-        "comfortable",
-        "qualifying",
-        "coventry",
-        "football",
-        "city",
-        "win",
-        "winning",
-        "hopes",
-        "back",
-        "european",
-        "brentford",
-        "against"
-      ],
-      "ts": 1798669723.0
-    },
     {
       "title": "Coventry can't afford defensive errors - Warnock",
       "entities": [
@@ -4857,12 +4830,61 @@
         "dreams"
       ],
       "ts": 1798822379.0
+    },
+    {
+      "title": "Real Madrid start 2027 without Courtois and Endrick after training-ground injuries",
+      "entities": [
+        "thibaut courtois",
+        "football espa",
+        "the",
+        "endrick",
+        "getafe",
+        "real madrid",
+        "courtois",
+        "ce europa"
+      ],
+      "tokens": [
+        "face",
+        "appeared",
+        "sitting",
+        "barcelona",
+        "eight",
+        "surgery",
+        "2027",
+        "training",
+        "foot",
+        "endrick",
+        "start",
+        "ground",
+        "grade",
+        "choice",
+        "sprain",
+        "football",
+        "real",
+        "broken",
+        "madrid",
+        "europa",
+        "points",
+        "injuries",
+        "without",
+        "behind",
+        "goalkeeper",
+        "espa",
+        "post",
+        "getafe",
+        "needs",
+        "thibaut",
+        "ankle",
+        "while",
+        "courtois"
+      ],
+      "ts": 1798792109.0
     }
   ],
   "last_news_ts": 1798845476.0,
-  "last_post_ts": 1798858009.2637177,
+  "last_post_ts": 1798859825.6973288,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798858009.5113177,
+  "last_news_post_ts": 1798859826.1062646,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
