@@ -1540,6 +1540,195 @@ def make_editorial_news_graphic(category, title, subtitle, source="THEGOALPOST",
     img.save(buf, format="JPEG", quality=95, optimize=True, subsampling=0)
     return buf.getvalue()
 
+def draw_stadium_bg(W=1080, H=1350):
+    """Dark navy stadium atmosphere with floodlights, faint pitch lines and cinematic vignette."""
+    img = Image.new("RGB", (W, H), (6, 10, 20))
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # Deep navy to black vertical gradient
+    for y in range(H):
+        t = y / float(H)
+        r = int(8 + 8 * (1 - t))
+        g = int(14 + 12 * (1 - t))
+        b = int(28 + 26 * (1 - t))
+        draw.line([(0, y), (W, y)], fill=(r, g, b))
+
+    # Stadium floodlight cones from top corners
+    for cx, cy, rad in ((-80, -40, 520), (W + 80, -40, 520)):
+        for i in range(14):
+            alpha = max(2, 18 - i)
+            draw.ellipse([cx - rad + i * 18, cy - 40 + i * 12, cx + rad - i * 18, cy + 320 - i * 10],
+                         outline=(235, 185, 45, alpha), width=2)
+
+    # Faint pitch center circle & halfway line
+    r = 250
+    draw.ellipse([W // 2 - r, 640 - r, W // 2 + r, 640 + r], outline=(255, 255, 255, 16), width=2)
+    draw.line([(W // 2, 0), (W // 2, H)], fill=(255, 255, 255, 10), width=2)
+    draw.rectangle([40, 40, W - 40, H - 40], outline=(235, 185, 45, 24), width=2)
+
+    # Subtle bottom dark fade for footer readability
+    for y in range(H - 260, H):
+        t = (y - (H - 260)) / 260.0
+        draw.line([(0, y), (W, y)], fill=(4, 6, 12, int(200 * t)))
+
+    return img, draw
+
+
+def fit_club_name(draw, name, font, max_w):
+    """Split club name into up to 2 clean lines fitting max_w."""
+    words = re.sub(r"\s+", " ", (name or "").strip().upper()).split()
+    if not words:
+        return [""]
+    full = " ".join(words)
+    if draw.textlength(full, font=font) <= max_w or len(words) == 1:
+        return [full]
+    best = None
+    for i in range(1, len(words)):
+        l1 = " ".join(words[:i])
+        l2 = " ".join(words[i:])
+        w = max(draw.textlength(l1, font=font), draw.textlength(l2, font=font))
+        if best is None or w < best[0]:
+            best = (w, [l1, l2])
+    return best[1] if best else [full]
+
+
+def make_pre_match_graphic(comp, home, away, home_crest, away_crest, subtitle="", source="FOOTBALL DATA"):
+    """Strict 1080x1350 4:5 premium pre-match preview per THEGOALPOST layout rules."""
+    W, H = 1080, 1350
+    img, draw = draw_stadium_bg(W, H)
+
+    # 1. TOP SECTION: competition label top-left (yellow box, black text)
+    comp_text = (comp or "PREMIER LEAGUE").upper()[:28]
+    c_font = get_font(26, True)
+    cw = int(draw.textlength(comp_text, font=c_font))
+    draw.rectangle([60, 56, 60 + cw + 36, 108], fill=GOLD)
+    draw.text((78, 66), comp_text, fill=BG_BLACK, font=c_font)
+
+    # 2. MAIN HEADLINE: both complete club names, bold uppercase white, VS in gold
+    home_up = (home or "HOME").upper()
+    away_up = (away or "AWAY").upper()
+    head_font = get_font(66, True)
+    max_head_w = 950
+
+    # Try single line first
+    line_full = f"{home_up} VS {away_up}"
+    if draw.textlength(line_full, font=head_font) <= max_head_w:
+        head_lines = [(home_up, WHITE), (" VS ", GOLD), (away_up, WHITE)]
+        y_head = 185
+        cx = (W - draw.textlength(line_full, font=head_font)) / 2
+        for txt, col in head_lines:
+            draw.text((cx + 3, y_head + 3), txt, font=head_font, fill=(0, 0, 0, 200))
+            draw.text((cx, y_head), txt, font=head_font, fill=col)
+            cx += draw.textlength(txt, font=head_font)
+        head_bottom = y_head + 78
+    else:
+        # Two lines: HOME VS / AWAY or HOME / VS AWAY — fit cleanly
+        h_font = get_font(60, True)
+        l1 = f"{home_up} VS"
+        l2 = away_up
+        if draw.textlength(l1, font=h_font) > max_head_w or draw.textlength(l2, font=h_font) > max_head_w:
+            head_lines_2 = fit_club_name(draw, home_up, get_font(48, True), 900) + ["VS"] + fit_club_name(draw, away_up, get_font(48, True), 900)
+            f_use = get_font(48, True)
+            yy = 165
+            for ln in head_lines_2:
+                col = GOLD if ln == "VS" else WHITE
+                draw.text((W // 2 + 3, yy + 3), ln, font=f_use, fill=(0, 0, 0, 200), anchor="ma")
+                draw.text((W // 2, yy), ln, font=f_use, fill=col, anchor="ma")
+                yy += 58
+            head_bottom = yy
+        else:
+            yy = 170
+            for ln, col in ((home_up + " VS", WHITE), (away_up, WHITE)):
+                # highlight VS gold in line 1
+                if " VS" in ln:
+                    part_a = ln[:-3]
+                    draw.text((W // 2 + 3, yy + 3), part_a, font=h_font, fill=(0, 0, 0, 200), anchor="ma")
+                    draw.text((W // 2, yy), part_a, font=h_font, fill=WHITE, anchor="ma")
+                    w_a = draw.textlength(part_a + " ", font=h_font)
+                    draw.text((W // 2 + 3 + w_a / 2, yy + 3), "VS", font=h_font, fill=(0, 0, 0, 200), anchor="ma")
+                    draw.text((W // 2 + w_a / 2, yy), "VS", font=h_font, fill=GOLD, anchor="ma")
+                else:
+                    draw.text((W // 2 + 3, yy + 3), ln, font=h_font, fill=(0, 0, 0, 200), anchor="ma")
+                    draw.text((W // 2, yy), ln, font=h_font, fill=col, anchor="ma")
+                yy += 70
+            head_bottom = yy
+
+    # 3. PRE-MATCH PREVIEW LABEL immediately BELOW headline, centered, gold box with black text & side lines
+    y_badge = head_bottom + 26
+    badge_font = get_font(26, True)
+    badge_txt = "PRE-MATCH PREVIEW"
+    bw = int(draw.textlength(badge_txt, font=badge_font)) + 44
+    bx1 = W // 2 - bw // 2
+    bx2 = W // 2 + bw // 2
+    draw.rectangle([bx1, y_badge, bx2, y_badge + 48], fill=GOLD)
+    draw.text((W // 2, y_badge + 24), badge_txt, fill=BG_BLACK, font=badge_font, anchor="mm")
+    # Thin gold lines on both sides
+    draw.line([(60, y_badge + 24), (bx1 - 18, y_badge + 24)], fill=GOLD, width=3)
+    draw.line([(bx2 + 18, y_badge + 24), (W - 60, y_badge + 24)], fill=GOLD, width=3)
+
+    # 4. CLUB LOGOS: left & right equal size, large VS between
+    logo_y = max(y_badge + 110, 520)
+    logo_size = 210
+    left_cx, right_cx = 250, W - 250
+    center_y = logo_y + logo_size // 2
+
+    def paste_logo_centered(url, cx, cy, box_size=210):
+        if url:
+            try:
+                r = requests.get(url, timeout=15)
+                r.raise_for_status()
+                c = Image.open(io.BytesIO(r.content)).convert("RGBA")
+                c.thumbnail((box_size, box_size), Image.Resampling.LANCZOS)
+                img.paste(c, (cx - c.width // 2, cy - c.height // 2), c)
+                return
+            except Exception:
+                pass
+        # Placeholder emblem if crest missing
+        d = ImageDraw.Draw(img, "RGBA")
+        r0 = box_size // 2 - 12
+        d.ellipse([cx - r0, cy - r0, cx + r0, cy + r0], fill=(16, 24, 40, 220), outline=GOLD, width=4)
+        initials = (home if cx < W // 2 else away)[:3].upper()
+        d.text((cx, cy), initials, fill=GOLD, font=get_font(54, True), anchor="mm")
+
+    paste_logo_centered(home_crest, left_cx, center_y, logo_size)
+    paste_logo_centered(away_crest, right_cx, center_y, logo_size)
+
+    draw = ImageDraw.Draw(img, "RGBA")
+    vs_font = get_font(96, True)
+    draw.text((W // 2 + 4, center_y + 4), "VS", font=vs_font, fill=(0, 0, 0, 220), anchor="mm")
+    draw.text((W // 2, center_y), "VS", font=vs_font, fill=GOLD, anchor="mm")
+
+    # 5. CLUB NAMES directly underneath respective logos (~25% lower than logo centreline)
+    name_y = center_y + int(logo_size * 0.62) + 34
+    name_font = get_font(34, True)
+    for team_name, cx in ((home_up, left_cx), (away_up, right_cx)):
+        lines = fit_club_name(draw, team_name, name_font, 360)
+        yy = name_y
+        for ln in lines[:2]:
+            draw.text((cx + 2, yy + 2), ln, font=name_font, fill=(0, 0, 0, 210), anchor="ma")
+            draw.text((cx, yy), ln, font=name_font, fill=WHITE, anchor="ma")
+            yy += 42
+
+    # Optional subtle kickoff/form info below club names (no overlap)
+    if subtitle:
+        sub_text = re.sub(r"\s+", " ", subtitle).strip().upper()[:80]
+        sub_font = get_font(24, False)
+        draw.text((W // 2, name_y + 120), sub_text, fill=MUTED, font=sub_font, anchor="mm")
+
+    # 7. FOOTER: thin gold divider + tagline + source (NO brand text)
+    div_y = H - 110
+    draw.rectangle([60, div_y, W - 60, div_y + 3], fill=GOLD)
+    draw.text((60, div_y + 28), BRAND_TAGLINE, fill=(230, 234, 242), font=get_font(22, True))
+    draw.text((W - 60, div_y + 28), f"SOURCE: {(source or 'FOOTBALL DATA').upper()}"[:38],
+              fill=(185, 195, 210), font=get_font(20, False), anchor="ra")
+
+    # Top-right crown logo ONLY
+    img = paste_watermark(img, max_size=112, margin=46)
+
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=95, optimize=True, subsampling=0)
+    return buf.getvalue()
+
 
 def make_editorial_match_graphic(comp, home, away, score_line, status_label,
                                  home_crest, away_crest, subtitle="", goals=None,
@@ -2090,9 +2279,12 @@ def try_pre_match(matches):
     if is_duplicate_caption(msg, strict=True):
         posted.append(key)
         return False
-    graphic = make_editorial_match_graphic(comp, home, away, "VS", "PRE-MATCH PREVIEW",
-                                           m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
-                                           "Preview, Prediction & Form")
+        graphic = make_pre_match_graphic(
+        comp, home, away,
+        m["homeTeam"].get("crest"), m["awayTeam"].get("crest"),
+        subtitle=f"Kickoff: {m.get('utcDate','')[:16].replace('T',' ')} UTC",
+        source="FOOTBALL DATA",
+    )
     if publish_with_images(msg, [(graphic, "pre_match.jpg")], source_name="Football Data"):
         posted.append(key)
         return True
