@@ -24,7 +24,19 @@
     "title_c866c14abca1",
     "sig_cef533fa03551b",
     "pre_560730",
-    "pre_564807"
+    "pre_564807",
+    "news_https://www.bbc.co.uk/sport/football/articles/c9m22yp3gm28o",
+    "title_f2bdff2650e1",
+    "sig_582869a8183deb",
+    "news_https://www.skysports.com/football/news/12040/13626924/rafa-benitez-appointed-ipswich-head-coach-on-contract-until-2029-following-gary-oneil-sacking",
+    "title_8540b037db56",
+    "sig_16aa14a95f7418",
+    "news_https://www.skysports.com/football/live-blog/12040/13279317/ipswich-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "title_574b0f47f8c6",
+    "sig_8b8bd772b20292",
+    "news_https://news.google.com/rss/articles/CBMizgFBVV95cUxPbm5kTGVGZXlzNl82OUQzaXJmb0tSZkNiZjR2VEtEdjFRaFVSQVpCUUFWRkJoOWxfSXpFVEZBU1JXbWRMakE5TUZxWmliMkRqOUI1YlBCZlNBSExjUmxiWVdhSHAtZHZTbk9yRDhhci10bWFqNnRzb0hBTFFjdGQ4Y0tOTWZXQk1VMUFvR0pkQlhLcEJvbEkyc0poazlsamswZDhiWm1QS20zU0hlV1BBLTJfQUJBWUo2d3hJRzUwVGR2bDBEQl8tUXFwbU9Wdw",
+    "title_354cec6a3b68",
+    "sig_d179de265158bf"
   ],
   "last_index": 0,
   "recent_captions": [
@@ -35,7 +47,8 @@
     "Cagliari vs Genoa Kickoff Fast Approaches! 🏟️\n\nSerie A action arrives in under two hours as Cagliari Calcio prepares to host Genoa CFC. Both sides look to secure vital league points today.\n\n**Prediction: Cagliari 1-1 Genoa**\n\nHow will this tactical battle unfold? Drop your scoreline predictions below! 👇\n\n#SerieA #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 Football Data\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "🚨 Transfer Window Disruption!\n\nTony Pulis explains how clubs face total chaos when rival teams target their star player in January, leaving everyone unsettled and players encouraged to ask for a move.\n\nHow does your club handle January transfer pressure? Let us know below! 👇\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "🚨 Brighton vs Manchester United! ⚽\n\nKickoff is just two hours away on the south coast as Brighton & Hove Albion prepare to host Manchester United in Premier League action. Both sides look to start strong.\n\n**Score Prediction: Brighton 1-2 Manchester United.**\n\nHow will this tactical battle unfold today? Drop your scoreline below! 👇\n\n#PremierLeague #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 Football Data\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Madrid derby action awaits! ⚡️\n\nRayo Vallecano host Atlético Madrid in less than two hours in Primera Division action. Both sides enter this fixture with form unlisted, setting up an unpredictable capital encounter tonight.\n\nWho takes the bragging rights?\n\n**Prediction: Rayo Vallecano 1-2 Atlético Madrid**\n\n#LaLiga #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 Football Data\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Madrid derby action awaits! ⚡️\n\nRayo Vallecano host Atlético Madrid in less than two hours in Primera Division action. Both sides enter this fixture with form unlisted, setting up an unpredictable capital encounter tonight.\n\nWho takes the bragging rights?\n\n**Prediction: Rayo Vallecano 1-2 Atlético Madrid**\n\n#LaLiga #MatchPreview #Football #TheGoalPost #Soccer\n\n📸 Football Data\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "🚨 Rafael Benitez is officially the new manager of Ipswich Town!\n\nThe experienced boss takes charge on a deal running until the summer of 2029, as confirmed by BBC Football.\n\nHow will this long-term appointment impact Ipswich's season?\n\n#TransferNews #Football #TheGoalPost #IpswichTown #Benitez\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
     {
@@ -267,12 +280,92 @@
         "even"
       ],
       "ts": 1798881967.0
+    },
+    {
+      "title": "Benitez appointed new Ipswich boss",
+      "entities": [
+        "benitez",
+        "ipswich town",
+        "ipswich",
+        "rafael benitez"
+      ],
+      "tokens": [
+        "benitez",
+        "appointed",
+        "town",
+        "boss",
+        "manager",
+        "2029",
+        "rafael",
+        "summer",
+        "ipswich",
+        "deal",
+        "until"
+      ],
+      "ts": 1798888768.0
+    },
+    {
+      "title": "Ipswich appoint Benitez as manager",
+      "entities": [
+        "benitez",
+        "ipswich",
+        "rafa benitez"
+      ],
+      "tokens": [
+        "benitez",
+        "appointed",
+        "appoint",
+        "manager",
+        "rafa",
+        "ipswich"
+      ],
+      "ts": 1798887600.0
+    },
+    {
+      "title": "Ipswich latest: 'An honour' - Benitez on his shock Town appointment",
+      "entities": [
+        "benitez",
+        "town",
+        "ipswich"
+      ],
+      "tokens": [
+        "benitez",
+        "shock",
+        "town",
+        "appointment",
+        "latest",
+        "honour",
+        "ipswich"
+      ],
+      "ts": 1798813620.0
+    },
+    {
+      "title": "Rafael Benitez appointed Ipswich Town manager until 2029 - FootballTransfers.com",
+      "entities": [
+        "ipswich town",
+        "rafael benitez",
+        "footballtransfers"
+      ],
+      "tokens": [
+        "benitez",
+        "appointed",
+        "nbsp",
+        "footballtransfers",
+        "town",
+        "manager",
+        "2029",
+        "rafael",
+        "ipswich",
+        "com",
+        "until"
+      ],
+      "ts": 1798889037.0
     }
   ],
-  "last_news_ts": 1798881967.0,
-  "last_post_ts": 1798887720.0862367,
+  "last_news_ts": 1798889037.0,
+  "last_post_ts": 1798889393.2101545,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798887720.0869834,
+  "last_news_post_ts": 1798889393.5149343,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
