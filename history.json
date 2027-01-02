@@ -1,16 +1,106 @@
 {
   "posted": [
-    "post_560724"
+    "post_560724",
+    "news_https://www.skysports.com/football/news/12040/13628882/bukayo-saka-arsenal-boss-mikel-arteta-reveals-england-forward-could-return-from-injury-against-ipswich-on-saturday",
+    "title_e6f10ef73d9a",
+    "sig_9132a3d4da9b23",
+    "news_https://news.google.com/rss/articles/CBMihAFBVV95cUxNWmRHWXAyN3pWSUNQemxJejYyZnFMR29TMVl6eERIYllsTUoyN2RHaEhPcUhLS0RhcVlVZFN3SUdGZHB0NGpVSnNhcHVCQTBJZnlxZkxLTjhwSkNQTFJSZ0FvOGFtcS1YckIxSUxmVzNEWGJydEJjOGxoUGVLcXduNUc3QjI",
+    "title_c03860683d9e",
+    "sig_796936d9f28a96",
+    "news_https://news.google.com/rss/articles/CBMiT0FVX3lxTFBDbjhtQk9MRDR6eUVuSXJMazBMQVByTk9ONHJNNzlKZmU5VWxWbERDM3lCekVfdDRjcEI4V091YnJTOVM4MzZQd1Y0VEVBanc",
+    "title_19c3dfd18ee8",
+    "sig_7deb49482f8346"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Leeds Triumph Over Everton! ⚪🔵\n\nLeeds United secured a 3-1 victory against Everton in the Premier League.\n\nThe result changes current momentum, leaving Leeds with a win while Everton falls to a defeat.\n\nHow will this result impact the relegation battle?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 Football Data\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Leeds Triumph Over Everton! ⚪🔵\n\nLeeds United secured a 3-1 victory against Everton in the Premier League.\n\nThe result changes current momentum, leaving Leeds with a win while Everton falls to a defeat.\n\nHow will this result impact the relegation battle?\n\n#PremierLeague #PostMatch #Football #TheGoalPost #Soccer\n\n📸 Football Data\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "🚨 Bukayo Saka return on the horizon!\n\nMikel Arteta confirms Arsenal forward Bukayo Saka is closing in on a comeback from injury and could feature when the Gunners face Ipswich on Saturday.\n\nWill this boost Arsenal's attack?\n\n#Arsenal #InjuryNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
-  "recent_meta": [],
-  "last_news_ts": 0,
-  "last_post_ts": 1798875409.0182757,
+  "recent_meta": [
+    {
+      "title": "Arteta: Saka closing in on Arsenal return against Ipswich",
+      "entities": [
+        "arteta",
+        "mikel arteta",
+        "ipswich arsenal",
+        "ipswich",
+        "saturday",
+        "gunners",
+        "saka",
+        "bukayo saka"
+      ],
+      "tokens": [
+        "gunners",
+        "arteta",
+        "saturday",
+        "saka",
+        "injury",
+        "mikel",
+        "face",
+        "closing",
+        "ipswich",
+        "bukayo",
+        "return",
+        "when",
+        "forward",
+        "manager",
+        "according",
+        "arsenal",
+        "against"
+      ],
+      "ts": 1798842600.0
+    },
+    {
+      "title": "Arsenal Talking Points: Saka, Ipswich and Dowman - Dave.Sport",
+      "entities": [
+        "sport",
+        "arsenal talking points",
+        "dave",
+        "sport arsenal talking points",
+        "ipswich",
+        "dowman",
+        "saka"
+      ],
+      "tokens": [
+        "arsenal",
+        "sport",
+        "talking",
+        "nbsp",
+        "dave",
+        "ipswich",
+        "dowman",
+        "saka",
+        "points"
+      ],
+      "ts": 1798876380.0
+    },
+    {
+      "title": "Arsenal host bottom Ipswich with Saka a doubt as leaders hold six-point gap - 懂球帝",
+      "entities": [
+        "saka",
+        "ipswich"
+      ],
+      "tokens": [
+        "gap",
+        "bottom",
+        "arsenal",
+        "point",
+        "nbsp",
+        "six",
+        "hold",
+        "leaders",
+        "doubt",
+        "ipswich",
+        "host",
+        "saka"
+      ],
+      "ts": 1798868940.0
+    }
+  ],
+  "last_news_ts": 1798876380.0,
+  "last_post_ts": 1798876960.2564437,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798875409.019004,
+  "last_news_post_ts": 1798876960.6068685,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
