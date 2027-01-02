@@ -560,11 +560,13 @@
     "sig_aedb9ebd6108c6",
     "news_https://www.football-espana.net/2027/01/01/real-madrid-start-2027-without-courtois-and-endrick-after-training-ground-injuries",
     "title_a846dcc6147c",
-    "sig_2ea8c8b94d1a5a"
+    "sig_2ea8c8b94d1a5a",
+    "news_https://football-italia.net/lazio-2026-in-review-gattuso-turns-crisis",
+    "title_0d0e7f2ed9d5",
+    "sig_99bb444a8590bf"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Summer switch on the cards? 🚨\n\nSky Sports reports that Leipzig have encouraged Arsenal to wait until the summer transfer window for Nusa.\n\nWould he be a strong addition for the Gunners?\n\n#Arsenal #TransferNews #Football #TheGoalPost #Soccer\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Furious on the touchline! 😡📉\n\nNewcastle head coach Matthias Jaissle claimed the fourth official made the wrong call on a throw-in moments before Dan Burn saw red for a high challenge against Nottingham Forest.\n\nDid the officials cost Newcastle here? 🤔\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "New chapter begins! 🚨\n\nBristol City have officially appointed Oxford United boss Aaron Ramsey as their new head coach.\n\nCan he lead them to success?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "An improbable comeback! 🤯🔥\n\nTyrone Mings' red card helped Liverpool secure a 5-2 win at Aston Villa, though persistent flaws remain for the Reds.\n\nWill the real Liverpool now stand up?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -663,46 +665,10 @@
     "❄️ West Country derby demolition!\n\nGloucester winger Will Knight scored four tries to seal a convincing rout against Bristol in front of a sold-out Kingsholm crowd following a snow delay.\n\nCan anyone stop Knight after this performance?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Could Harvey Elliott be heading to the Championship? 🐅\n\nSky Sports reports that Hull City have shown interest in Liverpool's midfielder.\n\nWould this be a good move for his development?\n\n#Liverpool #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "The Scottish Premiership chaos is back! 🏴󠁧󠁢󠁳󠁣󠁴󠁿\n\nClubs are genuinely eyeing the top six while simultaneously facing relegation battles in the new year.\n\nCould your team pull off this wild double act?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "Nightmare start to 2027 for Los Blancos! 🚨📉\n\nThibaut Courtois has suffered a grade-two ankle sprain and Endrick faces foot surgery following training-ground injuries, leaving Real Madrid eight points behind Barcelona ahead of matches against Getafe and CE Europa.\n\nCan Carlo Ancelotti's squad overcome these massive injury blows?\n\n#RealMadrid #Barca #InjuryNews #Football #TheGoalPost\n\n📸 Football España\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "Nightmare start to 2027 for Los Blancos! 🚨📉\n\nThibaut Courtois has suffered a grade-two ankle sprain and Endrick faces foot surgery following training-ground injuries, leaving Real Madrid eight points behind Barcelona ahead of matches against Getafe and CE Europa.\n\nCan Carlo Ancelotti's squad overcome these massive injury blows?\n\n#RealMadrid #Barca #InjuryNews #Football #TheGoalPost\n\n📸 Football España\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "From empty seats to lifting silverware! 🦅🏟️\n\nGennaro Gattuso transformed Lazio’s 2026 campaign from an early crisis into a dramatic Serie A title race.\n\nCan the Biancocelesti maintain this momentum?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "Coventry can't afford defensive errors - Warnock",
-      "entities": [
-        "coventry",
-        "stephen warnock",
-        "frank lampard's",
-        "warnock match",
-        "day",
-        "brentford",
-        "coventry city"
-      ],
-      "tokens": [
-        "city",
-        "lampard",
-        "coventry",
-        "defence",
-        "errors",
-        "stephen",
-        "premier",
-        "error",
-        "highlights",
-        "warnock",
-        "league",
-        "defensive",
-        "afford",
-        "pundit",
-        "day",
-        "suffer",
-        "home",
-        "match",
-        "frank",
-        "defeat",
-        "brentford",
-        "side"
-      ],
-      "ts": 1798675716.0
-    },
     {
       "title": "Goalkeeper howler or referee being unclear - unpicking Dundee's bizarre red card",
       "entities": [
@@ -4879,12 +4845,39 @@
         "courtois"
       ],
       "ts": 1798792109.0
+    },
+    {
+      "title": "Lazio: 2026 in review – Gattuso turns crisis into a title race",
+      "entities": [
+        "gattuso",
+        "lazio",
+        "olimpico",
+        "between"
+      ],
+      "tokens": [
+        "title",
+        "olimpico",
+        "began",
+        "empty",
+        "ended",
+        "turns",
+        "trophy",
+        "between",
+        "crisis",
+        "review",
+        "those",
+        "race",
+        "gattuso",
+        "2026",
+        "lazio"
+      ],
+      "ts": 1798830000.0
     }
   ],
   "last_news_ts": 1798845476.0,
-  "last_post_ts": 1798859825.6973288,
+  "last_post_ts": 1798861620.0627167,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798859826.1062646,
+  "last_news_post_ts": 1798861620.1887915,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
