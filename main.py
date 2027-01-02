@@ -1092,7 +1092,22 @@ def format_goals_line(goals, limit=4):
     return " | ".join(parts)
 
 
+def paste_watermark(img, max_size=90, margin=18):
+    if not os.path.exists(LOGO_PATH):
+        return img
+    try:
+        logo = Image.open(LOGO_PATH).convert("RGBA")
+        logo.thumbnail((max_size, max_size), Image.Resampling.LANCZOS)
+        x = img.size[0] - logo.width - margin
+        y = margin
+        img.paste(logo, (x, y), logo)
+    except Exception as e:
+        print("Watermark failed:", e)
+    return img
+
+
 def to_png_bytes(img):
+    img = paste_watermark(img, max_size=90, margin=18)
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
@@ -1748,7 +1763,7 @@ def short_caption_prompt(kind, source, title, desc, extra_context="", league_cod
     tag_hint = ", ".join(extra_tags[:2] + ["#Football", "#TheGoalPost"])
     avoid = "; ".join(m.get("title", "") for m in recent_meta[-5:])
     banned = ", ".join(BANNED_PHRASES)
-    return f"""You are the football editor for THEGOALPOST — Football, Beyond the 90 Minutes.
+    return f"""You are the official AI football news editor for THEGOALPOST — Football, Beyond the 90 Minutes.
 
 TYPE: {kind}
 SOURCE: {source}
@@ -1757,16 +1772,21 @@ DETAILS: {desc}
 EXTRA CONTEXT: {extra_context}
 RECENT POSTED (do not repeat): {avoid}
 
-Write a SHORT Facebook caption in football-broadcast English.
+Write an accurate, engaging, original Facebook post in professional football journalism tone.
 
-HARD RULES:
+EDITORIAL CHARTER:
 1. Body text (excluding hashtags) MUST be under {max_words} words.
-2. Structure: ONE hook line with 1-2 emojis -> ONE fact sentence -> ONE fan question.
-3. NEVER use: {banned}.
-4. Only mention players/coaches/clubs in DETAILS or EXTRA CONTEXT. Never invent names/fees/injuries.
-5. If scorer/assist provided, name them with minute. If NOT provided, do not mention scorers.
-6. End with 3-5 hashtags ONLY, from: {tag_hint}.
-7. Output ONLY the caption body."""
+2. Structure:
+   - Strong headline / hook with 1-2 emojis
+   - Short news explanation
+   - Important context or original analysis (1 sentence)
+   - Engaging fan question
+3. Accuracy: Use ONLY facts from DETAILS / EXTRA CONTEXT. Never fabricate stats, quotes, fees, injuries or announcements.
+4. Clearly distinguish confirmed news from rumours ("Reports say", "Unofficial", "Rumour") — never claim a rumour is official.
+5. NEVER use these phrases: {banned}.
+6. If scorer/assist provided, name them with minute. If NOT provided, do not mention scorers.
+7. End with 3-5 hashtags ONLY, from: {tag_hint}.
+8. Output ONLY the caption body — no preamble."""
 
 
 def _image_width(raw):
@@ -2733,6 +2753,7 @@ def try_generic_football_update():
     return False
 
 
+
 def make_comparison_card(n1, t1, g1, a1, img1, n2, t2, g2, a2, img2, league_name):
     W, H = 1200, 675
     img = Image.new("RGB", (W, H), NAVY)
@@ -2742,6 +2763,7 @@ def make_comparison_card(n1, t1, g1, a1, img1, n2, t2, g2, a2, img2, league_name
     draw.text((W / 2, 60), f"{league_name.upper()} • VS"[:45], fill=GREEN, font=small, anchor="mm")
     draw.text((W - 40, 60), BRAND, fill=WHITE, font=small, anchor="rm")
     draw.line([(W // 2, 100), (W // 2, H - 100)], fill=(40, 68, 100), width=3)
+
     for pimg, pos in ((img1, (80, 110)), (img2, (W - 360, 110))):
         if not pimg:
             continue
@@ -2751,6 +2773,7 @@ def make_comparison_card(n1, t1, g1, a1, img1, n2, t2, g2, a2, img2, league_name
             img.paste(p, pos, p)
         except Exception:
             pass
+
     draw.text((W // 4, 420), n1[:16], fill=WHITE, font=med, anchor="mm")
     draw.text((3 * W // 4, 420), n2[:16], fill=WHITE, font=med, anchor="mm")
     draw.text((W // 4, 470), t1[:18], fill=MUTED, font=tiny, anchor="mm")
@@ -2871,7 +2894,7 @@ def main():
         except Exception as e:
             print("Pre-match error:", e)
 
-    # 4) REAL MATCH-MOMENT REEL (max 5/day)
+    # 4) REAL MATCH-MOMENT REEL (max 5/day, real clips only)
     if not match_posted:
         try:
             if try_real_moment_reel(matches):
@@ -2879,7 +2902,7 @@ def main():
         except Exception as e:
             print("Real reel error:", e)
 
-    # 5) TRENDING NEWS every ~25-30 minutes
+    # 5) VERIFIED NEWS every ~25-30 minutes (no filler/joke posts per charter)
     if not match_posted and can_post(NEWS_MIN_GAP):
         news_fns = (
             try_breaking_news,
@@ -2889,7 +2912,6 @@ def main():
             try_player_spotlight,
             try_team_performance_xg,
             try_standings,
-            try_team_stadium_vibe,
             try_player_comparison,
             try_debate,
             try_weekly_roundup,
@@ -2909,3 +2931,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
