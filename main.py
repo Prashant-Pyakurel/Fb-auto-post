@@ -27,10 +27,11 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 NAVY = (10, 20, 40)
 NAVY_SOFT = (16, 30, 58)
 WHITE = (255, 255, 255)
-GREEN = (0, 230, 118)
-MUTED = (165, 185, 210)
-YELLOW = (255, 214, 102)
-RED = (255, 92, 92)
+GOLD = (218, 165, 32)
+GREEN = GOLD          # keeps all existing graphics gold automatically
+MUTED = (185, 195, 210)
+YELLOW = (245, 200, 80)
+RED = (230, 70, 70)
 
 BRAND = "THEGOALPOST"
 BRAND_TAGLINE = "Football, Beyond the 90 Minutes"
