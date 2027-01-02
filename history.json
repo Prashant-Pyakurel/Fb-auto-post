@@ -602,11 +602,13 @@
     "sig_cccda8130d91a0",
     "news_https://www.bbc.co.uk/sport/football/articles/cq9881xjl9l4o",
     "title_cabf6792a28a",
-    "sig_8d13a70339f952"
+    "sig_8d13a70339f952",
+    "news_https://www.skysports.com/cricket/news/12040/13629068/south-africa-vs-england-ben-duckett-backs-harry-brook-ahead-of-series-deciding-third-test-in-cape-town",
+    "title_6335076cdc6a",
+    "sig_2af12bea785f79"
   ],
   "last_index": 0,
   "recent_captions": [
-    "Troy Deeney is back with his Premier League XI! 📋⚽\n\nEvery week, the pundit picks his standout performers from the latest round of fixtures.\n\nDo you agree with his choices?\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Defensive disasterclass at the Coventry Stadium! 📉\n\nMatch of the Day pundit Stephen Warnock highlighted error after error in the Coventry City defence as Frank Lampard's side suffered a 3-1 home defeat to Brentford in the Premier League.\n\nCan Frank Lampard fix this leaky backline before it's too late? 🤔\n\n#PremierLeague #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Absolute madness at Ibrox! 🤯⚽️\n\nDundee goalkeeper Owen Goodman received a red card in bizarre circumstances on Wednesday.\n\nWas this a massive howler or pure referee miscommunication?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Tough times for the academy star? 🔴📉\n\nMikel Arteta admits leaving Myles Lewis-Skelly out of the Arsenal matchday squad has been extremely painful, though he still loves the player.\n\nWould you start him next weekend? 🤔\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
@@ -705,35 +707,10 @@
     "A bitter centenary celebration for the Partenopei! 🔵🇮🇹\n\nNapoli's 2026 was marked by a difficult year and the departure of Antonio Conte.\n\nHow will the club recover from this turbulent period?\n\n#Napoli #Football #TheGoalPost #Soccer #FootballNews\n\n📸 Football Italia\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Roster shakeup alert! 🚨\n\nThe Daily Hoosier tracks incoming and outgoing players for IU football following the 2026 season.\n\nWho is your team targeting this window?\n\n#TransferNews #Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
     "Dominant Display! 🏈🔥\n\nTop-ranked Georgia secured a decisive victory over No. 8 BYU in the Peach Bowl, punching their ticket to the College Football Playoff semifinals.\n\nThis commanding postseason performance proves their championship credentials.\n\nCan anyone stop the Bulldogs on their march to the national title?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 THEGOALPOST\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
-    "From Teen Sensation to Tactical Mastermind! ⚽🔥\n\nCesc Fabregas arrived at Arsenal as a 16-year-old, embarking on a glittering playing career. Now, official reports highlight his rapid evolution into one of Europe’s most exciting young managers, proving his ambitions as a coach match his legendary playing days.\n\nCan he replicate his on-pitch success from the dugout?\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
+    "From Teen Sensation to Tactical Mastermind! ⚽🔥\n\nCesc Fabregas arrived at Arsenal as a 16-year-old, embarking on a glittering playing career. Now, official reports highlight his rapid evolution into one of Europe’s most exciting young managers, proving his ambitions as a coach match his legendary playing days.\n\nCan he replicate his on-pitch success from the dugout?\n\n#Arsenal #Football #TheGoalPost #Soccer #FootballNews\n\n📸 BBC Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes",
+    "CRUCIAL DECIDER AHEAD! 🏏🔥\n\nBen Duckett has backed Brook as England aims to be \"tougher\" following their fourth-innings collapse against South Africa in the second Test.\n\nThe defeat sets up a high-stakes series decider in Cape Town this week.\n\nCan England bounce back to claim the series?\n\n#Football #TheGoalPost #Soccer #FootballNews\n\n📸 Sky Sports Football\n⚽ THEGOALPOST — Football, Beyond the 90 Minutes"
   ],
   "recent_meta": [
-    {
-      "title": "What were the most-read Scottish sport stories of 2026?",
-      "entities": [
-        "scottish",
-        "what",
-        "with",
-        "bbc scotland"
-      ],
-      "tokens": [
-        "end",
-        "bbc",
-        "scotland",
-        "read",
-        "sport",
-        "back",
-        "packed",
-        "scottish",
-        "what",
-        "stories",
-        "year",
-        "looks",
-        "2026",
-        "coming"
-      ],
-      "ts": 1798715053.0
-    },
     {
       "title": "Maguire penalty award at Arsenal was incorrect - panel",
       "entities": [
@@ -4822,12 +4799,53 @@
         "dreamer"
       ],
       "ts": 1798871611.0
+    },
+    {
+      "title": "Duckett backs Brook ahead of England-SA decider: 'We want to be tougher'",
+      "entities": [
+        "duckett",
+        "england",
+        "ben duckett",
+        "brook",
+        "test",
+        "cape town",
+        "south africa",
+        "england-sa"
+      ],
+      "tokens": [
+        "town",
+        "ben",
+        "duckett",
+        "england",
+        "brook",
+        "cape",
+        "series",
+        "decider",
+        "ahead",
+        "fourth",
+        "south",
+        "against",
+        "set",
+        "test",
+        "following",
+        "week",
+        "backs",
+        "tougher",
+        "second",
+        "said",
+        "defeat",
+        "innings",
+        "want",
+        "africa",
+        "collapse"
+      ],
+      "ts": 1798804020.0
     }
   ],
   "last_news_ts": 1798871611.0,
-  "last_post_ts": 1798872439.52029,
+  "last_post_ts": 1798874266.0303373,
   "last_reel_ts": 0,
-  "last_news_post_ts": 1798872439.7801478,
+  "last_news_post_ts": 1798874266.301451,
   "standings_snapshot": {},
   "last_token_check": "2027-01-02"
 }
